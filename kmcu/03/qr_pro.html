@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR 코드 생성기</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#222;font-family:Arial,"Malgun Gothic",sans-serif}
+.container{width:min(94%,560px);margin:30px auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.1)}
+h1{text-align:center;margin:0 0 8px;font-size:28px}
+.desc{text-align:center;color:#777;font-size:14px;margin:0 0 22px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:20px}
+.tab{padding:11px 6px;border:1px solid #ddd;background:#fafafa;border-radius:9px;cursor:pointer;font-weight:bold}
+.tab.active{background:#222;color:#fff;border-color:#222}
+.panel{display:none}.panel.active{display:block}
+label{display:block;margin:13px 0 6px;font-weight:bold;font-size:14px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #d5d9de;border-radius:9px;font-size:14px;outline:none;background:#fff}
+textarea{height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:#333}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+button.action{border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:bold;cursor:pointer}
+.generate{background:#222;color:#fff}.download{background:#e9edf1;color:#222}
+#qrArea{margin-top:25px;min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#qrcode{padding:12px;background:#fff}
+.hint{margin-top:12px;color:#888;font-size:12px;text-align:center}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px}
+.check input{width:auto}
+@media(max-width:450px){.container{padding:20px}.grid{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.tab{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>QR 코드 생성기</h1>
+<p class="desc">URL, Wi-Fi, 전화번호, 문자(SMS) 정보를 QR 코드로 만들어 보세요.</p>
+
+<div class="tabs">
+<button class="tab active" data-type="text">URL/텍스트</button>
+<button class="tab" data-type="wifi">Wi-Fi</button>
+<button class="tab" data-type="phone">전화번호</button>
+<button class="tab" data-type="sms">문자/SMS</button>
+</div>
+
+<div id="text" class="panel active">
+<label>URL 또는 텍스트</label>
+<textarea id="textValue" placeholder="https://www.example.com&#10;또는 원하는 문장을 입력하세요."></textarea>
+</div>
+
+<div id="wifi" class="panel">
+<label>Wi-Fi 이름 (SSID)</label>
+<input id="wifiSsid" placeholder="예: MyWiFi">
+<label>비밀번호</label>
+<input id="wifiPassword" type="text" placeholder="Wi-Fi 비밀번호">
+<div class="grid">
+<div>
+<label>보안 방식</label>
+<select id="wifiSecurity">
+<option value="WPA">WPA/WPA2/WPA3</option>
+<option value="WEP">WEP</option>
+<option value="nopass">비밀번호 없음</option>
+</select>
+</div>
+<div>
+<label>숨김 네트워크</label>
+<select id="wifiHidden">
+<option value="false">아니오</option>
+<option value="true">예</option>
+</select>
+</div>
+</div>
+</div>
+
+<div id="phone" class="panel">
+<label>전화번호</label>
+<input id="phoneValue" type="tel" placeholder="예: 010-1234-5678">
+</div>
+
+<div id="sms" class="panel">
+<label>받는 사람 전화번호</label>
+<input id="smsPhone" type="tel" placeholder="예: 010-1234-5678">
+<label>문자 내용</label>
+<textarea id="smsMessage" placeholder="보낼 문자 내용을 입력하세요."></textarea>
+</div>
+
+<div class="grid" style="margin-top:18px">
+<div>
+<label>QR 크기</label>
+<select id="qrSize">
+<option value="180">180 × 180</option>
+<option value="220" selected>220 × 220</option>
+<option value="280">280 × 280</option>
+<option value="320">320 × 320</option>
+<option value="400">400 × 400</option>
+</select>
+</div>
+<div>
+<label>오류 복원</label>
+<select id="errorLevel">
+<option value="L">L - 낮음</option>
+<option value="M" selected>M - 보통</option>
+<option value="Q">Q - 높음</option>
+<option value="H">H - 매우 높음</option>
+</select>
+</div>
+</div>
+
+<div class="buttons">
+<button class="action generate" onclick="generateQR()">QR 코드 생성</button>
+<button class="action download" onclick="downloadQR()">PNG 다운로드</button>
+</div>
+
+<div id="qrArea">
+<div id="qrcode"></div>
+<div class="hint">정보를 입력한 후 QR 코드 생성을 누르세요.</div>
+</div>
+</div>
+
+<script>
+let currentType="text";
+let qrCode=null;
+
+document.querySelectorAll(".tab").forEach(tab=>{
+ tab.addEventListener("click",()=>{
+   document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+   document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+   tab.classList.add("active");
+   currentType=tab.dataset.type;
+   document.getElementById(currentType).classList.add("active");
+ });
+});
+
+function escWifi(s){
+ return String(s).replace(/([\\;,:"])/g,"\\$1");
+}
+
+function getQRText(){
+ if(currentType==="text"){
+   return document.getElementById("textValue").value.trim();
+ }
+ if(currentType==="phone"){
+   const phone=document.getElementById("phoneValue").value.trim();
+   if(!phone){alert("전화번호를 입력해 주세요.");return null;}
+   return "tel:"+phone.replace(/[\s-]/g,"");
+ }
+ if(currentType==="sms"){
+   const phone=document.getElementById("smsPhone").value.trim();
+   const msg=document.getElementById("smsMessage").value;
+   if(!phone){alert("받는 사람 전화번호를 입력해 주세요.");return null;}
+   if(!msg.trim()){alert("문자 내용을 입력해 주세요.");return null;}
+   return "SMSTO:"+phone.replace(/[\s-]/g,"")+":"+msg;
+ }
+ if(currentType==="wifi"){
+   const ssid=document.getElementById("wifiSsid").value;
+   const password=document.getElementById("wifiPassword").value;
+   const security=document.getElementById("wifiSecurity").value;
+   const hidden=document.getElementById("wifiHidden").value;
+   if(!ssid.trim()){alert("Wi-Fi 이름(SSID)을 입력해 주세요.");return null;}
+   if(security!=="nopass" && !password){alert("Wi-Fi 비밀번호를 입력해 주세요.");return null;}
+   return "WIFI:T:"+security+";S:"+escWifi(ssid)+";P:"+escWifi(password)+";H:"+hidden+";;";
+ }
+}
+
+function level(v){
+ return v==="L"?QRCode.CorrectLevel.L:v==="Q"?QRCode.CorrectLevel.Q:v==="H"?QRCode.CorrectLevel.H:QRCode.CorrectLevel.M;
+}
+
+function generateQR(){
+ const text=getQRText();
+ if(!text)return;
+ const size=Number(document.getElementById("qrSize").value);
+ const area=document.getElementById("qrcode");
+ area.innerHTML="";
+ qrCode=new QRCode(area,{
+   text:text,width:size,height:size,
+   colorDark:"#000000",colorLight:"#ffffff",
+   correctLevel:level(document.getElementById("errorLevel").value)
+ });
+ document.querySelector(".hint").textContent="QR 코드를 스마트폰 카메라로 스캔해 보세요.";
+}
+
+function downloadQR(){
+ const canvas=document.querySelector("#qrcode canvas");
+ const img=document.querySelector("#qrcode img");
+ if(!canvas&&!img){alert("먼저 QR 코드를 생성해 주세요.");return;}
+ const a=document.createElement("a");
+ a.download="qrcode.png";
+ a.href=canvas?canvas.toDataURL("image/png"):img.src;
+ document.body.appendChild(a);a.click();a.remove();
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey&&e.key==="Enter")generateQR();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dear tomorrow. — 오늘을 보내는 작은 우체국</title>
+<meta name="description" content="오늘의 기억을 1년 뒤의 나에게 보내는 타임캡슐 편지 사이트">
+<meta property="og:title" content="dear tomorrow. — 오늘을 보내는 작은 우체국">
+<meta property="og:description" content="오늘의 작은 순간을 편지에 담아 1년 뒤의 나에게 보내보세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#FFF7E6">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+:root{--c1:#FFF7E6;--c2:#DDE6DA;--c3:#9FB6A2;--c4:#5D7B6B;--c5:#2B3A33;--paper:var(--c1);--ink:var(--c5);--muted:var(--c4);--rose:var(--c4);--line:rgba(93,123,107,.28);--card:rgba(255,247,230,.88);--shadow:0 18px 50px rgba(43,58,51,.10)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Noto Sans KR',sans-serif;min-height:100vh;background:linear-gradient(180deg,#FFF7E6 0%,#DDE6DA 100%) fixed;position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:0;background:radial-gradient(34% 36% at 12% 15%,rgba(159,182,162,.35),transparent 70%),radial-gradient(30% 34% at 90% 30%,rgba(93,123,107,.18),transparent 70%),radial-gradient(36% 36% at 55% 95%,rgba(159,182,162,.3),transparent 70%);filter:blur(24px);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+.topbar,main,footer{position:relative;z-index:1}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 4vw;position:sticky;top:0;z-index:5;background:linear-gradient(180deg,rgba(255,247,230,.95),rgba(255,247,230,0));backdrop-filter:blur(6px)}
+.brand{font-size:22px;font-weight:900;letter-spacing:-1px}
+.brand span{color:var(--c3)}
+.top-note{font-size:10px;font-weight:500;letter-spacing:2.5px;color:var(--c4)}
+nav{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,247,230,.8);border:1px solid var(--line);box-shadow:0 6px 20px rgba(43,58,51,.06)}
+nav button{border:0;background:none;color:var(--c4);font-size:11px;font-weight:700;letter-spacing:1px;padding:9px 15px;border-radius:999px;transition:.25s}
+nav button:hover{color:var(--c5);background:var(--c2)}
+nav button.active{background:var(--c5);color:var(--c1)}
+main{max-width:1080px;margin:auto;padding:40px 24px 90px}
+.hero{text-align:center;padding:50px 0 56px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:3.5px;color:var(--c4);font-weight:700}
+.eyebrow:before,.eyebrow:after{content:"";width:30px;height:2px;background:var(--c3);border-radius:2px}
+h1{font-weight:900;font-size:clamp(46px,9vw,96px);line-height:1.05;margin:20px 0 18px;letter-spacing:-4px}
+h1 em{font-style:normal;color:var(--c4)}
+.subtitle{font-size:15px;font-weight:300;color:var(--c4);line-height:2;max-width:520px;margin:0 auto}
+.date-pill{display:inline-flex;gap:10px;align-items:center;margin-top:26px;padding:10px 20px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:500;letter-spacing:1.5px;color:var(--c4);background:rgba(255,247,230,.7)}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.8fr);gap:22px;align-items:start}
+.paper-card,.side-card,.detail,.seal-animation{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.paper-card{border-radius:28px;padding:38px}
+.section-kicker{font-size:11px;letter-spacing:2px;color:var(--c4);font-weight:700}
+.card-title{font-size:24px;font-weight:700;letter-spacing:-.5px;margin:10px 0 8px}
+.helper{font-size:12px;color:var(--c4);line-height:1.9}
+label{display:block;font-size:12px;font-weight:700;margin:26px 0 10px;color:var(--c5)}
+textarea,input[type=text],input[type=email],input[type=password],select{width:100%;border:1.5px solid var(--line);background:#fffcf3;padding:15px 17px;color:var(--c5);outline:none;border-radius:16px;font-size:13px;transition:.25s}
+textarea{resize:vertical;min-height:140px;line-height:1.9}
+textarea::placeholder,input::placeholder{color:#8fa597}
+textarea:focus,input:focus{border-color:var(--c4);box-shadow:0 0 0 4px rgba(159,182,162,.3)}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.mood{border:1.5px solid var(--line);background:#fffcf3;border-radius:18px;padding:13px 4px 11px;color:var(--c4);font-size:11px;font-weight:500;transition:.25s}
+.mood:hover{background:var(--c2)}
+.mood .emoji{display:block;font-size:24px;margin-bottom:6px}
+.mood.selected{background:var(--c4);border-color:var(--c4);color:var(--c1);transform:translateY(-3px);box-shadow:0 10px 22px rgba(93,123,107,.3)}
+.upload{border:1.5px dashed var(--c3);border-radius:18px;padding:20px;text-align:center;color:var(--c4);font-size:12px;cursor:pointer;margin:0;transition:.25s;background:rgba(221,230,218,.35)}
+.upload:hover{background:var(--c2);color:var(--c5)}
+.upload input{display:none}
+.preview{max-width:100%;max-height:190px;display:block;margin:12px auto 0;border-radius:14px}
+.seal-box{margin-top:28px;background:var(--c2);border:1px solid var(--c3);padding:20px;border-radius:20px;display:flex;gap:15px;align-items:center}
+.seal-icon{font-size:28px}
+.seal-box strong{display:block;font-size:15px;font-weight:700;margin-bottom:4px}
+.seal-box small{font-size:11px;color:var(--c4);line-height:1.6}
+.primary{width:100%;border:0;background:var(--c5);color:var(--c1);padding:17px;margin-top:20px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:2px;box-shadow:0 12px 26px rgba(43,58,51,.25);transition:.25s}
+.primary:hover{background:var(--c4);transform:translateY(-2px)}
+.side-stack{display:grid;gap:18px}
+.side-card{border-radius:26px;padding:28px}
+.side-card h3{font-size:25px;font-weight:900;letter-spacing:-1px;line-height:1.35;margin:10px 0}
+.side-card p{font-size:12px;color:var(--c4);line-height:2;margin:0}
+.mail-art{height:120px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;border-radius:20px;margin-bottom:16px;background:var(--c2)}
+.stamp{position:absolute;right:12%;top:12px;border:1.5px solid var(--c4);color:var(--c4);padding:5px 8px;font-size:8px;font-weight:700;letter-spacing:1.5px;transform:rotate(9deg);border-radius:4px}
+.stat-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:11px;color:var(--c4)}
+.stat-row strong{font-size:26px;font-weight:900;color:var(--c5)}
+.page{display:none}.page.active{display:block;animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page-heading{text-align:center;margin:30px 0 38px}
+.page-heading h2{font-size:clamp(36px,7vw,60px);font-weight:900;letter-spacing:-2.5px;margin:16px 0 10px}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:26px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--line);background:rgba(255,247,230,.7);color:var(--c4);font-size:11px;font-weight:700;letter-spacing:1px;padding:10px 18px;border-radius:999px;transition:.25s}
+.tab:hover{background:var(--c2)}
+.tab.active{background:var(--c5);color:var(--c1);border-color:var(--c5)}
+.letter-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.letter{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;cursor:pointer;transition:.3s;min-height:170px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.letter:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--c3),var(--c4))}
+.letter:hover{transform:translateY(-5px);border-color:var(--c4)}
+.letter .letter-date{font-size:10px;font-weight:500;color:var(--c4);letter-spacing:1.5px}
+.letter h3{font-size:18px;font-weight:700;letter-spacing:-.3px;margin:16px 0 8px}
+.letter p{font-size:12px;line-height:1.8;color:var(--c4);margin:0}
+.letter .status{position:absolute;right:20px;top:22px;font-size:9px;font-weight:700;letter-spacing:1px;color:var(--c4)}
+.empty{text-align:center;padding:70px 20px;color:var(--c4);line-height:2.1;border:1.5px dashed var(--c3);border-radius:26px;background:rgba(221,230,218,.3)}
+.empty .big{font-size:42px;display:block;margin-bottom:12px}
+.archive-tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}
+.archive-tools span{font-size:12px;font-weight:500;color:var(--c4)}
+.secondary{border:1.5px solid var(--line);background:rgba(255,247,230,.8);padding:9px 16px;font-size:11px;font-weight:700;color:var(--c5);border-radius:999px;transition:.25s}
+.secondary:hover{background:var(--c5);border-color:var(--c5);color:var(--c1)}
+.detail{max-width:680px;margin:20px auto;border-radius:30px;padding:42px;position:relative}
+.detail:before{content:"";position:absolute;inset:10px;border:1.5px dashed var(--c3);border-radius:22px;pointer-events:none}
+.detail-inner{position:relative}
+.detail h2{font-weight:900;font-size:34px;letter-spacing:-1.5px;margin:14px 0}
+.detail .body{font-size:15px;font-weight:400;line-height:2.1;white-space:pre-wrap;margin:26px 0}
+.detail img{max-width:100%;max-height:280px;display:block;margin:20px auto;border-radius:18px;box-shadow:0 14px 34px rgba(43,58,51,.2)}
+.detail-actions{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--c5);color:var(--c1);padding:13px 24px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:0 12px 30px rgba(43,58,51,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;padding:34px 15px 40px;color:var(--c4);font-size:10px;font-weight:500;letter-spacing:3px}
+.nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 5px;border-radius:20px;background:var(--c4);color:var(--c1);font-size:9px;font-weight:700;margin-left:4px}
+nav button.active .nav-badge{background:var(--c3);color:var(--c5)}
+.arrival-notice{max-width:520px;margin:26px auto 0;padding:15px 20px;background:var(--c2);border:1px solid var(--c3);border-radius:18px;color:var(--c5);font-size:12px;line-height:1.8}
+.future-question{margin:20px 0;padding:16px 18px;background:var(--c2);border-left:4px solid var(--c4);border-radius:0 16px 16px 0;font-size:14px;line-height:1.9}
+.seal-overlay{position:fixed;inset:0;background:rgba(43,58,51,.55);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;z-index:30;opacity:0;pointer-events:none;transition:.3s}
+.seal-overlay.show{opacity:1;pointer-events:auto}
+.seal-animation{padding:42px 54px;text-align:center;border-radius:30px;max-width:90vw;background:var(--c1)}
+.seal-envelope{font-size:74px;display:block;animation:sealPop 1.25s ease both}
+.seal-stamp{display:inline-block;margin-top:12px;padding:7px 14px;border:2px solid var(--c4);color:var(--c4);font-size:10px;font-weight:700;letter-spacing:2px;border-radius:6px;transform:rotate(-8deg);animation:stampIn .5s .65s both}
+@keyframes sealPop{0%{transform:translateY(18px) scale(.75);opacity:0}55%{transform:translateY(-7px) scale(1.08)}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes stampIn{0%{opacity:0;transform:scale(2) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+.calendar-panel{max-width:720px;margin:auto}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.calendar-head h3{font-weight:900;font-size:26px;letter-spacing:-1px;margin:0}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.calendar-day{min-height:72px;border:1.5px solid var(--line);background:#fffcf3;border-radius:14px;padding:8px;text-align:left;color:var(--c5);font-size:11px;font-weight:500;position:relative;transition:.25s}
+.calendar-day:hover:not(.week){background:var(--c2)}
+.calendar-day.week{min-height:auto;border:0;background:transparent;color:var(--c4);font-weight:700;text-align:center;padding:5px}
+.calendar-day.has-letter{background:var(--c3);border-color:var(--c4);color:var(--c5)}
+.calendar-day.has-letter:after{content:'✉';position:absolute;right:8px;bottom:6px;color:var(--c5);font-size:14px}
+.calendar-day.selected{outline:2.5px solid var(--c5);outline-offset:-2px}
+.calendar-selection{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);line-height:1.9}
+.stamp-collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.collect-stamp{min-height:155px;background:var(--card);border:1.5px dashed var(--c3);border-radius:22px;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.3s}
+.collect-stamp:hover{transform:translateY(-4px) rotate(1deg)}
+.collect-stamp .stamp-art{width:80px;height:80px;border:3px dotted var(--c3);background:var(--c2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:8px 0 14px}
+.collect-stamp small{font-size:9px;color:var(--c4);letter-spacing:1px}
+.collect-stamp strong{font-size:13px;font-weight:700}
+.collect-stamp.locked{opacity:.4;filter:grayscale(1)}
+.album-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.album-item{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;cursor:pointer;transition:.3s;box-shadow:var(--shadow)}
+.album-item:hover{transform:translateY(-5px);border-color:var(--c4)}
+.album-item img{width:100%;height:200px;object-fit:cover;margin-bottom:14px;border-radius:16px}
+.album-item .album-placeholder{height:140px;background:var(--c2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:14px}
+.album-item h3{font-size:16px;font-weight:700;margin:8px 0}
+.album-item p{font-size:11px;color:var(--c4);line-height:1.8;margin:0}
+.reply-box{margin-top:26px;padding:22px;background:var(--c2);border:1px solid var(--c3);border-radius:22px}
+.reply-box textarea{min-height:90px}
+.reply-box .primary{margin-top:12px}
+.reply-saved{white-space:pre-wrap;line-height:2;background:#fffcf3;border-radius:16px;padding:16px;margin-top:14px;font-size:14px}
+@media(prefers-reduced-motion:reduce){body:before,.page.active{animation:none}}
+@media(max-width:720px){.topbar{padding:10px 12px}.top-note{display:none}nav{overflow-x:auto;max-width:82vw}nav button{font-size:10px;white-space:nowrap;padding:8px 11px}main{padding:26px 16px 60px}.hero{padding:30px 0 36px}.layout{grid-template-columns:1fr}.paper-card{padding:26px}.letter-list{grid-template-columns:1fr}.moods{gap:5px}.mood{font-size:10px}.side-card{padding:22px}.detail{padding:30px 22px}}
+@media(max-width:420px){.brand{font-size:18px}.mood .emoji{font-size:20px}.calendar-day{min-height:52px;padding:5px}.album-grid{grid-template-columns:1fr}}
+select{appearance:none;cursor:pointer}
+#authGate .seal-animation{text-align:left}#authGate .secondary{width:100%;margin-top:10px;padding:13px}
+.auth-title{font-size:26px;font-weight:900;letter-spacing:-1px;margin:6px 0 4px}
+.auth-msg{font-size:12px;color:var(--c4);margin-top:14px;min-height:18px;line-height:1.7;font-weight:500}
+.report-item{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.8}
+.report-item b{font-weight:700}.report-item .ans{background:var(--c2);border-radius:12px;padding:10px 12px;margin-top:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.kpi small{font-size:11px;font-weight:700;color:var(--c4);letter-spacing:1px}.kpi b{display:block;font-size:34px;font-weight:900;letter-spacing:-1.5px;margin-top:6px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:18px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.bar i{display:block;width:100%;background:linear-gradient(180deg,var(--c4),var(--c3));border-radius:8px 8px 3px 3px;min-height:3px}
+.bar span{font-size:9px;color:var(--c4)}.bar em{font-size:10px;font-style:normal;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}.tbl th{text-align:left;font-size:10px;letter-spacing:1.5px;color:var(--c4);padding:10px 8px;border-bottom:1.5px solid var(--line)}
+.tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;background:var(--c2);color:var(--c4)}.tag.warn{background:#f3d9cf;color:#8a3b25}.tag.ok{background:var(--c3);color:var(--c5)}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}.wrap{overflow-x:auto}.apanel{display:none}.apanel.on{display:block}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">dear tomorrow<span>.</span></div>
+  <div class="top-note">A LITTLE LETTER TO MY FUTURE SELF</div>
+  <nav>
+    <button class="active" data-page="write">WRITE</button>
+    <button data-page="archive">ARCHIVE</button>
+    <button data-page="calendar">CALENDAR</button>
+    <button data-page="stamps">STAMPS</button>
+    <button data-page="album">ALBUM</button>
+    <button data-page="opened">OPENED <span id="arrivalBadge" class="nav-badge" hidden>0</span></button>
+    <button data-page="help">HELP</button>
+    <button data-page="admin" id="navAdmin" hidden>ADMIN</button>
+  </nav>
+</header>
+
+<main>
+<section id="write" class="page active">
+  <div class="hero">
+    <div class="eyebrow">A MEMORY FOR TOMORROW</div>
+    <h1>Dear <em>Tomorrow,</em></h1>
+    <p class="subtitle">오늘의 작은 순간을 편지에 담아 보내세요.<br>일 년 뒤, 미래의 당신에게 도착할 거예요.</p>
+    <div class="date-pill">✳ <span id="todayDate"></span> ✳</div>
+    <div id="arrivalNotice" class="arrival-notice" hidden></div>
+    <div id="siteNotice" class="arrival-notice" hidden></div>
+  </div>
+
+  <div class="layout">
+    <div class="paper-card">
+      <div class="section-kicker">01 — TODAY'S MEMORY</div>
+      <div class="card-title">오늘은 어떤 하루였나요?</div>
+      <p class="helper">아주 사소한 순간이어도 좋아요. 오늘을 기억할 수 있는 한 가지를 적어주세요.</p>
+
+      <label for="memoryTitle">오늘의 제목</label>
+      <input id="memoryTitle" type="text" maxlength="45" placeholder="예: 별일 없어서 더 좋았던 하루">
+
+      <label for="memoryText">오늘 가장 기억에 남았던 일</label>
+      <textarea id="memoryText" maxlength="1200" placeholder="오늘 있었던 일을 자유롭게 적어보세요.&#10;미래의 내가 이 글을 읽었을 때 그날의 기분까지 떠오를 수 있도록..."></textarea>
+
+      <label for="futureQuestion">1년 뒤의 나에게 남길 질문 <span style="font-weight:400;color:#aaa">(선택)</span></label>
+      <input id="futureQuestion" type="text" maxlength="140" placeholder="예: 그때도 여전히 이 노래를 좋아하고 있니?">
+
+      <label>오늘의 기분은 어떤 날씨였나요?</label>
+      <div class="moods" id="moods">
+        <button class="mood" data-mood="맑음"><span class="emoji">☀️</span>맑음</button>
+        <button class="mood" data-mood="구름"><span class="emoji">☁️</span>구름</button>
+        <button class="mood" data-mood="비"><span class="emoji">🌧️</span>비</button>
+        <button class="mood" data-mood="무지개"><span class="emoji">🌈</span>무지개</button>
+        <button class="mood" data-mood="별빛"><span class="emoji">🌙</span>별빛</button>
+      </div>
+
+      <label>오늘의 사진 한 장 <span style="font-weight:400;color:#aaa">(선택)</span></label>
+      <label class="upload" for="photoInput">
+        <span>＋ 사진을 선택해 추억을 함께 넣어주세요</span>
+        <input id="photoInput" type="file" accept="image/*">
+        <img id="photoPreview" class="preview" hidden alt="사진 미리보기">
+      </label>
+
+      <div class="seal-box">
+        <div class="seal-icon">✉️</div>
+        <div><strong>이 편지는 1년 뒤에 열립니다.</strong><small>오늘 작성한 편지는 <span id="unlockDate"></span> 이후에 열어볼 수 있어요.</small></div>
+      </div>
+      <button class="primary" id="saveBtn">SEAL MY LETTER　↗</button>
+    </div>
+
+    <aside class="side-stack">
+      <div class="side-card">
+        <div class="mail-art">💌<span class="stamp">AIR MAIL</span></div>
+        <div class="section-kicker">A NOTE TO YOUR FUTURE</div>
+        <h3>미래의 나에게,<br>안녕.</h3>
+        <p>지금은 평범하게 느껴지는 하루도 시간이 지나면 특별한 기억이 될 수 있어요. 오늘을 잊지 않도록 작은 편지로 남겨보세요.</p>
+      </div>
+      <div class="side-card">
+        <div class="section-kicker">MY LITTLE ARCHIVE</div>
+        <h3>나의 기억 보관함</h3>
+        <p>차곡차곡 쌓이는 오늘의 기록들. 일 년 뒤에는 얼마나 많은 편지가 도착해 있을까요?</p>
+        <div class="stat-row"><span>보관 중인 편지</span><strong id="totalCount">0</strong></div>
+        <div class="stat-row"><span>열어볼 수 있는 편지</span><strong id="readyCount">0</strong></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="archive" class="page">
+  <div class="page-heading"><div class="eyebrow">YOUR LITTLE TIME CAPSULES</div><h2>Memory Archive</h2><p class="subtitle">오늘의 내가 남긴 편지들이 이곳에 모여 있어요.</p></div>
+  <div class="tabs"><button class="tab active" data-filter="all">ALL LETTERS</button><button class="tab" data-filter="sealed">SEALED</button><button class="tab" data-filter="ready">READY TO OPEN</button></div>
+  <div class="archive-tools"><span id="archiveCount">총 0개의 편지</span><button class="secondary" id="exportBtn">기록 백업하기 ↓</button></div>
+  <div id="letterList" class="letter-list"></div>
+</section>
+
+<section id="opened" class="page">
+  <div class="page-heading"><div class="eyebrow">A LETTER FROM THE PAST</div><h2>Welcome Back.</h2><p class="subtitle">과거의 내가 오늘의 나에게 보내온 편지예요.</p></div>
+  <div id="openedList" class="letter-list"></div>
+</section>
+
+<section id="calendar" class="page">
+  <div class="page-heading"><div class="eyebrow">A YEAR IN LITTLE MOMENTS</div><h2>Memory Calendar</h2><p class="subtitle">편지를 남긴 날짜마다 작은 기억이 피어납니다.</p></div>
+  <div class="calendar-panel paper-card">
+    <div class="calendar-head"><button class="secondary" id="prevMonth">←</button><h3 id="calendarTitle"></h3><button class="secondary" id="nextMonth">→</button></div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+    <div id="calendarSelection" class="calendar-selection helper">날짜를 선택하면 그날의 기록을 확인할 수 있어요.</div>
+  </div>
+</section>
+
+<section id="stamps" class="page">
+  <div class="page-heading"><div class="eyebrow">YOUR POSTAGE COLLECTION</div><h2>Little Stamps</h2><p class="subtitle">편지를 보낼 때마다 오늘의 날짜가 우표가 됩니다.</p></div>
+  <div id="stampCollection" class="stamp-collection"></div>
+</section>
+
+<section id="album" class="page">
+  <div class="page-heading"><div class="eyebrow">A YEAR OF YOU</div><h2>Memory Album</h2><p class="subtitle">시간이 쌓여 만들어진 나만의 작은 추억 앨범.</p></div>
+  <div id="albumContent" class="album-grid"></div>
+</section>
+
+<section id="help" class="page">
+  <div class="page-heading"><div class="eyebrow">WE'RE HERE FOR YOU</div><h2>Help Center</h2><p class="subtitle">문의나 신고는 여기로 보내주세요.</p></div>
+  <div class="calendar-panel paper-card">
+    <div class="section-kicker">MY ACCOUNT</div><div class="card-title" id="acctEmail"></div>
+    <button class="secondary" id="logoutBtn">로그아웃</button>
+    <label for="rType">문의 종류</label><select id="rType"><option>문의</option><option>오류 신고</option><option>불편 신고</option><option>기타</option></select>
+    <label for="rMsg">내용</label><textarea id="rMsg" maxlength="1000" placeholder="궁금한 점이나 불편했던 점을 적어주세요."></textarea>
+    <button class="primary" id="rSend">문의 보내기　↗</button>
+    <div class="calendar-selection" id="rList"></div>
+    <div class="calendar-selection"><button class="secondary" id="withdrawBtn">회원 탈퇴 (모든 편지가 삭제돼요)</button></div>
+  </div>
+</section>
+
+<section id="admin" class="page">
+  <div class="page-heading"><div class="eyebrow">ADMIN ONLY</div><h2>Admin</h2><p class="subtitle">편지 본문은 볼 수 없고, 건수 통계만 확인해요.</p></div>
+  <div class="tabs" id="aTabs"><button class="tab active" data-at="a1">DASHBOARD</button><button class="tab" data-at="a2">USERS</button><button class="tab" data-at="a3">INQUIRIES</button><button class="tab" data-at="a4">NOTICE</button><button class="tab" data-at="a5">AUDIT</button></div>
+  <div id="a1" class="apanel on"><div class="kpis"><div class="kpi"><small>가입자</small><b id="kUsers">0</b></div><div class="kpi"><small>전체 편지</small><b id="kLetters">0</b></div><div class="kpi"><small>7일 내 열리는 편지</small><b id="kWeek">0</b></div><div class="kpi"><small>미처리 문의</small><b id="kOpen">0</b></div></div>
+    <div class="paper-card"><div class="section-kicker">LAST 14 DAYS · NEW LETTERS</div><div class="bars" id="bars"></div></div></div>
+  <div id="a2" class="apanel"><div class="paper-card"><input id="uq" type="text" placeholder="이메일 검색"><div class="wrap" style="margin-top:14px"><table class="tbl"><thead><tr><th>EMAIL</th><th>JOINED</th><th>LETTERS</th><th>STATUS</th><th></th></tr></thead><tbody id="uBody"></tbody></table></div></div></div>
+  <div id="a3" class="apanel"><div id="rBody"></div></div>
+  <div id="a4" class="apanel"><div class="paper-card calendar-panel"><label for="nText">공지 내용 (사용자 화면 상단에 표시)</label><textarea id="nText" maxlength="300"></textarea><label style="display:flex;gap:8px;align-items:center;margin-top:16px"><input id="nOn" type="checkbox"> 공지 표시</label><button class="primary" id="nSave">저장하기</button></div></div>
+  <div id="a5" class="apanel"><div class="paper-card"><div class="wrap"><table class="tbl"><thead><tr><th>WHEN</th><th>ADMIN</th><th>ACTION</th><th>TARGET</th></tr></thead><tbody id="aBody"></tbody></table></div></div></div>
+</section>
+
+<section id="detailPage" class="page">
+  <div class="page-heading"><div class="eyebrow">A LITTLE PIECE OF YOU</div><h2>Your Letter</h2></div>
+  <div id="detailContent"></div>
+</section>
+</main>
+<footer>DEAR TOMORROW · KEEP A LITTLE PIECE OF TODAY</footer>
+<div class="seal-overlay" id="sealOverlay"><div class="seal-animation"><span class="seal-envelope">💌</span><div class="section-kicker">LETTER SEALED</div><div class="card-title">오늘의 기억을 봉인했어요.</div><div class="seal-stamp">SEE YOU IN ONE YEAR</div></div></div>
+<div class="seal-overlay show" id="authGate" style="display:flex"><div class="seal-animation" style="width:min(400px,92vw)">
+  <div class="section-kicker">WELCOME</div><div class="auth-title">dear tomorrow.</div>
+  <p class="helper">로그인하면 내 편지만 따로 보관돼요.<br>처음 가입한 계정이 관리자 계정이 됩니다.</p>
+  <label for="authEmail">이메일</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+  <label for="authPw">비밀번호</label><input id="authPw" type="password" autocomplete="current-password" placeholder="6자 이상">
+  <button class="primary" id="loginBtn">로그인</button><button class="secondary" id="signupBtn">회원가입</button>
+  <div class="auth-msg" id="authMsg"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let STORE = 'dearTomorrowLetters_v1_none';
+let letters = loadLetters(), selectedMood = '', photoData = '', currentFilter = 'all';
+let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+const stampIcons = ['🌷','☁️','🍓','🌙','🦋','🌼','🍰','🌿','⭐','🎀','🍒','🕊️'];
+function loadLetters(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(STORE,JSON.stringify(letters));updateStats();renderArrival()}
+function dateString(d){return new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(d)}
+function isoDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function addYear(date){let d=new Date(date+'T12:00:00');d.setFullYear(d.getFullYear()+1);return isoDate(d)}
+function isReady(item){return new Date()>=new Date(item.unlockAt+'T00:00:00')}
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateStats(){
+ $('totalCount').textContent=letters.length;
+ $('readyCount').textContent=letters.filter(isReady).length;
+ const count=letters.filter(isReady).length;
+ $('arrivalBadge').textContent=count;
+ $('arrivalBadge').hidden=!count;
+}
+function renderArrival(){
+ const ready=letters.filter(isReady);
+ const notice=$('arrivalNotice');
+ if(ready.length){notice.hidden=false;notice.innerHTML=`📬 기다리던 편지가 ${ready.length}통 도착했어요. <button class="secondary" id="arrivalOpen" style="margin-left:8px">편지 열어보기 →</button>`; $('arrivalOpen').onclick=()=>navigate('opened')}
+ else notice.hidden=true;
+ updateStats();
+}
+const now=new Date();
+$('todayDate').textContent=dateString(now).toUpperCase();
+$('unlockDate').textContent=dateString(new Date(now.getFullYear()+1,now.getMonth(),now.getDate()));
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>navigate(btn.dataset.page)));
+function navigate(page){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(page).classList.add('active');
+ if(page==='archive')renderArchive();
+ if(page==='opened')renderOpened();
+ if(page==='calendar')renderCalendar();
+ if(page==='stamps')renderStamps();
+ if(page==='album')renderAlbum();
+ if(page==='help')renderHelp();
+ if(page==='admin')renderAdmin();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.mood').forEach(btn=>btn.addEventListener('click',()=>{
+ selectedMood=btn.dataset.mood;
+ document.querySelectorAll('.mood').forEach(b=>b.classList.toggle('selected',b===btn));
+}));
+$('photoInput').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(file.size>2*1024*1024){showToast('사진은 2MB 이하로 선택해주세요.');e.target.value='';return}
+ const reader=new FileReader();reader.onload=()=>{photoData=reader.result;$('photoPreview').src=photoData;$('photoPreview').hidden=false};reader.readAsDataURL(file);
+});
+function showSealAnimation(){
+ const overlay=$('sealOverlay');overlay.classList.add('show');
+ setTimeout(()=>overlay.classList.remove('show'),1900);
+}
+$('saveBtn').addEventListener('click',()=>{
+ const title=$('memoryTitle').value.trim(),body=$('memoryText').value.trim();
+ if(!body){showToast('오늘의 기억을 한 줄이라도 적어주세요.');$('memoryText').focus();return}
+ const created=isoDate(new Date());
+ const item={id:Date.now().toString(),createdAt:created,unlockAt:addYear(created),title:title||'제목 없는 오늘',body,mood:selectedMood||'기록하지 않음',photo:photoData,futureQuestion:$('futureQuestion').value.trim(),reply:''};
+ letters.unshift(item);
+ try{persist()}catch(e){letters.shift();showToast('저장 공간이 부족해요. 사진을 빼고 다시 시도해주세요.');return}
+ $('memoryTitle').value='';$('memoryText').value='';$('futureQuestion').value='';$('photoInput').value='';$('photoPreview').hidden=true;$('photoPreview').src='';photoData='';selectedMood='';document.querySelectorAll('.mood').forEach(b=>b.classList.remove('selected'));
+ showSealAnimation();
+ showToast('편지가 봉인되었어요. 1년 뒤에 만나요!');
+ renderArchive();renderCalendar();renderStamps();renderAlbum();
+});
+function letterCard(x){
+ const ready=isReady(x);
+ const cardTitle = ready ? escapeHTML(x.title) : '봉인된 편지';
+ const cardText = ready ? `${escapeHTML(x.body.slice(0,75))}${x.body.length>75?'…':''}` : '1년 뒤에 열어볼 수 있어요. 그때까지 비밀로 간직할게요.';
+ return `<article class="letter" data-id="${x.id}"><div class="letter-date">${escapeHTML(x.createdAt)}</div><span class="status">${ready?'OPEN ✦':'SEALED 🔒'}</span><h3>${cardTitle}</h3><p>${cardText}</p></article>`;
+}
+function renderArchive(){
+ const filtered=letters.filter(x=>currentFilter==='all'||(currentFilter==='ready'?isReady(x):!isReady(x)));
+ $('archiveCount').textContent=`총 ${filtered.length}개의 편지`;
+ $('letterList').innerHTML=filtered.length?filtered.map(letterCard).join(''):`<div class="empty" style="grid-column:1/-1"><span class="big">📮</span>아직 보관된 편지가 없어요.<br>오늘의 기억을 첫 번째 편지로 보내볼까요?</div>`;
+}
+$('letterList').addEventListener('click',e=>{const card=e.target.closest('.letter');if(card)openDetail(card.dataset.id)});
+$('openedList').addEventListener('click',e=>{const card=e.target.closest('.letter');if(card)openDetail(card.dataset.id)});
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ currentFilter=btn.dataset.filter;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));renderArchive();
+}));
+function renderOpened(){
+ const opened=letters.filter(isReady);
+ $('openedList').innerHTML=opened.length?opened.map(letterCard).join(''):`<div class="empty" style="grid-column:1/-1"><span class="big">🕰️</span>아직 도착한 편지가 없어요.<br>일 년 뒤, 이곳에서 과거의 나를 만날 수 있어요.</div>`;
+}
+function openDetail(id){
+ const x=letters.find(v=>v.id===id);if(!x)return;
+ const ready=isReady(x);
+ $('detailContent').innerHTML=`<article class="detail"><div class="detail-inner"><div class="section-kicker">${ready?'UNSEALED LETTER':'SEALED TIME CAPSULE'}</div><h2>${ready?escapeHTML(x.title):'아직은 열 수 없는 편지'}</h2><div class="helper">${escapeHTML(x.createdAt)} 에 작성${ready?` · ${escapeHTML(x.mood)}의 하루`:''}</div>${ready?`<div class="body">${escapeHTML(x.body)}</div>${x.futureQuestion?`<div class="future-question"><strong>1년 전의 내가 남긴 질문</strong><br>${escapeHTML(x.futureQuestion)}</div>`:''}`:`<div class="empty"><span class="big">🔒</span>이 편지는 아직 봉인되어 있어요.<br>제목, 내용, 사진은 ${escapeHTML(x.unlockAt)} 이후에 확인할 수 있습니다.<br>조금만 더 기다려주세요.</div>`}${ready&&x.photo?`<img src="${x.photo}" alt="기억 사진">`:''}${ready?`<div class="reply-box"><div class="section-kicker">A REPLY TO MY PAST SELF</div><div class="card-title" style="font-size:17px">과거의 나에게 답장하기</div><p class="helper">그때의 나에게 지금 해주고 싶은 말을 적어보세요.</p><textarea id="replyText" placeholder="안녕, 1년 전의 나야...">${escapeHTML(x.reply||'')}</textarea><button class="primary" id="saveReply">답장 보관하기 ↗</button>${x.reply?`<div class="reply-saved">${escapeHTML(x.reply)}</div>`:''}</div>`:''}<div class="helper" style="text-align:center;margin-top:18px">TO. 미래의 나에게</div><div class="detail-actions"><button class="secondary" id="backArchive">← 목록으로</button><button class="secondary" id="deleteLetter">편지 삭제</button></div></div></article>`;
+ navigate('detailPage');
+ $('backArchive').onclick=()=>navigate('archive');
+ $('deleteLetter').onclick=()=>{if(confirm('이 편지를 정말 삭제할까요? 삭제하면 복구할 수 없어요.')){letters=letters.filter(v=>v.id!==id);persist();navigate('archive');showToast('편지를 삭제했어요.')}};
+ if(ready)$('saveReply').onclick=()=>{x.reply=$('replyText').value.trim();persist();showToast('과거의 나에게 답장을 보관했어요.');openDetail(id)};
+}
+function renderCalendar(){
+ const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();
+ $('calendarTitle').textContent=`${y}년 ${m+1}월`;
+ const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+ const headers=['일','월','화','수','목','금','토'];
+ let html=headers.map(d=>`<div class="calendar-day week">${d}</div>`).join('');
+ for(let i=0;i<first;i++)html+='<div></div>';
+ for(let d=1;d<=days;d++){
+  const key=isoDate(new Date(y,m,d)),has=letters.some(x=>x.createdAt===key);
+  html+=`<button class="calendar-day ${has?'has-letter':''}" data-date="${key}">${d}</button>`;
+ }
+ $('calendarGrid').innerHTML=html;
+ $('calendarGrid').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{
+  $('calendarGrid').querySelectorAll('.calendar-day').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+  const dayLetters=letters.filter(x=>x.createdAt===b.dataset.date);
+  $('calendarSelection').innerHTML=dayLetters.length?`${b.dataset.date} · ${dayLetters.length}개의 편지<br>${dayLetters.map(x=>`<button class="secondary" data-open="${x.id}">${isReady(x)?escapeHTML(x.title):'봉인된 편지'} 열기</button>`).join(' ')}`:`${b.dataset.date}에는 아직 남긴 편지가 없어요.`;
+  $('calendarSelection').querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>openDetail(btn.dataset.open));
+ });
+}
+$('prevMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar()};
+$('nextMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderCalendar()};
+function renderStamps(){
+ const ordered=[...letters].sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
+ $('stampCollection').innerHTML=ordered.length?ordered.map((x,i)=>`<div class="collect-stamp"><small>POSTAGE STAMP · ${String(i+1).padStart(3,'0')}</small><div class="stamp-art">${stampIcons[new Date(x.createdAt+'T12:00:00').getMonth()]}</div><strong>${isReady(x)?escapeHTML(x.title):'봉인된 기억'}</strong><small>${escapeHTML(x.createdAt)}</small></div>`).join(''):`<div class="empty" style="grid-column:1/-1"><span class="big">🎟️</span>첫 번째 편지를 보내면 나만의 우표가 생겨요.</div>`;
+}
+function renderAlbum(){
+ const ordered=[...letters].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+ $('albumContent').innerHTML=ordered.length?ordered.map(x=>`<article class="album-item" data-id="${x.id}">${isReady(x)&&x.photo?`<img src="${x.photo}" alt="기억 사진">`:`<div class="album-placeholder">${isReady(x)?'✉️':'🔒'}</div>`}<div class="section-kicker">${escapeHTML(x.createdAt)} · ${isReady(x)?'OPENED':'SEALED'}</div><h3>${isReady(x)?escapeHTML(x.title):'봉인된 기억'}</h3><p>${isReady(x)?`${escapeHTML(x.body.slice(0,95))}${x.body.length>95?'…':''}`:'1년 뒤에 이 기억의 제목과 이야기가 앨범에 나타납니다.'}</p></article>`).join(''):`<div class="empty" style="grid-column:1/-1"><span class="big">📖</span>아직 앨범에 담긴 기억이 없어요.</div>`;
+ $('albumContent').querySelectorAll('.album-item').forEach(card=>card.onclick=()=>openDetail(card.dataset.id));
+}
+$('exportBtn').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(letters,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dear-tomorrow-backup.json';a.click();URL.revokeObjectURL(url);showToast('기록 백업 파일을 만들었어요.');
+});
+updateStats();renderArrival();renderArchive();renderOpened();renderCalendar();renderStamps();renderAlbum();
+
+/* ===== 계정 · 문의 · 관리자 (이 브라우저에 저장) ===== */
+const K={users:'dtUsers',sess:'dtSession',reports:'dtReports',audit:'dtAudit',site:'dtSite',legacy:'dearTomorrowLetters_v1'},LK=id=>'dearTomorrowLetters_v1_'+id;
+const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},wr=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let me=null;
+async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dt:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of 'dt:'+p)h=(h*31+c.charCodeAt(0))|0;return'f'+h}}
+function refreshAll(){updateStats();renderArrival();renderArchive();renderOpened();renderCalendar();renderStamps();renderAlbum()}
+function gate(show,msg){$('authGate').style.display=show?'flex':'none';if(msg!==undefined)$('authMsg').textContent=msg}
+function audit(action,target){const a=rd(K.audit,[]);a.unshift({at:new Date().toLocaleString('ko-KR'),admin:me.email,action,target});wr(K.audit,a.slice(0,200))}
+function showSite(){const s=rd(K.site,{});$('siteNotice').hidden=!(s.enabled&&s.notice);if(s.enabled&&s.notice)$('siteNotice').textContent='📢 '+s.notice}
+function enter(u){me=u;STORE=LK(u.id);letters=loadLetters();selectedMood='';wr(K.sess,u.id);gate(false,'');$('navAdmin').hidden=u.role!=='admin';$('acctEmail').textContent=u.email;showSite();refreshAll();navigate('write')}
+function leave(){me=null;STORE='dearTomorrowLetters_v1_none';letters=[];localStorage.removeItem(K.sess);$('navAdmin').hidden=true;$('authPw').value='';gate(true,'');refreshAll()}
+$('signupBtn').onclick=async()=>{
+ const email=$('authEmail').value.trim().toLowerCase(),pw=$('authPw').value,us=rd(K.users,[]);
+ if(!/^\S+@\S+\.\S+$/.test(email))return gate(true,'이메일 형식을 확인해주세요.');
+ if(pw.length<6)return gate(true,'비밀번호는 6자 이상이어야 해요.');
+ if(us.some(u=>u.email===email))return gate(true,'이미 가입된 이메일이에요.');
+ const u={id:'u'+Date.now(),email,pw:await hash(pw),role:us.length?'user':'admin',suspended:false,createdAt:isoDate(new Date())};
+ us.push(u);wr(K.users,us);
+ const old=localStorage.getItem(K.legacy);if(old&&us.length===1){localStorage.setItem(LK(u.id),old);localStorage.removeItem(K.legacy)}
+ enter(u);showToast(u.role==='admin'?'관리자 계정으로 가입했어요.':'가입을 환영해요!');
+};
+$('loginBtn').onclick=async()=>{
+ const email=$('authEmail').value.trim().toLowerCase(),u=rd(K.users,[]).find(x=>x.email===email);
+ if(!u||u.pw!==await hash($('authPw').value))return gate(true,'이메일 또는 비밀번호를 확인해주세요.');
+ if(u.suspended)return gate(true,'이용이 정지된 계정이에요.');enter(u);
+};
+$('authPw').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
+$('logoutBtn').onclick=leave;
+function renderHelp(){
+ if(!me)return;const rows=rd(K.reports,[]).filter(r=>r.uid===me.id).reverse();
+ $('rList').innerHTML=rows.length?rows.map(r=>`<div class="report-item"><b>[${escapeHTML(r.type)}]</b> ${escapeHTML(r.message)}<br><span class="helper">${r.status==='done'?'답변 완료':'접수됨'}</span>${r.answer?`<div class="ans">${escapeHTML(r.answer)}</div>`:''}</div>`).join(''):'보낸 문의가 아직 없어요.';
+}
+$('rSend').onclick=()=>{const m=$('rMsg').value.trim();if(!m)return showToast('내용을 적어주세요.');
+ const r=rd(K.reports,[]);r.push({id:'r'+Date.now(),uid:me.id,email:me.email,type:$('rType').value,message:m,status:'open',answer:'',createdAt:new Date().toLocaleString('ko-KR')});wr(K.reports,r);$('rMsg').value='';showToast('문의가 접수되었어요.');renderHelp()};
+function removeUser(id){localStorage.removeItem(LK(id));wr(K.users,rd(K.users,[]).filter(u=>u.id!==id));wr(K.reports,rd(K.reports,[]).filter(r=>r.uid!==id))}
+$('withdrawBtn').onclick=()=>{if(!confirm('정말 탈퇴할까요? 모든 편지가 삭제되고 복구할 수 없어요.'))return;const id=me.id;if(me.role==='admin'&&rd(K.users,[]).some(u=>u.role==='admin'&&u.id!==id)===false&&rd(K.users,[]).length>1&&!confirm('유일한 관리자예요. 그래도 탈퇴할까요?'))return;removeUser(id);leave();showToast('탈퇴가 완료되었어요.')};
+/* 관리자 */
+const adminStats=()=>{const us=rd(K.users,[]),t0=isoDate(new Date()),t7=isoDate(new Date(Date.now()+7*864e5)),days={},per={};let total=0,week=0;
+ us.forEach(u=>{const l=rd(LK(u.id),[]);per[u.id]=l.length;l.forEach(x=>{total++;days[x.createdAt]=(days[x.createdAt]||0)+1;if(x.unlockAt>=t0&&x.unlockAt<=t7)week++})});return{us,total,week,days,per}};
+function renderAdmin(){
+ if(!me||me.role!=='admin')return;const st=adminStats(),rep=rd(K.reports,[]);
+ $('kUsers').textContent=st.us.length;$('kLetters').textContent=st.total;$('kWeek').textContent=st.week;$('kOpen').textContent=rep.filter(r=>r.status==='open').length;
+ const list=[...Array(14)].map((_,i)=>isoDate(new Date(Date.now()+(i-13)*864e5))),max=Math.max(1,...list.map(d=>st.days[d]||0));
+ $('bars').innerHTML=list.map(d=>`<div class="bar"><em>${st.days[d]||0}</em><i style="height:${Math.round((st.days[d]||0)/max*100)}%"></i><span>${d.slice(5)}</span></div>`).join('');
+ const q=$('uq').value.trim().toLowerCase();
+ $('uBody').innerHTML=st.us.filter(u=>!q||u.email.includes(q)).map(u=>`<tr><td>${escapeHTML(u.email)}${u.role==='admin'?' <span class="tag ok">ADMIN</span>':''}</td><td>${escapeHTML(u.createdAt)}</td><td>${st.per[u.id]}통</td><td><span class="tag ${u.suspended?'warn':''}">${u.suspended?'정지':'정상'}</span></td><td>${u.role==='admin'?'':`<div class="row-actions"><button class="secondary" data-s="${u.id}">${u.suspended?'정지 해제':'정지'}</button><button class="secondary" data-d="${u.id}">삭제</button></div>`}</td></tr>`).join('')||'<tr><td colspan="5">회원이 없어요.</td></tr>';
+ $('uBody').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const us=rd(K.users,[]),u=us.find(x=>x.id===b.dataset.s);if(!confirm(`${u.email} 계정을 ${u.suspended?'정지 해제':'정지'}할까요?`))return;u.suspended=!u.suspended;wr(K.users,us);audit(u.suspended?'계정 정지':'정지 해제',u.email);renderAdmin()});
+ $('uBody').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const u=rd(K.users,[]).find(x=>x.id===b.dataset.d);if(!confirm(`${u.email} 회원과 모든 편지를 영구 삭제할까요?`))return;removeUser(u.id);audit('회원 삭제',u.email);renderAdmin()});
+ const rows=[...rep].sort((a,b)=>(a.status==='open'?0:1)-(b.status==='open'?0:1));
+ $('rBody').innerHTML=rows.map(r=>`<div class="paper-card" style="margin-bottom:14px"><span class="tag ${r.status==='open'?'warn':'ok'}">${r.status==='open'?'미처리':'완료'}</span> <b>[${escapeHTML(r.type)}]</b> ${escapeHTML(r.email)} · <span class="helper">${escapeHTML(r.createdAt)}</span><p style="line-height:1.9">${escapeHTML(r.message)}</p><textarea id="a_${r.id}" placeholder="답변 작성" style="min-height:70px">${escapeHTML(r.answer||'')}</textarea><div class="row-actions" style="margin-top:10px"><button class="secondary" data-a="${r.id}">답변 저장 · 완료 처리</button><button class="secondary" data-x="${r.id}">삭제</button></div></div>`).join('')||'<div class="empty"><span class="big">📭</span>접수된 문의가 없어요.</div>';
+ $('rBody').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const all=rd(K.reports,[]),r=all.find(x=>x.id===b.dataset.a);r.answer=$('a_'+r.id).value.trim();r.status='done';wr(K.reports,all);audit('문의 답변',r.email);showToast('저장했어요.');renderAdmin()});
+ $('rBody').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(!confirm('이 문의를 삭제할까요?'))return;wr(K.reports,rd(K.reports,[]).filter(x=>x.id!==b.dataset.x));audit('문의 삭제',b.dataset.x);renderAdmin()});
+ const site=rd(K.site,{});$('nText').value=site.notice||'';$('nOn').checked=!!site.enabled;
+ $('aBody').innerHTML=rd(K.audit,[]).map(a=>`<tr><td>${escapeHTML(a.at)}</td><td>${escapeHTML(a.admin)}</td><td>${escapeHTML(a.action)}</td><td>${escapeHTML(a.target)}</td></tr>`).join('')||'<tr><td colspan="4">기록이 없어요.</td></tr>';
+}
+$('uq').oninput=renderAdmin;
+$('nSave').onclick=()=>{wr(K.site,{notice:$('nText').value.trim(),enabled:$('nOn').checked});audit('공지 수정',$('nOn').checked?'표시':'숨김');showSite();showToast('저장했어요.')};
+document.querySelectorAll('#aTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#aTabs .tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.apanel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.at))});
+/* 자동 로그인 */
+(()=>{const u=rd(K.users,[]).find(x=>x.id===localStorage.getItem(K.sess));if(u&&!u.suspended)enter(u);else if(u)localStorage.removeItem(K.sess)})();
+</script>
+</body>
+</html>

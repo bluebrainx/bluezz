@@ -1,0 +1,18 @@
+PHP syntax check
+UTC 2026-08-26 06:39:10
+
+OK  admin/credentials.php
+OK  admin/index.php
+OK  gallery01/config.php
+OK  gallery01/index.php
+OK  gallery02/config.php
+OK  gallery02/index.php
+OK  gallery03/config.php
+OK  gallery03/index.php
+OK  gallery04/config.php
+OK  gallery04/index.php
+OK  includes/functions.php
+OK  includes/gallery-page.php
+OK  index.php
+
+Local functional smoke test: root 200 / gallery01 200 / admin login 200 / server config save OK

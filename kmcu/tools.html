@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, "Malgun Gothic", sans-serif;
+    background: #ffffff;
+  }
+
+  .ai-title {
+    display: flex;
+    align-items: flex-end;
+    max-width: 800px;
+    min-height: 40px;
+    margin: 0 auto;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
+    padding: 4px;
+  }
+
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 800px;
+    margin: 0 auto;
+    column-gap: 8px;
+    row-gap: 6px;
+    padding: 6px;
+  }
+
+  .ai-item {
+    min-height: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 18px 6px;
+    border: 1px solid #e2e5e9;
+    border-radius: 12px;
+    background: #fff;
+    text-decoration: none;
+    color: #222;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .ai-item:hover {
+    background: #f4f7fa;
+    transform: translateY(-3px);
+  }
+
+  .ai-item img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  .ai-item span {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 480px) {
+    .ai-grid {
+      gap: 6px;
+    }
+
+    .ai-item {
+      min-height: 20px;
+      padding: 4px 3px;
+      gap: 6px;
+    }
+
+    .ai-item img {
+      width: 36px;
+      height: 36px;
+    }
+
+    .ai-item span {
+      font-size: 12px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="ai-title">■ 번역</div>
+<div class="ai-grid">
+
+  <a class="ai-item" href="https://translate.google.co.kr/?sl=auto&tl=ko&op=translate" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=translate.google.com&sz=128" alt="Google Translate">
+    <span>구글 번역기</span>
+  </a>
+
+  <a class="ai-item" href="https://papago.naver.com/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=papago.naver.com&sz=128" alt="Papago">
+    <span>Papago</span>
+  </a>
+  <a class="ai-item" href="https://chatgpt.com/ko-KR/translate/" target="_blank" rel="noopener">
+    <img decoding="async" src="https://chatgpt.com/favicon.ico" alt="ChatGPT">
+    <span>ChatGPT</span>
+  </a>
+</div>
+
+<div class="ai-title">■ AI Tools</div>
+<div class="ai-grid">
+
+  <a class="ai-item" href="https://chatgpt.com/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128" alt="ChatGPT">
+    <span>ChatGPT</span>
+  </a>
+
+  <a class="ai-item" href="https://flow.google.com/" target="_blank" rel="noopener">
+    <img src="https://play-lh.googleusercontent.com/c5Afy-teAHSiZTZUfNk66rSUcuFIz7ZubFDMKR7eiXymy5GpL4Loc42Vxac_BHHpPb4N1wNjFlvW1iuOKcIh12o=s0-br30" alt="FLOW">
+    <span>FLOW</span>
+  </a>
+
+  <a class="ai-item" href="https://gemini.google.com/app" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128" alt="Gemini">
+    <span>Gemini</span>
+  </a>
+
+  <a class="ai-item" href="https://grok.com/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=grok.com&sz=128" alt="Grok">
+    <span>Grok</span>
+  </a>
+
+  <a class="ai-item" href="https://manus.im/app" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=manus.im&sz=128" alt="Manus">
+    <span>Manus</span>
+  </a>
+
+  <a class="ai-item" href="https://www.genspark.ai/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=genspark.ai&sz=128" alt="Genspark">
+    <span>Genspark</span>
+  </a>
+
+  <a class="ai-item" href="https://claude.ai/new" target="_blank" rel="noopener">
+    <img src="https://img.icons8.com/ios-filled/100/claude-ai.png" alt="Claude">
+    <span>Claude</span>
+  </a>
+
+  <a class="ai-item" href="https://www.midjourney.com/imagine" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=midjourney.com&sz=128" alt="Midjourney">
+    <span>Midjourney</span>
+  </a>
+
+  <a class="ai-item" href="https://higgsfield.ai/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=higgsfield.ai&sz=128" alt="Higgsfield">
+    <span>Higgsfield</span>
+  </a>
+
+  <a class="ai-item" href="https://app.vizcom.com/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=vizcom.com&sz=128" alt="Vizcom">
+    <span>Vizcom</span>
+  </a>
+
+</div>
+
+<div class="ai-title">■ CODING</div>
+
+<div class="ai-grid">
+
+  <a class="ai-item" href="https://cursor.com/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=cursor.com&sz=128" alt="Cursor">
+    <span>Cursor</span>
+  </a>
+
+  <a class="ai-item" href="https://code.visualstudio.com/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=code.visualstudio.com&sz=128" alt="VS Code">
+    <span>VS Code</span>
+  </a>
+
+  <a class="ai-item" href="https://git-scm.com/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=git-scm.com&sz=128" alt="git">
+    <span>git</span>
+  </a>
+
+  <a class="ai-item" href="https://github.com/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=github.com&sz=128" alt="github">
+    <span>github</span>
+  </a>
+
+  <a class="ai-item" href="https://supabase.com/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=supabase.com&sz=128" alt="Supabase">
+    <span>Supabase</span>
+  </a>
+
+  <a class="ai-item" href="https://vercel.com/" target="_blank" rel="noopener">
+    <img src="https://www.google.com/s2/favicons?domain=vercel.com&sz=128" alt="Vercel">
+    <span>Vercel</span>
+  </a>
+
+</div>
+<div class="ai-title">■ Other</div>
+<div class="ai-grid">
+  <a class="ai-item" href="https://www.notion.com/" target="_blank" rel="noopener">
+  <img decoding="async" src="https://www.google.com/s2/favicons?domain=notion.com&#038;sz=128" alt="Notion">
+  <span>Notion</span>
+  </a>
+  <a class="ai-item" href="https://comfy.org/" target="_blank" rel="noopener">
+    <img decoding="async" src="https://t1.gstatic.com/faviconV2?client=SOCIAL&#038;type=FAVICON&#038;fallback_opts=TYPE,SIZE,URL&#038;url=http://comfy.com&#038;size=128" alt="ComfyUI">
+    <span>ComfyUI</span>
+  </a>
+  <a class="ai-item" href="https://squoosh.app/" target="_blank" rel="noopener">
+    <img decoding="async" src="https://t2.gstatic.com/faviconV2?client=SOCIAL&#038;type=FAVICON&#038;fallback_opts=TYPE,SIZE,URL&#038;url=http://squoosh.app&#038;size=128" alt="Squoosh">
+    <span>Squoosh</span>
+  </a>
+  <a class="ai-item" href="https:https://www.capcut.com/ko-kr/" target="_blank" rel="noopener">
+  <img decoding="async" src="https://www.google.com/s2/favicons?domain=capcut.com&#038;sz=128" alt="Capcut">
+  <span>Capcut</span>
+  </a>
+</div>
+
+</body>
+</html>

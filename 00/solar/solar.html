@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>태양계 운동 관측소</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#070b16; --panel:rgba(12,18,34,.82); --line:rgba(170,190,230,.16);
+  --fg:#e8edf8; --fg2:#9aa8c7; --accent:#f6c46a; --accent2:#7fb6ff;
+  --font:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:var(--font);font-weight:300;overflow:hidden}
+#stage{position:fixed;inset:0}
+canvas{display:block;touch-action:none}
+.label{position:absolute;transform:translate(-50%,-130%);pointer-events:auto;cursor:pointer;font-size:12px;color:var(--fg2);white-space:nowrap;letter-spacing:.02em;transition:color .15s}
+.label.on{color:var(--accent);font-weight:600}
+.label.hid{display:none}
+
+#panel{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:16px;width:300px;max-height:calc(100% - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  overflow:auto;background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px}
+h1{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
+.sub{font-size:12px;color:var(--fg2);margin:0 0 14px}
+.date{font-size:22px;font-weight:300;letter-spacing:.02em;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:8px;margin:8px 0}
+.row span{font-size:12px;color:var(--fg2);flex:0 0 72px}
+input[type=range]{flex:1;accent-color:var(--accent)}
+button{font:inherit;font-size:12px;font-weight:400;color:var(--fg);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.12)}
+button.on{background:var(--accent);color:#1b1407;border-color:transparent;font-weight:600}
+button:focus-visible,.label:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.planets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.planets button{display:flex;align-items:center;gap:6px;padding:7px 8px;justify-content:center}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+#info h2{font-size:20px;font-weight:600;margin:12px 0 2px}
+#info h2 small{font-size:12px;font-weight:300;color:var(--fg2);margin-left:6px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:10px 0 0;font-size:13px;font-variant-numeric:tabular-nums}
+dt{color:var(--fg2);font-weight:300}
+dd{margin:0;text-align:right}
+dd b{font-weight:600;color:var(--accent)}
+.note{font-size:11px;color:var(--fg2);line-height:1.5;margin:12px 0 0}
+#hint{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--fg2);opacity:.8}
+
+@media (max-width:640px){
+  #panel{top:auto;left:8px;right:8px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-height:52%;padding:14px}
+  .planets{grid-template-columns:repeat(4,1fr)}
+  #hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .label{transition:none} }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+
+<aside id="panel" aria-label="제어판">
+  <h1>태양계 운동 관측소</h1>
+  <p class="sub">행성을 누르면 실시간 위치와 속도를 볼 수 있어요</p>
+  <p class="date" id="date"></p>
+
+  <div class="row"><span>시간 배속</span><input type="range" id="speed" min="0" max="6" step="1" value="2" aria-label="시간 배속"></div>
+  <div class="btns">
+    <button id="play" class="on">일시정지</button>
+    <button id="now">오늘로</button>
+    <button id="scale">실제 거리비</button>
+    <button id="orbits" class="on">궤도선</button>
+    <button id="lbl" class="on">이름표</button>
+  </div>
+  <div class="row"><span>초당 진행</span><b id="speedTxt" style="font-weight:400;font-size:13px"></b></div>
+
+  <hr>
+  <div class="planets" id="plist"></div>
+
+  <div id="info"></div>
+  <p class="note">궤도는 J2000 궤도 요소로 계산한 타원이며 속도는 비스비바(vis-viva) 식으로 매 순간 구합니다. 행성 크기는 보기 쉽도록 과장되어 있습니다.</p>
+</aside>
+<p id="hint">드래그: 회전 · 휠: 확대/축소 · 더블클릭: 추적 해제</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ---------- 데이터 (J2000 평균 궤도 요소) ----------
+const AU=1.495978707e8, GM=1.32712440018e11, DAY=86400;
+const P=[
+ {n:'수성',en:'Mercury',a:0.38710,e:0.20563,w:77.456,L:252.251,T:87.969,R:2440,rot:1407.6,col:0xb8b0a8},
+ {n:'금성',en:'Venus',  a:0.72333,e:0.00677,w:131.533,L:181.980,T:224.701,R:6052,rot:-5832.5,col:0xe8c98f},
+ {n:'지구',en:'Earth',  a:1.00000,e:0.01671,w:102.937,L:100.464,T:365.256,R:6371,rot:23.93,col:0x5f9df0},
+ {n:'화성',en:'Mars',   a:1.52366,e:0.09341,w:336.041,L:355.453,T:686.980,R:3390,rot:24.62,col:0xd7673e},
+ {n:'목성',en:'Jupiter',a:5.20336,e:0.04839,w:14.331,L:34.404,T:4332.59,R:69911,rot:9.93,col:0xd9b08c},
+ {n:'토성',en:'Saturn', a:9.53707,e:0.05415,w:92.432,L:49.944,T:10759.2,R:58232,rot:10.66,col:0xe6d3a3,ring:true},
+ {n:'천왕성',en:'Uranus',a:19.1913,e:0.04717,w:170.964,L:313.232,T:30688.5,R:25362,rot:-17.24,col:0x9fd8e0},
+ {n:'해왕성',en:'Neptune',a:30.0690,e:0.00859,w:44.971,L:304.880,T:60182,R:24622,rot:16.11,col:0x4f6fe6},
+];
+const J2000=Date.UTC(2000,0,1,12);
+const rad=d=>d*Math.PI/180;
+
+// 케플러 방정식 → 태양 중심 위치(AU) 와 순간 속도(km/s)
+function state(p,ms){
+  const d=(ms-J2000)/DAY/1000;
+  const M=rad(((p.L-p.w)+360*d/p.T)%360);
+  let E=M; for(let i=0;i<8;i++) E-= (E-p.e*Math.sin(E)-M)/(1-p.e*Math.cos(E));
+  const nu=2*Math.atan2(Math.sqrt(1+p.e)*Math.sin(E/2),Math.sqrt(1-p.e)*Math.cos(E/2));
+  const r=p.a*(1-p.e*Math.cos(E));
+  const lon=nu+rad(p.w);
+  const rk=r*AU, v=Math.sqrt(GM*(2/rk-1/(p.a*AU)));
+  return {r,lon,x:r*Math.cos(lon),y:r*Math.sin(lon),v,nu};
+}
+
+// ---------- 씬 ----------
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(50,1,0.1,5000);
+scene.add(new THREE.AmbientLight(0xffffff,.18));
+const sunLight=new THREE.PointLight(0xfff2d0,2.2,0,1.2); scene.add(sunLight);
+
+// 별 배경
+{ const g=new THREE.BufferGeometry(), n=2500, a=new Float32Array(n*3);
+  for(let i=0;i<n*3;i++){ a[i]=(Math.random()-.5)*2; }
+  for(let i=0;i<n;i++){ const l=Math.hypot(a[i*3],a[i*3+1],a[i*3+2])||1, R=1800+Math.random()*400;
+    a[i*3]*=R/l;a[i*3+1]*=R/l;a[i*3+2]*=R/l; }
+  g.setAttribute('position',new THREE.BufferAttribute(a,3));
+  scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xcfd8ee,size:1.6,sizeAttenuation:false,transparent:true,opacity:.75}))); }
+
+// 태양
+const sun=new THREE.Mesh(new THREE.SphereGeometry(3.2,48,48),new THREE.MeshBasicMaterial({color:0xffd27a}));
+scene.add(sun);
+const glow=new THREE.Mesh(new THREE.SphereGeometry(4.6,32,32),new THREE.MeshBasicMaterial({color:0xffb347,transparent:true,opacity:.14,depthWrite:false}));
+scene.add(glow);
+
+// 거리 스케일: 압축(√a) 또는 실제 비율(선형)
+let realScale=false;
+const DIST=a=>realScale? a*9 : Math.sqrt(a)*24;
+const SIZE=R=>0.55+Math.log10(R/2000)*1.2;
+
+const labelsEl=document.getElementById('labels');
+const bodies=P.map((p,i)=>{
+  const g=new THREE.Group();
+  const m=new THREE.Mesh(new THREE.SphereGeometry(SIZE(p.R),32,32),new THREE.MeshStandardMaterial({color:p.col,roughness:.85,metalness:0}));
+  g.add(m);
+  if(p.ring){ const r=new THREE.Mesh(new THREE.RingGeometry(SIZE(p.R)*1.4,SIZE(p.R)*2.3,64),
+    new THREE.MeshBasicMaterial({color:0xd8c9a0,side:THREE.DoubleSide,transparent:true,opacity:.55}));
+    r.rotation.x=Math.PI/2*0.85; g.add(r); }
+  scene.add(g);
+  const orbit=new THREE.LineLoop(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:p.col,transparent:true,opacity:.35}));
+  scene.add(orbit);
+  const lab=document.createElement('button'); lab.className='label'; lab.textContent=p.n; lab.style.cssText='background:none;border:0;padding:0;font:inherit;font-size:12px';
+  lab.onclick=()=>select(i); labelsEl.appendChild(lab);
+  return {p,g,m,orbit,lab};
+});
+function buildOrbits(){
+  bodies.forEach(b=>{ const pts=[]; for(let k=0;k<180;k++){ const nu=k/180*2*Math.PI, r=b.p.a*(1-b.p.e*b.p.e)/(1+b.p.e*Math.cos(nu)), l=nu+rad(b.p.w);
+      pts.push(new THREE.Vector3(DIST(r)*Math.cos(l),0,-DIST(r)*Math.sin(l))); }
+    b.orbit.geometry.dispose(); b.orbit.geometry=new THREE.BufferGeometry().setFromPoints(pts); });
+}
+buildOrbits();
+
+// ---------- 카메라 조작 (드래그/휠/핀치) ----------
+let yaw=0.6,pitch=0.55,dist=120,target=new THREE.Vector3(),follow=-1;
+function updateCam(){
+  if(follow>=0) target.copy(bodies[follow].g.position);
+  cam.position.set(target.x+dist*Math.cos(pitch)*Math.sin(yaw),target.y+dist*Math.sin(pitch),target.z+dist*Math.cos(pitch)*Math.cos(yaw));
+  cam.lookAt(target);
+}
+const el=renderer.domElement; let drag=null,pinch=null;
+el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{ if(!drag)return; yaw-=(e.clientX-drag.x)*.006; pitch=Math.max(.05,Math.min(1.5,pitch+(e.clientY-drag.y)*.006)); drag={x:e.clientX,y:e.clientY}; });
+el.addEventListener('pointerup',()=>drag=null);
+el.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(8,Math.min(900,dist*(1+e.deltaY*.001)))},{passive:false});
+el.addEventListener('touchstart',e=>{ if(e.touches.length===2){drag=null;pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)} },{passive:true});
+el.addEventListener('touchmove',e=>{ if(e.touches.length===2&&pinch){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); dist=Math.max(8,Math.min(900,dist*pinch/d)); pinch=d;} },{passive:true});
+el.addEventListener('dblclick',()=>{follow=-1;target.set(0,0,0);dist=120;});
+
+// ---------- UI ----------
+const SPEEDS=[0,1,7,30,180,365,3650], SPEEDTXT=['정지','1일','7일','30일','180일','1년','10년'];
+let speedIdx=2, playing=true, simTime=Date.now(), selected=2, showOrbits=true, showLabels=true;
+const $=id=>document.getElementById(id);
+$('speed').oninput=e=>{speedIdx=+e.target.value;$('speedTxt').textContent=SPEEDTXT[speedIdx]};
+$('speedTxt').textContent=SPEEDTXT[speedIdx];
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'일시정지':'재생';$('play').classList.toggle('on',playing)};
+$('now').onclick=()=>simTime=Date.now();
+$('scale').onclick=()=>{realScale=!realScale;$('scale').classList.toggle('on',realScale);buildOrbits();dist=realScale?220:120;};
+$('orbits').onclick=()=>{showOrbits=!showOrbits;$('orbits').classList.toggle('on',showOrbits);bodies.forEach(b=>b.orbit.visible=showOrbits)};
+$('lbl').onclick=()=>{showLabels=!showLabels;$('lbl').classList.toggle('on',showLabels)};
+const plist=$('plist');
+bodies.forEach((b,i)=>{ const bt=document.createElement('button'); bt.innerHTML=`<i class="dot" style="background:#${b.p.col.toString(16).padStart(6,'0')}"></i>${b.p.n}`; bt.onclick=()=>select(i); plist.appendChild(bt); b.btn=bt; });
+function select(i){ selected=i; follow=i; dist=Math.max(10,SIZE(bodies[i].p.R)*9); bodies.forEach((b,k)=>{b.btn.classList.toggle('on',k===i);b.lab.classList.toggle('on',k===i)}); }
+select(2); follow=-1; dist=120;
+
+const fmt=(n,d=2)=>n.toLocaleString('ko-KR',{maximumFractionDigits:d,minimumFractionDigits:d});
+function renderInfo(){
+  const b=bodies[selected], p=b.p, s=state(p,simTime);
+  const deg=((s.lon*180/Math.PI)%360+360)%360;
+  $('info').innerHTML=`<h2>${p.n}<small>${p.en}</small></h2>
+  <dl>
+   <dt>현재 공전 속도</dt><dd><b>${fmt(s.v)} km/s</b></dd>
+   <dt>태양과의 거리</dt><dd>${fmt(s.r,3)} AU <span style="color:var(--fg2)">(${fmt(s.r*AU/1e6,1)}백만 km)</span></dd>
+   <dt>황경 (궤도상 각도)</dt><dd>${fmt(deg,1)}°</dd>
+   <dt>위치 x, y</dt><dd>${fmt(s.x,3)}, ${fmt(s.y,3)} AU</dd>
+   <dt>평균 속도</dt><dd>${fmt(Math.sqrt(GM/(p.a*AU)))} km/s</dd>
+   <dt>공전 주기</dt><dd>${p.T<1000?fmt(p.T,1)+'일':fmt(p.T/365.25,1)+'년'}</dd>
+   <dt>자전 주기</dt><dd>${fmt(Math.abs(p.rot),1)}시간${p.rot<0?' (역행)':''}</dd>
+   <dt>이심률</dt><dd>${fmt(p.e,4)}</dd>
+   <dt>반지름</dt><dd>${fmt(p.R,0)} km</dd>
+  </dl>`;
+}
+
+// ---------- 루프 ----------
+let last=performance.now();
+function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+const tmp=new THREE.Vector3();
+function frame(now){
+  const dt=(now-last)/1000; last=now;
+  if(playing) simTime+=dt*SPEEDS[speedIdx]*DAY*1000;
+  const d=new Date(simTime);
+  $('date').textContent=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;
+  bodies.forEach(b=>{ const s=state(b.p,simTime); b.g.position.set(DIST(s.r)*Math.cos(s.lon),0,-DIST(s.r)*Math.sin(s.lon));
+    b.m.rotation.y+= dt*SPEEDS[speedIdx]*24/b.p.rot*0.05; });
+  glow.rotation.y+=dt*.1;
+  updateCam(); renderer.render(scene,cam);
+  bodies.forEach(b=>{ tmp.copy(b.g.position).project(cam); const vis=showLabels&&tmp.z<1;
+    b.lab.classList.toggle('hid',!vis); if(vis){ b.lab.style.left=(tmp.x*.5+.5)*innerWidth+'px'; b.lab.style.top=(-tmp.y*.5+.5)*innerHeight+'px'; } });
+  renderInfo();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

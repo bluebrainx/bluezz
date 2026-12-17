@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"boards":{"notice":{"id":"notice","name":"공지사항","type":"notice","status":"active","per_page":10,"tone":"pink","show_author":0,"show_date":0,"created_at":"2026-12-08 16:23:43"},"2026-2":{"id":"2026-2","name":"2026-2학기","type":"general","status":"active","per_page":10,"tone":"green","show_author":1,"show_date":1,"created_at":"2026-12-08 16:23:43"},"2026-1":{"id":"2026-1","name":"2026-1학기","type":"general","status":"archived","per_page":10,"tone":"gray","show_author":1,"show_date":1,"created_at":"2026-12-08 16:23:43"}}}

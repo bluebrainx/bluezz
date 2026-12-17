@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               maximum-scale=1.0,
+               user-scalable=no">
+
+<title>가위바위보 - 2인 게임</title>
+
+
+<!-- PeerJS : 휴대폰끼리 연결 -->
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+<!-- QR Code -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+
+<style>
+
+* {
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body {
+
+    margin:0;
+
+    font-family:
+        Arial,
+        "Noto Sans KR",
+        sans-serif;
+
+    min-height:100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #667eea,
+            #764ba2
+        );
+
+    color:#222;
+}
+
+
+.container {
+
+    width:100%;
+
+    max-width:500px;
+
+    margin:auto;
+
+    padding:15px;
+}
+
+
+.card {
+
+    background:white;
+
+    border-radius:25px;
+
+    padding:22px 18px;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,.22);
+
+}
+
+
+h1 {
+
+    text-align:center;
+
+    margin:3px 0 5px;
+
+    font-size:30px;
+
+}
+
+
+.subtitle {
+
+    text-align:center;
+
+    color:#888;
+
+    font-size:14px;
+
+    margin-bottom:22px;
+
+}
+
+
+.hidden {
+
+    display:none !important;
+}
+
+
+/* =========================
+   입력
+========================= */
+
+input {
+
+    width:100%;
+
+    padding:16px;
+
+    border:2px solid #ddd;
+
+    border-radius:14px;
+
+    font-size:19px;
+
+    text-align:center;
+
+    outline:none;
+
+    margin-bottom:10px;
+}
+
+
+input:focus {
+
+    border-color:#667eea;
+}
+
+
+.main-btn {
+
+    width:100%;
+
+    padding:16px;
+
+    border:0;
+
+    border-radius:14px;
+
+    background:#667eea;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    margin-top:8px;
+}
+
+
+.main-btn:active {
+
+    transform:scale(.97);
+}
+
+
+/* =========================
+   방
+========================= */
+
+.room-box {
+
+    background:#f3f5ff;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    text-align:center;
+
+    margin:15px 0;
+}
+
+
+.room-code {
+
+    font-size:36px;
+
+    font-weight:bold;
+
+    letter-spacing:7px;
+
+    color:#667eea;
+
+    margin:12px 0;
+}
+
+
+#qrcode {
+
+    display:flex;
+
+    justify-content:center;
+
+    margin:20px 0;
+}
+
+
+.copy-btn {
+
+    border:0;
+
+    background:#667eea;
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+    font-size:14px;
+}
+
+
+.status {
+
+    text-align:center;
+
+    background:#f7f7f7;
+
+    padding:13px;
+
+    border-radius:12px;
+
+    margin:12px 0;
+
+    color:#555;
+}
+
+
+/* =========================
+   플레이어
+========================= */
+
+.players {
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin:15px 0;
+}
+
+
+.player {
+
+    width:42%;
+
+    background:#f7f7f7;
+
+    border-radius:18px;
+
+    padding:13px 5px;
+
+    text-align:center;
+}
+
+
+.player-name {
+
+    font-weight:bold;
+
+    font-size:16px;
+
+    overflow:hidden;
+
+    text-overflow:ellipsis;
+
+    white-space:nowrap;
+}
+
+
+.score {
+
+    font-size:32px;
+
+    font-weight:bold;
+
+    color:#667eea;
+
+    margin-top:3px;
+}
+
+
+.vs {
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    color:#999;
+}
+
+
+/* =========================
+   라운드
+========================= */
+
+.round-info {
+
+    text-align:center;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    margin:12px 0;
+}
+
+
+.timer {
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    background:#667eea;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    margin:15px auto;
+
+    font-size:38px;
+
+    font-weight:bold;
+
+    transition:.2s;
+}
+
+
+.timer.warning {
+
+    background:#e53935;
+
+    transform:scale(1.08);
+}
+
+
+/* =========================
+   가위바위보
+========================= */
+
+.choices {
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:15px;
+}
+
+
+.choice {
+
+    flex:1;
+
+    border:2px solid #ddd;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:13px 3px;
+
+    font-size:42px;
+
+    transition:.15s;
+}
+
+
+.choice span {
+
+    display:block;
+
+    font-size:14px;
+
+    margin-top:5px;
+
+    color:#555;
+}
+
+
+.choice:active {
+
+    transform:scale(.9);
+}
+
+
+.choice.selected {
+
+    border-color:#667eea;
+
+    background:#eef0ff;
+}
+
+
+/* =========================
+   결과
+========================= */
+
+.result {
+
+    text-align:center;
+
+    margin:18px 0;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:#f5f5f5;
+}
+
+
+.result-title {
+
+    font-size:27px;
+
+    font-weight:bold;
+
+    margin-bottom:12px;
+}
+
+
+.hands {
+
+    font-size:50px;
+}
+
+
+.result-detail {
+
+    margin-top:10px;
+
+    color:#666;
+
+    font-size:14px;
+}
+
+
+/* =========================
+   최종
+========================= */
+
+.final {
+
+    text-align:center;
+
+    padding:25px 10px;
+}
+
+
+.final-icon {
+
+    font-size:70px;
+}
+
+
+.final-title {
+
+    font-size:32px;
+
+    font-weight:bold;
+
+    margin:10px 0;
+}
+
+
+.final-score {
+
+    font-size:25px;
+
+    margin:15px;
+}
+
+
+.rematch {
+
+    width:100%;
+
+    padding:16px;
+
+    background:#222;
+
+    color:white;
+
+    border:0;
+
+    border-radius:14px;
+
+    font-size:18px;
+
+    font-weight:bold;
+}
+
+
+.small {
+
+    text-align:center;
+
+    color:#999;
+
+    font-size:12px;
+
+    line-height:1.6;
+
+    margin-top:15px;
+}
+
+
+.connection {
+
+    text-align:center;
+
+    font-size:13px;
+
+    margin-top:10px;
+}
+
+
+.online {
+
+    color:#16a34a;
+
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+<div class="card">
+
+
+<h1>✊ 가위바위보 ✌️</h1>
+
+<div class="subtitle">
+    2명이서 즐기는 모바일 게임
+</div>
+
+
+<!-- ==================================================
+     시작 화면
+================================================== -->
+
+<div id="startScreen">
+
+
+    <input
+        id="nickname"
+        maxlength="10"
+        placeholder="닉네임을 입력하세요">
+
+
+    <button
+        class="main-btn"
+        onclick="createRoom()">
+
+        🎮 방 만들기
+
+    </button>
+
+
+    <div style="
+        text-align:center;
+        margin:18px 0;
+        color:#aaa;
+    ">
+
+        또는
+
+    </div>
+
+
+    <input
+        id="roomInput"
+        maxlength="6"
+        inputmode="numeric"
+        placeholder="게임방 코드">
+
+
+    <button
+        class="main-btn"
+        onclick="joinRoom()">
+
+        🚪 방 참가하기
+
+    </button>
+
+
+    <div class="small">
+
+        친구가 알려준 6자리 코드를 입력하세요.
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     방 대기
+================================================== -->
+
+<div id="roomScreen" class="hidden">
+
+
+    <div class="room-box">
+
+        <div>
+            친구에게 아래 QR코드를 보여주세요.
+        </div>
+
+
+        <div class="room-code"
+             id="roomCode">
+
+            ------
+
+        </div>
+
+
+        <div id="qrcode"></div>
+
+
+        <button
+            class="copy-btn"
+            onclick="copyInvite()">
+
+            🔗 초대 링크 복사
+
+        </button>
+
+    </div>
+
+
+    <div
+        class="status"
+        id="roomStatus">
+
+        친구가 참가하기를 기다리는 중...
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     게임 화면
+================================================== -->
+
+<div id="gameScreen" class="hidden">
+
+
+    <div class="players">
+
+
+        <div class="player">
+
+            <div
+                class="player-name"
+                id="myName">
+
+                나
+
+            </div>
+
+            <div
+                class="score"
+                id="myScore">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="vs">
+
+            VS
+
+        </div>
+
+
+        <div class="player">
+
+            <div
+                class="player-name"
+                id="opponentName">
+
+                상대방
+
+            </div>
+
+            <div
+                class="score"
+                id="opponentScore">
+
+                0
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div
+        class="round-info"
+        id="roundInfo">
+
+        1 / 최대 5판
+
+    </div>
+
+
+    <div
+        class="status"
+        id="gameStatus">
+
+        준비하세요!
+
+    </div>
+
+
+    <div
+        class="timer"
+        id="timer">
+
+        5
+
+    </div>
+
+
+    <div class="choices">
+
+
+        <button
+            class="choice"
+            onclick="selectChoice('rock')">
+
+            ✊
+
+            <span>바위</span>
+
+        </button>
+
+
+        <button
+            class="choice"
+            onclick="selectChoice('paper')">
+
+            ✋
+
+            <span>보</span>
+
+        </button>
+
+
+        <button
+            class="choice"
+            onclick="selectChoice('scissors')">
+
+            ✌️
+
+            <span>가위</span>
+
+        </button>
+
+
+    </div>
+
+
+    <div
+        id="resultBox"
+        class="result hidden">
+
+
+        <div
+            class="result-title"
+            id="resultTitle">
+
+        </div>
+
+
+        <div class="hands">
+
+            <span id="myHand">❓</span>
+
+            <span style="
+                font-size:25px;
+                margin:0 8px;
+            ">
+                VS
+            </span>
+
+            <span id="opponentHand">❓</span>
+
+        </div>
+
+
+        <div
+            class="result-detail"
+            id="resultDetail">
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ==================================================
+     최종 결과
+================================================== -->
+
+<div
+    id="finalScreen"
+    class="hidden final">
+
+
+    <div
+        class="final-icon"
+        id="finalIcon">
+
+        🏆
+
+    </div>
+
+
+    <div
+        class="final-title"
+        id="finalTitle">
+
+    </div>
+
+
+    <div
+        class="final-score"
+        id="finalScore">
+
+    </div>
+
+
+    <button
+        class="rematch"
+        onclick="newGame()">
+
+        🔄 다시 게임하기
+
+    </button>
+
+</div>
+
+
+
+<div
+    class="connection"
+    id="connectionStatus">
+
+</div>
+
+
+<div class="small">
+
+    먼저 3승을 거두는 사람이 승리합니다.<br>
+    한 판마다 5초 안에 선택해야 합니다.
+
+</div>
+
+
+</div>
+</div>
+
+
+
+<script>
+
+
+/* ==================================================
+   기본 변수
+================================================== */
+
+let peer = null;
+
+let connection = null;
+
+let isHost = false;
+
+let roomCode = "";
+
+let nickname = "";
+
+let opponentName = "상대방";
+
+
+let myChoice = null;
+
+let opponentChoice = null;
+
+
+let myScore = 0;
+
+let opponentScore = 0;
+
+let roundNumber = 1;
+
+
+let timer = null;
+
+let timeLeft = 5;
+
+let gameFinished = false;
+
+let waitingResult = false;
+
+
+const hands = {
+
+    rock: "✊",
+
+    paper: "✋",
+
+    scissors: "✌️"
+
+};
+
+
+/* ==================================================
+   URL에 방 코드가 있는 경우
+================================================== */
+
+window.addEventListener("load", function() {
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    const room =
+        params.get("room");
+
+    if (room) {
+
+        document.getElementById("roomInput")
+            .value = room;
+
+    }
+
+});
+
+
+/* ==================================================
+   닉네임
+================================================== */
+
+function getNickname() {
+
+    nickname =
+        document.getElementById("nickname")
+        .value.trim();
+
+    if (!nickname) {
+
+        alert("닉네임을 입력하세요.");
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+
+/* ==================================================
+   방 코드
+================================================== */
+
+function generateRoomCode() {
+
+    return Math.floor(
+        100000 +
+        Math.random() * 900000
+    ).toString();
+
+}
+
+
+/* ==================================================
+   방 만들기
+================================================== */
+
+function createRoom() {
+
+
+    if (!getNickname()) {
+
+        return;
+
+    }
+
+
+    isHost = true;
+
+
+    roomCode =
+        generateRoomCode();
+
+
+    const peerId =
+        "rps-" + roomCode;
+
+
+    peer =
+        new Peer(peerId);
+
+
+    peer.on("open", function() {
+
+
+        document
+            .getElementById("startScreen")
+            .classList.add("hidden");
+
+
+        document
+            .getElementById("roomScreen")
+            .classList.remove("hidden");
+
+
+        document
+            .getElementById("roomCode")
+            .innerText = roomCode;
+
+
+        createQRCode();
+
+
+        document
+            .getElementById("roomStatus")
+            .innerText =
+            "친구가 참가하기를 기다리는 중...";
+
+
+        document
+            .getElementById("connectionStatus")
+            .innerText =
+            "방 생성 완료";
+
+    });
+
+
+    peer.on("connection", function(conn) {
+
+        connection = conn;
+
+        setupConnection();
+
+    });
+
+
+    peer.on("error", function(err) {
+
+        console.log(err);
+
+        alert(
+            "방을 만들 수 없습니다.\n" +
+            "잠시 후 다시 시도해주세요."
+        );
+
+    });
+
+}
+
+
+/* ==================================================
+   QR 코드
+================================================== */
+
+function createQRCode() {
+
+
+    const inviteURL =
+        window.location.origin +
+        window.location.pathname +
+        "?room=" +
+        roomCode;
+
+
+    document.getElementById("qrcode")
+        .innerHTML = "";
+
+
+    new QRCode(
+        document.getElementById("qrcode"),
+        {
+            text: inviteURL,
+            width: 180,
+            height: 180
+        }
+    );
+
+}
+
+
+/* ==================================================
+   초대 링크 복사
+================================================== */
+
+function copyInvite() {
+
+
+    const inviteURL =
+        window.location.origin +
+        window.location.pathname +
+        "?room=" +
+        roomCode;
+
+
+    navigator.clipboard
+        .writeText(inviteURL)
+        .then(function() {
+
+            alert(
+                "초대 링크가 복사되었습니다."
+            );
+
+        })
+        .catch(function() {
+
+            prompt(
+                "아래 링크를 복사하세요.",
+                inviteURL
+            );
+
+        });
+
+}
+
+
+/* ==================================================
+   방 참가
+================================================== */
+
+function joinRoom() {
+
+
+    if (!getNickname()) {
+
+        return;
+
+    }
+
+
+    const code =
+        document.getElementById("roomInput")
+        .value.trim();
+
+
+    if (code.length !== 6) {
+
+        alert(
+            "6자리 게임방 코드를 입력하세요."
+        );
+
+        return;
+
+    }
+
+
+    isHost = false;
+
+    roomCode = code;
+
+
+    peer = new Peer();
+
+
+    peer.on("open", function() {
+
+
+        connection =
+            peer.connect(
+                "rps-" + roomCode
+            );
+
+
+        setupConnection();
+
+    });
+
+
+    peer.on("error", function(err) {
+
+        console.log(err);
+
+        alert(
+            "게임방에 연결할 수 없습니다.\n" +
+            "방 코드가 맞는지 확인하세요."
+        );
+
+    });
+
+}
+
+
+/* ==================================================
+   연결 설정
+================================================== */
+
+function setupConnection() {
+
+
+    connection.on("open", function() {
+
+
+        document
+            .getElementById("roomScreen")
+            .classList.add("hidden");
+
+
+        document
+            .getElementById("startScreen")
+            .classList.add("hidden");
+
+
+        document
+            .getElementById("gameScreen")
+            .classList.remove("hidden");
+
+
+        document
+            .getElementById("connectionStatus")
+            .innerHTML =
+            '<span class="online">● 연결됨</span>';
+
+
+        /*
+           닉네임 전달
+        */
+
+        connection.send({
+
+            type:"join",
+
+            nickname:nickname
+
+        });
+
+
+        /*
+           참가자는 게임 준비
+        */
+
+        setTimeout(
+            startRound,
+            700
+        );
+
+    });
+
+
+    connection.on("data", function(data) {
+
+        receiveData(data);
+
+    });
+
+
+    connection.on("close", function() {
+
+        alert(
+            "상대방과 연결이 끊어졌습니다."
+        );
+
+    });
+
+}
+
+
+/* ==================================================
+   데이터 수신
+================================================== */
+
+function receiveData(data) {
+
+
+    /* 상대 닉네임 */
+
+    if (data.type === "join") {
+
+
+        opponentName =
+            data.nickname;
+
+
+        document
+            .getElementById("opponentName")
+            .innerText =
+            opponentName;
+
+
+        document
+            .getElementById("roomScreen")
+            .classList.add("hidden");
+
+
+        document
+            .getElementById("gameScreen")
+            .classList.remove("hidden");
+
+
+        document
+            .getElementById("connectionStatus")
+            .innerHTML =
+            '<span class="online">● ' +
+            opponentName +
+            ' 연결됨</span>';
+
+
+        /*
+           호스트가 먼저 게임 시작
+        */
+
+        if (isHost) {
+
+            setTimeout(
+                startRound,
+                700
+            );
+
+        }
+
+    }
+
+
+    /* 상대방 선택 */
+
+    if (data.type === "choice") {
+
+        opponentChoice =
+            data.choice;
+
+
+        if (myChoice !== null) {
+
+            finishRound();
+
+        }
+
+    }
+
+
+    /* 상대방 시간 초과 */
+
+    if (data.type === "timeout") {
+
+        opponentChoice = null;
+
+
+        if (myChoice !== null) {
+
+            finishRound();
+
+        }
+        else {
+
+            /*
+               나는 아직 선택하지 않았으므로
+               상대방이 선택하지 않은 것으로 처리
+            */
+
+            showTimeoutResult();
+
+        }
+
+    }
+
+
+    /* 다시 게임 */
+
+    if (data.type === "newgame") {
+
+        newGameLocal();
+
+    }
+
+}
+
+
+/* ==================================================
+   라운드 시작
+================================================== */
+
+function startRound() {
+
+
+    if (gameFinished) {
+
+        return;
+
+    }
+
+
+    myChoice = null;
+
+    opponentChoice = null;
+
+    waitingResult = false;
+
+
+    document
+        .getElementById("resultBox")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("roundInfo")
+        .innerText =
+        roundNumber +
+        " / 최대 5판";
+
+
+    document
+        .getElementById("gameStatus")
+        .innerText =
+        "5초 안에 선택하세요!";
+
+
+    startTimer();
+
+}
+
+
+/* ==================================================
+   타이머
+================================================== */
+
+function startTimer() {
+
+
+    clearInterval(timer);
+
+
+    timeLeft = 5;
+
+
+    const timerElement =
+        document.getElementById("timer");
+
+
+    timerElement.innerText =
+        timeLeft;
+
+
+    timerElement.classList.remove(
+        "warning"
+    );
+
+
+    timer =
+        setInterval(function() {
+
+
+            timeLeft--;
+
+
+            timerElement.innerText =
+                timeLeft;
+
+
+            if (timeLeft <= 2) {
+
+                timerElement.classList.add(
+                    "warning"
+                );
+
+            }
+
+
+            if (timeLeft <= 0) {
+
+                clearInterval(timer);
+
+                timeOut();
+
+            }
+
+
+        }, 1000);
+
+}
+
+
+/* ==================================================
+   선택
+================================================== */
+
+function selectChoice(choice) {
+
+
+    if (myChoice !== null ||
+        gameFinished) {
+
+        return;
+
+    }
+
+
+    clearInterval(timer);
+
+
+    myChoice = choice;
+
+
+    document
+        .getElementById("gameStatus")
+        .innerText =
+        "선택 완료! 상대방을 기다리는 중...";
+
+
+    connection.send({
+
+        type:"choice",
+
+        choice:choice
+
+    });
+
+
+    /*
+       상대방도 이미 선택했다면
+       즉시 결과
+    */
+
+    if (opponentChoice !== null) {
+
+        finishRound();
+
+    }
+
+}
+
+
+/* ==================================================
+   시간 초과
+================================================== */
+
+function timeOut() {
+
+
+    if (myChoice !== null) {
+
+        return;
+
+    }
+
+
+    myChoice = "timeout";
+
+
+    document
+        .getElementById("gameStatus")
+        .innerText =
+        "시간 초과!";
+
+
+    connection.send({
+
+        type:"timeout"
+
+    });
+
+
+    if (opponentChoice !== null) {
+
+        finishRound();
+
+    }
+
+}
+
+
+/* ==================================================
+   라운드 결과
+================================================== */
+
+function finishRound() {
+
+
+    if (waitingResult) {
+
+        return;
+
+    }
+
+
+    waitingResult = true;
+
+
+    clearInterval(timer);
+
+
+    let result;
+
+
+    /*
+       내가 시간 초과
+    */
+
+    if (myChoice === "timeout") {
+
+
+        if (opponentChoice &&
+            opponentChoice !== "timeout") {
+
+            result = "lose";
+
+        }
+        else {
+
+            result = "draw";
+
+        }
+
+    }
+
+
+    /*
+       상대방 시간 초과
+    */
+
+    else if (
+        opponentChoice === null ||
+        opponentChoice === "timeout"
+    ) {
+
+        result = "win";
+
+    }
+
+
+    /*
+       일반 가위바위보
+    */
+
+    else {
+
+        result =
+            getWinner(
+                myChoice,
+                opponentChoice
+            );
+
+    }
+
+
+    showRoundResult(result);
+
+}
+
+
+/* ==================================================
+   승자 판정
+================================================== */
+
+function getWinner(
+    me,
+    opponent
+) {
+
+
+    if (me === opponent) {
+
+        return "draw";
+
+    }
+
+
+    if (
+
+        (me === "rock" &&
+         opponent === "scissors")
+
+        ||
+
+        (me === "scissors" &&
+         opponent === "paper")
+
+        ||
+
+        (me === "paper" &&
+         opponent === "rock")
+
+    ) {
+
+        return "win";
+
+    }
+
+
+    return "lose";
+
+}
+
+
+/* ==================================================
+   결과 표시
+================================================== */
+
+function showRoundResult(result) {
+
+
+    document
+        .getElementById("resultBox")
+        .classList.remove("hidden");
+
+
+    /*
+       손 모양
+    */
+
+    document
+        .getElementById("myHand")
+        .innerText =
+        hands[myChoice] || "⏰";
+
+
+    document
+        .getElementById("opponentHand")
+        .innerText =
+        hands[opponentChoice] || "⏰";
+
+
+    /*
+       점수
+    */
+
+    if (result === "win") {
+
+
+        myScore++;
+
+
+        document
+            .getElementById("resultTitle")
+            .innerText =
+            "🎉 " +
+            nickname +
+            " 승!";
+
+
+        document
+            .getElementById("resultDetail")
+            .innerText =
+            "이번 판 승리!";
+
+    }
+
+
+    else if (result === "lose") {
+
+
+        opponentScore++;
+
+
+        document
+            .getElementById("resultTitle")
+            .innerText =
+            "😢 " +
+            opponentName +
+            " 승!";
+
+
+        document
+            .getElementById("resultDetail")
+            .innerText =
+            "이번 판 패배";
+
+    }
+
+
+    else {
+
+
+        document
+            .getElementById("resultTitle")
+            .innerText =
+            "🤝 무승부!";
+
+
+        document
+            .getElementById("resultDetail")
+            .innerText =
+            "다시 한 번!";
+
+    }
+
+
+    updateScore();
+
+
+    /*
+       승부가 끝났는지 확인
+    */
+
+    if (myScore >= 3 ||
+        opponentScore >= 3 ||
+        roundNumber >= 5) {
+
+
+        setTimeout(
+            showFinalResult,
+            1200
+        );
+
+
+        return;
+
+    }
+
+
+    /*
+       다음 라운드
+    */
+
+    roundNumber++;
+
+
+    setTimeout(
+        startRound,
+        1800
+    );
+
+}
+
+
+/* ==================================================
+   점수 표시
+================================================== */
+
+function updateScore() {
+
+
+    document
+        .getElementById("myScore")
+        .innerText =
+        myScore;
+
+
+    document
+        .getElementById("opponentScore")
+        .innerText =
+        opponentScore;
+
+}
+
+
+/* ==================================================
+   최종 결과
+================================================== */
+
+function showFinalResult() {
+
+
+    gameFinished = true;
+
+
+    clearInterval(timer);
+
+
+    document
+        .getElementById("gameScreen")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("finalScreen")
+        .classList.remove("hidden");
+
+
+    let title;
+
+
+    if (myScore > opponentScore) {
+
+
+        document
+            .getElementById("finalIcon")
+            .innerText =
+            "🏆";
+
+
+        title =
+            nickname +
+            " 최종 승리!";
+
+    }
+
+
+    else if (
+        opponentScore > myScore
+    ) {
+
+
+        document
+            .getElementById("finalIcon")
+            .innerText =
+            "😢";
+
+
+        title =
+            opponentName +
+            " 최종 승리!";
+
+    }
+
+
+    else {
+
+
+        document
+            .getElementById("finalIcon")
+            .innerText =
+            "🤝";
+
+
+        title =
+            "무승부!";
+
+    }
+
+
+    document
+        .getElementById("finalTitle")
+        .innerText =
+        title;
+
+
+    document
+        .getElementById("finalScore")
+        .innerText =
+
+        nickname +
+        " " +
+        myScore +
+        " : " +
+        opponentScore +
+        " " +
+        opponentName;
+
+}
+
+
+/* ==================================================
+   새 게임
+================================================== */
+
+function newGame() {
+
+
+    if (connection) {
+
+        connection.send({
+
+            type:"newgame"
+
+        });
+
+    }
+
+
+    newGameLocal();
+
+}
+
+
+/* ==================================================
+   새 게임 초기화
+================================================== */
+
+function newGameLocal() {
+
+
+    myScore = 0;
+
+    opponentScore = 0;
+
+    roundNumber = 1;
+
+    myChoice = null;
+
+    opponentChoice = null;
+
+    gameFinished = false;
+
+    waitingResult = false;
+
+
+    updateScore();
+
+
+    document
+        .getElementById("finalScreen")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("gameScreen")
+        .classList.remove("hidden");
+
+
+    startRound();
+
+}
+
+</script>
+
+
+</body>
+
+</html>

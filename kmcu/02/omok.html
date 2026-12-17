@@ -1,0 +1,2846 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+               initial-scale=1.0,
+               maximum-scale=1.0,
+               user-scalable=no">
+
+<title>2인 온라인 오목</title>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+
+<style>
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Arial,
+        "Noto Sans KR",
+        sans-serif;
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            135deg,
+            #667eea,
+            #764ba2
+        );
+
+    color: #222;
+}
+
+.container {
+
+    width: 100%;
+
+    max-width: 520px;
+
+    margin: auto;
+
+    padding: 12px;
+}
+
+.card {
+
+    background: white;
+
+    border-radius: 24px;
+
+    padding: 18px;
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,0,0,.22);
+}
+
+h1 {
+
+    text-align: center;
+
+    font-size: 28px;
+
+    margin: 3px 0 5px;
+}
+
+.subtitle {
+
+    text-align: center;
+
+    color: #888;
+
+    font-size: 13px;
+
+    margin-bottom: 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   버튼 / 입력
+========================= */
+
+input {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: 2px solid #ddd;
+
+    border-radius: 13px;
+
+    font-size: 18px;
+
+    text-align: center;
+
+    outline: none;
+
+    margin-bottom: 9px;
+}
+
+input:focus {
+    border-color: #667eea;
+}
+
+.main-btn {
+
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 7px;
+
+    border: 0;
+
+    border-radius: 13px;
+
+    background: #667eea;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+}
+
+.main-btn:active {
+    transform: scale(.97);
+}
+
+
+/* =========================
+   방
+========================= */
+
+.room-box {
+
+    background: #f2f4ff;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    text-align: center;
+
+    margin: 15px 0;
+}
+
+.room-code {
+
+    color: #667eea;
+
+    font-size: 35px;
+
+    font-weight: bold;
+
+    letter-spacing: 6px;
+
+    margin: 10px 0;
+}
+
+#qrcode {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin: 18px 0;
+}
+
+.copy-btn {
+
+    border: 0;
+
+    background: #667eea;
+
+    color: white;
+
+    padding: 10px 17px;
+
+    border-radius: 10px;
+}
+
+.status {
+
+    background: #f7f7f7;
+
+    padding: 12px;
+
+    border-radius: 11px;
+
+    text-align: center;
+
+    color: #555;
+
+    margin: 10px 0;
+}
+
+
+/* =========================
+   플레이어
+========================= */
+
+.players {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 8px;
+}
+
+.player {
+
+    width: 42%;
+
+    background: #f6f6f6;
+
+    border-radius: 16px;
+
+    padding: 10px;
+
+    text-align: center;
+}
+
+.player-name {
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.stone-label {
+
+    font-size: 12px;
+
+    color: #777;
+
+    margin-top: 3px;
+}
+
+.player-score {
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    margin-top: 3px;
+
+    color: #667eea;
+}
+
+.vs {
+
+    font-weight: bold;
+
+    color: #999;
+}
+
+
+/* =========================
+   게임 정보
+========================= */
+
+.turn-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin: 8px 0;
+
+    font-weight: bold;
+}
+
+.timer {
+
+    background: #667eea;
+
+    color: white;
+
+    border-radius: 20px;
+
+    padding: 7px 13px;
+
+    min-width: 55px;
+
+    text-align: center;
+}
+
+.timer.warning {
+
+    background: #e53935;
+
+    animation: blink .6s infinite;
+}
+
+@keyframes blink {
+
+    50% {
+        opacity: .5;
+    }
+
+}
+
+
+/* =========================
+   오목판
+========================= */
+
+.board-wrapper {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 10px;
+
+    touch-action: manipulation;
+}
+
+#board {
+
+    width: min(
+        92vw,
+        470px
+    );
+
+    height: min(
+        92vw,
+        470px
+    );
+
+    max-width: 470px;
+
+    max-height: 470px;
+
+    background: #d9a441;
+
+    border-radius: 5px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0,0,0,.25);
+
+    display: block;
+}
+
+
+/* =========================
+   하단
+========================= */
+
+.game-message {
+
+    text-align: center;
+
+    margin: 10px 0;
+
+    min-height: 24px;
+
+    font-weight: bold;
+}
+
+.action-buttons {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 8px;
+}
+
+.action-buttons button {
+
+    flex: 1;
+
+    padding: 13px;
+
+    border: 0;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+}
+
+.resign {
+
+    background: #eee;
+
+    color: #555;
+}
+
+.new-game {
+
+    background: #222;
+
+    color: white;
+}
+
+
+/* =========================
+   결과
+========================= */
+
+.final {
+
+    text-align: center;
+
+    padding: 25px 5px;
+}
+
+.final-icon {
+
+    font-size: 70px;
+}
+
+.final-title {
+
+    font-size: 29px;
+
+    font-weight: bold;
+
+    margin: 10px 0;
+}
+
+.final-score {
+
+    font-size: 20px;
+
+    margin: 15px;
+}
+
+.small {
+
+    color: #999;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    margin-top: 14px;
+}
+
+.connection {
+
+    text-align: center;
+
+    font-size: 13px;
+
+    margin-top: 8px;
+}
+
+.online {
+
+    color: #16a34a;
+
+    font-weight: bold;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+<div class="card">
+
+
+<h1>⚫ 오목 ⚪</h1>
+
+<div class="subtitle">
+    2명이서 즐기는 온라인 오목
+</div>
+
+
+<!-- ==================================================
+     시작 화면
+================================================== -->
+
+<div id="startScreen">
+
+
+    <input
+        id="nickname"
+        maxlength="10"
+        placeholder="닉네임을 입력하세요">
+
+
+    <button
+        class="main-btn"
+        onclick="createRoom()">
+
+        🎮 방 만들기
+
+    </button>
+
+
+    <div style="
+        text-align:center;
+        color:#aaa;
+        margin:16px 0;
+    ">
+
+        또는
+
+    </div>
+
+
+    <input
+        id="roomInput"
+        maxlength="6"
+        inputmode="numeric"
+        placeholder="6자리 방 코드">
+
+
+    <button
+        class="main-btn"
+        onclick="joinRoom()">
+
+        🚪 방 참가하기
+
+    </button>
+
+
+</div>
+
+
+
+<!-- ==================================================
+     방 대기
+================================================== -->
+
+<div id="roomScreen"
+     class="hidden">
+
+
+    <div class="room-box">
+
+        <div>
+            친구에게 QR코드를 보여주세요.
+        </div>
+
+
+        <div
+            id="roomCode"
+            class="room-code">
+
+            ------
+
+        </div>
+
+
+        <div id="qrcode"></div>
+
+
+        <button
+            class="copy-btn"
+            onclick="copyInvite()">
+
+            🔗 초대 링크 복사
+
+        </button>
+
+    </div>
+
+
+    <div
+        id="roomStatus"
+        class="status">
+
+        친구를 기다리는 중...
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     게임
+================================================== -->
+
+<div id="gameScreen"
+     class="hidden">
+
+
+    <div class="players">
+
+
+        <div class="player">
+
+            <div
+                id="myName"
+                class="player-name">
+
+                나
+
+            </div>
+
+            <div
+                id="myStone"
+                class="stone-label">
+
+                ⚫ 흑
+
+            </div>
+
+            <div
+                id="myScore"
+                class="player-score">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="vs">
+            VS
+        </div>
+
+
+        <div class="player">
+
+            <div
+                id="opponentName"
+                class="player-name">
+
+                상대방
+
+            </div>
+
+            <div
+                id="opponentStone"
+                class="stone-label">
+
+                ⚪ 백
+
+            </div>
+
+            <div
+                id="opponentScore"
+                class="player-score">
+
+                0
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="turn-info">
+
+        <span id="turnText">
+            흑돌 차례
+        </span>
+
+        <span
+            id="timer"
+            class="timer">
+
+            20
+
+        </span>
+
+    </div>
+
+
+    <div
+        id="gameMessage"
+        class="game-message">
+
+        게임을 준비하는 중...
+
+    </div>
+
+
+    <div class="board-wrapper">
+
+        <canvas id="board"></canvas>
+
+    </div>
+
+
+    <div class="action-buttons">
+
+        <button
+            class="resign"
+            onclick="resignGame()">
+
+            🏳️ 기권
+
+        </button>
+
+
+        <button
+            class="new-game"
+            onclick="requestNewGame()">
+
+            🔄 새 게임
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==================================================
+     최종 결과
+================================================== -->
+
+<div id="finalScreen"
+     class="hidden final">
+
+
+    <div
+        id="finalIcon"
+        class="final-icon">
+
+        🏆
+
+    </div>
+
+
+    <div
+        id="finalTitle"
+        class="final-title">
+
+    </div>
+
+
+    <div
+        id="finalScore"
+        class="final-score">
+
+    </div>
+
+
+    <button
+        class="main-btn"
+        onclick="requestNewGame()">
+
+        🔄 다시 대국
+
+    </button>
+
+</div>
+
+
+<div
+    id="connectionStatus"
+    class="connection">
+
+</div>
+
+
+<div class="small">
+
+    가로·세로·대각선으로 같은 색 돌 5개가
+    연속되면 승리합니다.<br>
+    한 턴의 제한시간은 20초입니다.
+
+</div>
+
+
+</div>
+</div>
+
+
+
+<script>
+
+
+/* ==================================================
+   기본 설정
+================================================== */
+
+const SIZE = 15;
+
+const TURN_TIME = 20;
+
+const EMPTY = 0;
+
+const BLACK = 1;
+
+const WHITE = 2;
+
+
+let board = [];
+
+// 마지막으로 놓인 돌의 위치
+let lastMove = null;
+
+let currentTurn = BLACK;
+
+let myStone = BLACK;
+
+let opponentStone = WHITE;
+
+let gameOver = false;
+
+
+let peer = null;
+
+let connection = null;
+
+let isHost = false;
+
+let roomCode = "";
+
+let nickname = "";
+
+let opponentName = "상대방";
+
+
+let timer = null;
+
+let timeLeft = TURN_TIME;
+
+
+let myWins = 0;
+
+let opponentWins = 0;
+
+
+/* ==================================================
+   캔버스
+================================================== */
+
+const canvas =
+    document.getElementById("board");
+
+const ctx =
+    canvas.getContext("2d");
+
+
+/* ==================================================
+   보드 초기화
+================================================== */
+
+function createBoard() {
+
+    board = [];
+    lastMove = null;
+
+    for (
+        let r = 0;
+        r < SIZE;
+        r++
+    ) {
+
+        board[r] = [];
+
+        for (
+            let c = 0;
+            c < SIZE;
+            c++
+        ) {
+
+            board[r][c] = EMPTY;
+
+        }
+
+    }
+
+}
+
+
+/* ==================================================
+   캔버스 크기
+================================================== */
+
+function resizeCanvas() {
+
+    const size =
+        Math.min(
+            window.innerWidth * .92,
+            470
+        );
+
+
+    const dpr =
+        window.devicePixelRatio || 1;
+
+
+    canvas.style.width =
+        size + "px";
+
+    canvas.style.height =
+        size + "px";
+
+
+    canvas.width =
+        size * dpr;
+
+    canvas.height =
+        size * dpr;
+
+
+    ctx.setTransform(
+        dpr,
+        0,
+        0,
+        dpr,
+        0,
+        0
+    );
+
+
+    drawBoard();
+
+}
+
+
+window.addEventListener(
+    "resize",
+    resizeCanvas
+);
+
+
+/* ==================================================
+   오목판 그리기
+================================================== */
+
+function drawBoard() {
+
+
+    const size =
+        canvas.clientWidth;
+
+
+    if (!size) return;
+
+
+    ctx.clearRect(
+        0,
+        0,
+        size,
+        size
+    );
+
+
+    /*
+       바둑판 배경
+    */
+
+    ctx.fillStyle =
+        "#d9a441";
+
+    ctx.fillRect(
+        0,
+        0,
+        size,
+        size
+    );
+
+
+    const margin =
+        size * .045;
+
+
+    const cell =
+        (size - margin * 2)
+        / (SIZE - 1);
+
+
+    /*
+       격자
+    */
+
+    ctx.strokeStyle =
+        "#59411b";
+
+    ctx.lineWidth = 1;
+
+
+    for (
+        let i = 0;
+        i < SIZE;
+        i++
+    ) {
+
+
+        const pos =
+            margin +
+            i * cell;
+
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            margin,
+            pos
+        );
+
+        ctx.lineTo(
+            size - margin,
+            pos
+        );
+
+        ctx.stroke();
+
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            pos,
+            margin
+        );
+
+        ctx.lineTo(
+            pos,
+            size - margin
+        );
+
+        ctx.stroke();
+
+    }
+
+
+    /*
+       화점
+    */
+
+    const stars = [
+        [3,3],
+        [3,11],
+        [7,7],
+        [11,3],
+        [11,11]
+    ];
+
+
+    ctx.fillStyle =
+        "#59411b";
+
+
+    stars.forEach(
+        ([r,c]) => {
+
+            ctx.beginPath();
+
+            ctx.arc(
+                margin + c * cell,
+                margin + r * cell,
+                3,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+        }
+    );
+
+
+    /*
+       돌 그리기
+    */
+
+    for (
+        let r = 0;
+        r < SIZE;
+        r++
+    ) {
+
+        for (
+            let c = 0;
+            c < SIZE;
+            c++
+        ) {
+
+            if (
+                board[r][c]
+                !== EMPTY
+            ) {
+
+                drawStone(
+                    r,
+                    c,
+                    board[r][c],
+                    margin,
+                    cell
+                );
+
+                // 가장 최근 착수 위치에 DOT 표시
+                if (
+                    lastMove &&
+                    lastMove.row === r &&
+                    lastMove.col === c
+                ) {
+                    drawLastMoveDot(
+                        r,
+                        c,
+                        margin,
+                        cell,
+                        board[r][c]
+                    );
+                }
+
+            }
+
+        }
+
+    }
+
+}
+
+
+/* ==================================================
+   돌 그리기
+================================================== */
+
+function drawStone(
+    row,
+    col,
+    stone,
+    margin,
+    cell
+) {
+
+
+    const x =
+        margin +
+        col * cell;
+
+
+    const y =
+        margin +
+        row * cell;
+
+
+    const radius =
+        cell * .43;
+
+
+    /*
+       그림자
+    */
+
+    ctx.beginPath();
+
+    ctx.arc(
+        x + 1.5,
+        y + 2,
+        radius,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fillStyle =
+        "rgba(0,0,0,.25)";
+
+    ctx.fill();
+
+
+    /*
+       돌
+    */
+
+    const gradient =
+        ctx.createRadialGradient(
+            x - radius * .3,
+            y - radius * .3,
+            radius * .1,
+            x,
+            y,
+            radius
+        );
+
+
+    if (stone === BLACK) {
+
+        gradient.addColorStop(
+            0,
+            "#555"
+        );
+
+        gradient.addColorStop(
+            1,
+            "#050505"
+        );
+
+    }
+    else {
+
+        gradient.addColorStop(
+            0,
+            "#ffffff"
+        );
+
+        gradient.addColorStop(
+            1,
+            "#cccccc"
+        );
+
+    }
+
+
+    ctx.beginPath();
+
+    ctx.arc(
+        x,
+        y,
+        radius,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fillStyle =
+        gradient;
+
+    ctx.fill();
+
+
+    ctx.strokeStyle =
+        "rgba(0,0,0,.25)";
+
+    ctx.stroke();
+
+}
+
+
+/* ==================================================
+   마지막 착수 DOT
+================================================== */
+
+function drawLastMoveDot(
+    row,
+    col,
+    margin,
+    cell,
+    stone
+) {
+
+    const x =
+        margin + col * cell;
+
+    const y =
+        margin + row * cell;
+
+    // 흑돌/백돌 모두 잘 보이도록 색상을 다르게 표시
+    ctx.beginPath();
+
+    ctx.arc(
+        x,
+        y,
+        cell * 0.10,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fillStyle =
+        stone === BLACK
+            ? '#ff4d4d'
+            : '#e53935';
+
+    ctx.fill();
+
+}
+
+
+/* ==================================================
+   보드 터치
+================================================== */
+
+canvas.addEventListener(
+    "pointerdown",
+    function(event) {
+
+        if (gameOver) return;
+
+        if (
+            currentTurn !== myStone
+        ) return;
+
+
+        const rect =
+            canvas.getBoundingClientRect();
+
+
+        const x =
+            event.clientX -
+            rect.left;
+
+
+        const y =
+            event.clientY -
+            rect.top;
+
+
+        const size =
+            canvas.clientWidth;
+
+
+        const margin =
+            size * .045;
+
+
+        const cell =
+            (size - margin * 2)
+            / (SIZE - 1);
+
+
+        let col =
+            Math.round(
+                (x - margin) /
+                cell
+            );
+
+
+        let row =
+            Math.round(
+                (y - margin) /
+                cell
+            );
+
+
+        /*
+           범위 확인
+        */
+
+        if (
+            row < 0 ||
+            row >= SIZE ||
+            col < 0 ||
+            col >= SIZE
+        ) {
+
+            return;
+
+        }
+
+
+        /*
+           이미 돌이 있는지 확인
+        */
+
+        if (
+            board[row][col]
+            !== EMPTY
+        ) {
+
+            return;
+
+        }
+
+
+        placeStone(
+            row,
+            col
+        );
+
+    }
+);
+
+
+/* ==================================================
+   돌 놓기
+================================================== */
+
+function placeStone(
+    row,
+    col
+) {
+
+
+    board[row][col] =
+        myStone;
+
+    // 마지막 착수 위치 저장
+    lastMove = {
+        row: row,
+        col: col
+    };
+
+    drawBoard();
+
+
+    /*
+       상대방에게 전달
+    */
+
+    connection.send({
+
+        type: "move",
+
+        row: row,
+
+        col: col,
+
+        stone: myStone
+
+    });
+
+
+    /*
+       승리 확인
+    */
+
+    if (
+        checkWin(
+            row,
+            col,
+            myStone
+        )
+    ) {
+
+        endGame(
+            myStone
+        );
+
+        return;
+
+    }
+
+
+    /*
+       무승부 확인
+    */
+
+    if (isBoardFull()) {
+
+        endDraw();
+
+        return;
+
+    }
+
+
+    /*
+       상대방 차례
+    */
+
+    currentTurn =
+        opponentStone;
+
+
+    updateTurn();
+
+}
+
+
+/* ==================================================
+   상대방 돌 수신
+================================================== */
+
+function receiveMove(data) {
+
+
+    board[data.row][data.col] =
+        data.stone;
+
+    // 상대방의 마지막 착수 위치 저장
+    lastMove = {
+        row: data.row,
+        col: data.col
+    };
+
+    drawBoard();
+
+
+    /*
+       상대 승리 확인
+    */
+
+    if (
+        checkWin(
+            data.row,
+            data.col,
+            data.stone
+        )
+    ) {
+
+        endGame(
+            data.stone
+        );
+
+        return;
+
+    }
+
+
+    if (isBoardFull()) {
+
+        endDraw();
+
+        return;
+
+    }
+
+
+    /*
+       내 차례
+    */
+
+    currentTurn =
+        myStone;
+
+
+    updateTurn();
+
+}
+
+
+/* ==================================================
+   승리 검사
+================================================== */
+
+function checkWin(
+    row,
+    col,
+    stone
+) {
+
+
+    const directions = [
+
+        [0,1],
+
+        [1,0],
+
+        [1,1],
+
+        [1,-1]
+
+    ];
+
+
+    for (
+        const [
+            dr,
+            dc
+        ]
+        of directions
+    ) {
+
+
+        let count = 1;
+
+
+        /*
+           한 방향
+        */
+
+        count += countDirection(
+            row,
+            col,
+            dr,
+            dc,
+            stone
+        );
+
+
+        /*
+           반대 방향
+        */
+
+        count += countDirection(
+            row,
+            col,
+            -dr,
+            -dc,
+            stone
+        );
+
+
+        if (count >= 5) {
+
+            return true;
+
+        }
+
+    }
+
+
+    return false;
+
+}
+
+
+/* ==================================================
+   같은 돌 개수 계산
+================================================== */
+
+function countDirection(
+    row,
+    col,
+    dr,
+    dc,
+    stone
+) {
+
+
+    let count = 0;
+
+
+    let r =
+        row + dr;
+
+    let c =
+        col + dc;
+
+
+    while (
+
+        r >= 0 &&
+        r < SIZE &&
+        c >= 0 &&
+        c < SIZE &&
+        board[r][c] === stone
+
+    ) {
+
+
+        count++;
+
+
+        r += dr;
+
+        c += dc;
+
+    }
+
+
+    return count;
+
+}
+
+
+/* ==================================================
+   판이 꽉 찼는지
+================================================== */
+
+function isBoardFull() {
+
+
+    for (
+        let r = 0;
+        r < SIZE;
+        r++
+    ) {
+
+        for (
+            let c = 0;
+            c < SIZE;
+            c++
+        ) {
+
+            if (
+                board[r][c] === EMPTY
+            ) {
+
+                return false;
+
+            }
+
+        }
+
+    }
+
+
+    return true;
+
+}
+
+
+/* ==================================================
+   턴 표시
+================================================== */
+
+function updateTurn() {
+
+
+    const turnText =
+        document.getElementById(
+            "turnText"
+        );
+
+
+    if (
+        currentTurn === myStone
+    ) {
+
+        turnText.innerText =
+            myStone === BLACK
+                ? "⚫ 내 차례"
+                : "⚪ 내 차례";
+
+
+        document
+            .getElementById(
+                "gameMessage"
+            )
+            .innerText =
+            "돌을 놓으세요.";
+
+
+        startTimer();
+
+    }
+    else {
+
+        turnText.innerText =
+            "상대방 차례";
+
+
+        document
+            .getElementById(
+                "gameMessage"
+            )
+            .innerText =
+            opponentName +
+            "이(가) 생각하고 있습니다.";
+
+
+        stopTimer();
+
+    }
+
+}
+
+
+/* ==================================================
+   타이머
+================================================== */
+
+function startTimer() {
+
+
+    stopTimer();
+
+
+    timeLeft =
+        TURN_TIME;
+
+
+    updateTimer();
+
+
+    timer =
+        setInterval(
+            function() {
+
+                timeLeft--;
+
+                updateTimer();
+
+
+                if (
+                    timeLeft <= 0
+                ) {
+
+                    stopTimer();
+
+                    timeOut();
+
+                }
+
+            },
+            1000
+        );
+
+}
+
+
+function stopTimer() {
+
+    if (timer) {
+
+        clearInterval(timer);
+
+        timer = null;
+
+    }
+
+}
+
+
+function updateTimer() {
+
+
+    const element =
+        document.getElementById(
+            "timer"
+        );
+
+
+    element.innerText =
+        timeLeft;
+
+
+    if (
+        timeLeft <= 5
+    ) {
+
+        element.classList.add(
+            "warning"
+        );
+
+    }
+    else {
+
+        element.classList.remove(
+            "warning"
+        );
+
+    }
+
+}
+
+
+/* ==================================================
+   시간 초과
+================================================== */
+
+function timeOut() {
+
+
+    if (gameOver) return;
+
+
+    /*
+       시간 초과 = 패배
+    */
+
+    connection.send({
+
+        type: "timeout",
+
+        loser: myStone
+
+    });
+
+
+    endGame(
+        opponentStone
+    );
+
+}
+
+
+/* ==================================================
+   상대방 시간 초과
+================================================== */
+
+function receiveTimeout(data) {
+
+
+    if (gameOver) return;
+
+
+    endGame(
+        myStone
+    );
+
+}
+
+
+/* ==================================================
+   게임 종료
+================================================== */
+
+function endGame(
+    winner
+) {
+
+
+    if (gameOver) return;
+
+
+    gameOver = true;
+
+
+    stopTimer();
+
+
+    if (
+        winner === myStone
+    ) {
+
+        myWins++;
+
+
+        document
+            .getElementById(
+                "gameMessage"
+            )
+            .innerText =
+            "🎉 승리했습니다!";
+
+    }
+    else {
+
+        opponentWins++;
+
+
+        document
+            .getElementById(
+                "gameMessage"
+            )
+            .innerText =
+            "😢 패배했습니다.";
+
+    }
+
+
+    updateScores();
+
+
+    setTimeout(
+        function() {
+
+            showFinal(winner);
+
+        },
+        700
+    );
+
+}
+
+
+/* ==================================================
+   무승부
+================================================== */
+
+function endDraw() {
+
+
+    if (gameOver) return;
+
+
+    gameOver = true;
+
+
+    stopTimer();
+
+
+    document
+        .getElementById(
+            "gameMessage"
+        )
+        .innerText =
+        "🤝 무승부입니다.";
+
+
+    setTimeout(
+        function() {
+
+            showFinal(
+                EMPTY
+            );
+
+        },
+        700
+    );
+
+}
+
+
+/* ==================================================
+   결과 화면
+================================================== */
+
+function showFinal(
+    winner
+) {
+
+
+    document
+        .getElementById(
+            "gameScreen"
+        )
+        .classList.add(
+            "hidden"
+        );
+
+
+    document
+        .getElementById(
+            "finalScreen"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+
+    if (
+        winner === myStone
+    ) {
+
+        document
+            .getElementById(
+                "finalIcon"
+            )
+            .innerText =
+            "🏆";
+
+
+        document
+            .getElementById(
+                "finalTitle"
+            )
+            .innerText =
+            nickname +
+            " 승리!";
+
+    }
+    else if (
+        winner === opponentStone
+    ) {
+
+        document
+            .getElementById(
+                "finalIcon"
+            )
+            .innerText =
+            "😢";
+
+
+        document
+            .getElementById(
+                "finalTitle"
+            )
+            .innerText =
+            opponentName +
+            " 승리!";
+
+    }
+    else {
+
+        document
+            .getElementById(
+                "finalIcon"
+            )
+            .innerText =
+            "🤝";
+
+
+        document
+            .getElementById(
+                "finalTitle"
+            )
+            .innerText =
+            "무승부!";
+
+    }
+
+
+    document
+        .getElementById(
+            "finalScore"
+        )
+        .innerText =
+
+        nickname +
+        " " +
+        myWins +
+        " : " +
+        opponentWins +
+        " " +
+        opponentName;
+
+}
+
+
+/* ==================================================
+   점수
+================================================== */
+
+function updateScores() {
+
+
+    document
+        .getElementById(
+            "myScore"
+        )
+        .innerText =
+        myWins;
+
+
+    document
+        .getElementById(
+            "opponentScore"
+        )
+        .innerText =
+        opponentWins;
+
+}
+
+
+/* ==================================================
+   기권
+================================================== */
+
+function resignGame() {
+
+
+    if (gameOver) return;
+
+
+    if (
+        !confirm(
+            "기권하시겠습니까?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    connection.send({
+
+        type:"resign"
+
+    });
+
+
+    endGame(
+        opponentStone
+    );
+
+}
+
+
+/* ==================================================
+   상대 기권
+================================================== */
+
+function receiveResign() {
+
+
+    if (gameOver) return;
+
+
+    endGame(
+        myStone
+    );
+
+}
+
+
+/* ==================================================
+   새 게임 요청
+================================================== */
+
+function requestNewGame() {
+
+
+    if (connection) {
+
+        connection.send({
+
+            type:"newgame"
+
+        });
+
+    }
+
+
+    newGameLocal();
+
+}
+
+
+/* ==================================================
+   새 게임
+================================================== */
+
+function newGameLocal() {
+
+
+    createBoard();
+
+
+    currentTurn =
+        BLACK;
+
+
+    gameOver = false;
+
+
+    /*
+       흑돌이 먼저
+    */
+
+    if (
+        myStone === BLACK
+    ) {
+
+        document
+            .getElementById(
+                "gameMessage"
+            )
+            .innerText =
+            "내가 흑돌입니다. 시작하세요.";
+
+    }
+    else {
+
+        document
+            .getElementById(
+                "gameMessage"
+            )
+            .innerText =
+            "상대방이 먼저 시작합니다.";
+
+    }
+
+
+    document
+        .getElementById(
+            "finalScreen"
+        )
+        .classList.add(
+            "hidden"
+        );
+
+
+    document
+        .getElementById(
+            "gameScreen"
+        )
+        .classList.remove(
+            "hidden"
+        );
+
+
+    resizeCanvas();
+
+
+    updateTurn();
+
+}
+
+
+/* ==================================================
+   닉네임
+================================================== */
+
+function getNickname() {
+
+
+    nickname =
+        document
+            .getElementById(
+                "nickname"
+            )
+            .value
+            .trim();
+
+
+    if (!nickname) {
+
+        alert(
+            "닉네임을 입력하세요."
+        );
+
+        return false;
+
+    }
+
+
+    return true;
+
+}
+
+
+/* ==================================================
+   방 코드
+================================================== */
+
+function generateRoomCode() {
+
+
+    return Math.floor(
+        100000 +
+        Math.random() * 900000
+    ).toString();
+
+}
+
+
+/* ==================================================
+   방 만들기
+================================================== */
+
+function createRoom() {
+
+
+    if (
+        !getNickname()
+    ) return;
+
+
+    isHost = true;
+
+
+    roomCode =
+        generateRoomCode();
+
+
+    /*
+       방 만든 사람 = 흑
+    */
+
+    myStone =
+        BLACK;
+
+    opponentStone =
+        WHITE;
+
+
+    peer =
+        new Peer(
+            "omok-" +
+            roomCode
+        );
+
+
+    peer.on(
+        "open",
+        function() {
+
+
+            document
+                .getElementById(
+                    "startScreen"
+                )
+                .classList.add(
+                    "hidden"
+                );
+
+
+            document
+                .getElementById(
+                    "roomScreen"
+                )
+                .classList.remove(
+                    "hidden"
+                );
+
+
+            document
+                .getElementById(
+                    "roomCode"
+                )
+                .innerText =
+                roomCode;
+
+
+            createQRCode();
+
+
+            document
+                .getElementById(
+                    "roomStatus"
+                )
+                .innerText =
+                "상대방을 기다리는 중...";
+
+        }
+    );
+
+
+    peer.on(
+        "connection",
+        function(conn) {
+
+            connection =
+                conn;
+
+            setupConnection();
+
+        }
+    );
+
+
+    peer.on(
+        "error",
+        function(err) {
+
+            console.log(err);
+
+            alert(
+                "방을 만들 수 없습니다."
+            );
+
+        }
+    );
+
+}
+
+
+/* ==================================================
+   QR
+================================================== */
+
+function createQRCode() {
+
+
+    const url =
+        window.location.origin +
+        window.location.pathname +
+        "?room=" +
+        roomCode;
+
+
+    document
+        .getElementById(
+            "qrcode"
+        )
+        .innerHTML = "";
+
+
+    new QRCode(
+        document.getElementById(
+            "qrcode"
+        ),
+        {
+            text:url,
+            width:180,
+            height:180
+        }
+    );
+
+}
+
+
+/* ==================================================
+   초대 링크
+================================================== */
+
+function copyInvite() {
+
+
+    const url =
+        window.location.origin +
+        window.location.pathname +
+        "?room=" +
+        roomCode;
+
+
+    navigator.clipboard
+        .writeText(url)
+        .then(
+            function() {
+
+                alert(
+                    "초대 링크를 복사했습니다."
+                );
+
+            }
+        )
+        .catch(
+            function() {
+
+                prompt(
+                    "링크를 복사하세요.",
+                    url
+                );
+
+            }
+        );
+
+}
+
+
+/* ==================================================
+   방 참가
+================================================== */
+
+function joinRoom() {
+
+
+    if (
+        !getNickname()
+    ) return;
+
+
+    const code =
+        document
+            .getElementById(
+                "roomInput"
+            )
+            .value
+            .trim();
+
+
+    if (
+        code.length !== 6
+    ) {
+
+        alert(
+            "6자리 방 코드를 입력하세요."
+        );
+
+        return;
+
+    }
+
+
+    isHost = false;
+
+
+    roomCode =
+        code;
+
+
+    /*
+       참가자는 백
+    */
+
+    myStone =
+        WHITE;
+
+    opponentStone =
+        BLACK;
+
+
+    peer =
+        new Peer();
+
+
+    peer.on(
+        "open",
+        function() {
+
+
+            connection =
+                peer.connect(
+                    "omok-" +
+                    roomCode
+                );
+
+
+            setupConnection();
+
+        }
+    );
+
+
+    peer.on(
+        "error",
+        function(err) {
+
+            console.log(err);
+
+            alert(
+                "방에 연결할 수 없습니다."
+            );
+
+        }
+    );
+
+}
+
+
+/* ==================================================
+   연결
+================================================== */
+
+function setupConnection() {
+
+
+    connection.on(
+        "open",
+        function() {
+
+
+            document
+                .getElementById(
+                    "startScreen"
+                )
+                .classList.add(
+                    "hidden"
+                );
+
+
+            document
+                .getElementById(
+                    "roomScreen"
+                )
+                .classList.add(
+                    "hidden"
+                );
+
+
+            document
+                .getElementById(
+                    "gameScreen"
+                )
+                .classList.remove(
+                    "hidden"
+                );
+
+
+            document
+                .getElementById(
+                    "connectionStatus"
+                )
+                .innerHTML =
+                '<span class="online">' +
+                '● 연결됨</span>';
+
+
+            /*
+               닉네임 전달
+            */
+
+            connection.send({
+
+                type:"join",
+
+                nickname:nickname
+
+            });
+
+
+            /*
+               보드 시작
+            */
+
+            createBoard();
+
+            resizeCanvas();
+
+
+            if (
+                isHost
+            ) {
+
+                setTimeout(
+                    newGameLocal,
+                    500
+                );
+
+            }
+
+        }
+    );
+
+
+    connection.on(
+        "data",
+        function(data) {
+
+            receiveData(data);
+
+        }
+    );
+
+
+    connection.on(
+        "close",
+        function() {
+
+            alert(
+                "상대방과 연결이 끊어졌습니다."
+            );
+
+        }
+    );
+
+}
+
+
+/* ==================================================
+   데이터 수신
+================================================== */
+
+function receiveData(data) {
+
+
+    if (
+        data.type === "join"
+    ) {
+
+
+        opponentName =
+            data.nickname;
+
+
+        document
+            .getElementById(
+                "opponentName"
+            )
+            .innerText =
+            opponentName;
+
+
+        document
+            .getElementById(
+                "roomScreen"
+            )
+            .classList.add(
+                "hidden"
+            );
+
+
+        document
+            .getElementById(
+                "gameScreen"
+            )
+            .classList.remove(
+                "hidden"
+            );
+
+
+        createBoard();
+
+        resizeCanvas();
+
+
+        if (
+            isHost
+        ) {
+
+            setTimeout(
+                newGameLocal,
+                300
+            );
+
+        }
+
+    }
+
+
+    if (
+        data.type === "move"
+    ) {
+
+        receiveMove(data);
+
+    }
+
+
+    if (
+        data.type === "timeout"
+    ) {
+
+        receiveTimeout(data);
+
+    }
+
+
+    if (
+        data.type === "resign"
+    ) {
+
+        receiveResign();
+
+    }
+
+
+    if (
+        data.type === "newgame"
+    ) {
+
+        newGameLocal();
+
+    }
+
+}
+
+
+/* ==================================================
+   URL 방 코드 자동 입력
+================================================== */
+
+window.addEventListener(
+    "load",
+    function() {
+
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const room =
+            params.get("room");
+
+
+        if (room) {
+
+            document
+                .getElementById(
+                    "roomInput"
+                )
+                .value =
+                room;
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+</html>

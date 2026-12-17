@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>나의 즐겨찾기 모음</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f3f5f7;
+            color: #222;
+            font-family: Arial, "Malgun Gothic", sans-serif
+        }
+
+        header {
+            padding: 30px 5vw 22px;
+            background: #202124;
+            color: white
+        }
+
+        header h1 {
+            margin: 0 0 7px;
+            font-size: 28px
+        }
+
+        header p {
+            margin: 0;
+            color: #c9cdd2;
+            font-size: 14px
+        }
+
+        main {
+            width: min(1200px, 90vw);
+            margin: 28px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .08)
+        }
+
+        .card h2 {
+            margin: 0 0 15px;
+            font-size: 19px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .link {
+            display: block;
+            text-decoration: none;
+            color: #333;
+            background: #f6f7f8;
+            border-radius: 9px;
+            padding: 12px 14px;
+            font-weight: 600;
+            transition: .15s
+        }
+
+        .link:hover {
+            background: #e9eef5;
+            transform: translateY(-1px)
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 13px
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>나의 즐겨찾기 링크</h1>
+        <p>링크를 클릭하면 새 창에서 열립니다.</p>
+    </header>
+    <main>
+        <section class="card">
+            <h2>002_권세민</h2>
+            <div class="links"><a class="link" href="https://youtu.be/OrCOflk2QmQ?si=9QI_6opi6Kk5Xijl" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/sqOwr-yoCeI?si=q_fVb0qaRer1PZDz" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtube.com/shorts/ZVoZmO_eiUw?si=dIIx05qqRYNKIAoS" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/6eXgi8d5YRw?si=JbAbO1-QJbMDc8LS" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/ZbO9PBdFRdc?si=gVC5kpbTYLw-2KcV" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://comic.naver.com/index" target="_blank" rel="noopener noreferrer">네이버 웹툰</a><a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="link" href="https://www.gamesaien.com/game/color_tiles/" target="_blank" rel="noopener noreferrer">gamesaien.com</a><a class="link" href="https://chatgpt.com/ko-KR/" target="_blank" rel="noopener noreferrer">ChatGPT</a></div>
+        </section>
+        <section class="card">
+            <h2>005_김도영</h2>
+            <div class="links"><a class="link" href="https://www.youtube.com/watch?v=Hdf35IzBpIU" target="_blank" rel="noopener noreferrer">실존주의 철학과 책의 재구성을 통한 창의성</a><a class="link" href="https://www.youtube.com/watch?v=oQ1U4e4uMEw" target="_blank" rel="noopener noreferrer">음악에 대한 의미와 삶의 방향을 정하게 해준 영상</a><a class="link" href="https://www.youtube.com/watch?v=Af6i6ChAVTw" target="_blank" rel="noopener noreferrer">쉬워보이는 일도 사실은 쉽지 않다는 사실을 알려주며 뛰어난 편집과 집의 인테리어를 보여준 영상</a><a class="link" href="https://www.youtube.com/watch?v=F0OkwXKcPSE" target="_blank" rel="noopener noreferrer">동기부여 영상, 지금은 세계적으로 유명하지만 아무것도 없던 10년전의 미스터비스트의 영상</a><a class="link" href="https://www.youtube.com/watch?v=bT5p74Uf2HQ" target="_blank" rel="noopener noreferrer">맥북 m4 소개영</a><a class="link" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer">디자인 영감</a><a class="link" href="https://manus.im/ko" target="_blank" rel="noopener noreferrer">디자인 최적화 ai</a><a class="link" href="https://dribbble.com/" target="_blank" rel="noopener noreferrer">앱 화면, 웹 UI, 아이콘, 일러스트 아이디어</a><a class="link" href="https://notefolio.net/" target="_blank" rel="noopener noreferrer">국내 디자이너들 포트폴리오 감상</a><a class="link" href="https://unsplash.com/ko" target="_blank" rel="noopener noreferrer">무료 고화질 이미지</a></div>
+        </section>
+        <section class="card">
+            <h2>008_김민성</h2>
+        </section>
+        <section class="card">
+            <h2>012_김지유</h2>
+            <div class="links"><a class="link" href="https://www.youtube.com/@tzuyang6145" target="_blank" rel="noopener noreferrer">tzuyang6145</a><a class="link" href="https://www.youtube.com/@RISABAE" target="_blank" rel="noopener noreferrer">RISABAE</a><a class="link" href="https://www.youtube.com/@%EC%A4%80%EC%9A%B01" target="_blank" rel="noopener noreferrer">준우1</a><a class="link" href="https://www.youtube.com/@heebab" target="_blank" rel="noopener noreferrer">heebab</a><a class="link" href="https://www.youtube.com/@KBO1982" target="_blank" rel="noopener noreferrer">KBO1982</a><a class="link" href="https://www.netflix.com/kr" target="_blank" rel="noopener noreferrer">Netflix</a><a class="link" href="https://www.tving.com/" target="_blank" rel="noopener noreferrer">TVING</a><a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="link" href="https://www.tiktok.com/ko-KR/" target="_blank" rel="noopener noreferrer">TikTok</a><a class="link" href="https://www.naver.com/" target="_blank" rel="noopener noreferrer">네이버</a></div>
+        </section>
+        <section class="card">
+            <h2>015_도준석</h2>
+        </section>
+        <section class="card">
+            <h2>016_문지원</h2>
+            <div class="links"><a class="link" href="https://youtu.be/WiUjADW-C5Q?si=StKr-dEVM1OyE5aK" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/HR21QwmOZcE?si=s9LdGKh7899kP90q" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/QNm3QK6TbkM?si=ztRMy6P0KzHmEbN4" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/P8d6Hcm7TI0?si=9ZvxPwtHwnhw1lNI" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/-Dnmyrk0uxI?si=1zRF2KKvEm3DcmrY" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://www.google.com/goto?url=CAESTgHrOzAVbZAjtF8HjhWYLxM94_IapulSHJJrSftTpRpHH8iarN-JJ2Dsaha2e0ExwX3i5spHV4na4LBE377yzvkhLkle6qoWqc0-mkeSeg" target="_blank" rel="noopener noreferrer">Google</a><a class="link" href="https://www.google.com/goto?url=CAESkQEB6zswFY-j3Ry1IjDD9DghN7aE2bNpCIlSO4ZlWqeQK7wGgx7shplOKNyMaMG_Zs09EQxauM06R0ZezgIhO9vRTz9l8Tzfb6JSThhV3hkQvWF1Xp4j30G3wYHdwTL-It5Llx20uLFTwplbnFR6Kzc_tPDsi1Vl0PxCZa7mIfnmX298-tzMH7GFbW1nY-6a9tXi" target="_blank" rel="noopener noreferrer">Google</a><a class="link" href="https://m.blog.naver.com/ji1oo" target="_blank" rel="noopener noreferrer">네이버</a><a class="link" href="https://www.google.com/goto?url=CAESUQHrOzAVXG0J6mrO9exxJlFOrpt0UgFBMFVVUTF9XnsOM6eteqHjymeSP9UXo7tSIuLbaRh7iYj2EpTmU7k9pJ7yOA6d_7jER7hFhpxxGcs4EQ" target="_blank" rel="noopener noreferrer">Google</a><a class="link" href="https://www.google.com/goto?url=CAESlQEB6zswFZMgy6eeGNrKSN4BGmpOv7XqnwsymrjJrdsCNMHuVEmnj_y8t0PFXUJBqhzcSjRKrLJLpudmNc52sb3FIKt4mCNAxmvfZR1-XEKaSu97_tv9NbGTd-ZLUROWS91gx3k12B3jV1S3i26LCbNrkml34cf_h2UBR9-oJQQYnKG-Yg37tpRJuatMnRcYwVjmeqOcEw" target="_blank" rel="noopener noreferrer">Google</a></div>
+        </section>
+        <section class="card">
+            <h2>021_박희연</h2>
+            <div class="links"><a class="link" href="https://youtu.be/C2s4ehShSPM?si=SnwwvXoKUAQu_WFW" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/VWYkdI7b4Ag?si=h2To90phzwhIkTht" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/J6ZSVpNA9rM?si=G1g5ssHiPKOw4E9a" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/vi1FoHjIR3Y?si=Ovfa8fU9JYHGlzKo" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/wp76iuCoRjA?si=0IqvDFImmSzyocRn" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://kr.trip.com/?locale=ko_kr&allianceid=14887&sid=3972507&ppcid=adid-701322319668_akid-kwd-420155381199_adgid-164000253518&utm_source=google&utm_medium=cpc&utm_campaign=21356875675&matchtype=e&gad_source=1&gad_campaignid=21356875675&gbraid=0AAAAABn2eFKCkSasY_j55mjs0QR6OfS30&gclid=EAIaIQobChMI3e6WvvLdlgMV018PAh0g0gxEEAAYASAAEgJigPD_BwE" target="_blank" rel="noopener noreferrer">Trip.com</a><a class="link" href="https://papago.naver.com/" target="_blank" rel="noopener noreferrer">네이버</a><a class="link" href="https://m.bunjang.co.kr/" target="_blank" rel="noopener noreferrer">번개장터</a><a class="link" href="https://www.canva.com/ko_kr/" target="_blank" rel="noopener noreferrer">Canva</a><a class="link" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a></div>
+        </section>
+        <section class="card">
+            <h2>025_양금가람</h2>
+        </section>
+        <section class="card">
+            <h2>026_양지은</h2>
+            <div class="links"><a class="link" href="https://neal.fun/wiki-spy/" target="_blank" rel="noopener noreferrer">트렌디한 누끼 자료들이 많은곳</a><a class="link" href="https://www.tooooools.app/" target="_blank" rel="noopener noreferrer">이미지를 도트로 쉽게 변환할수있는곳</a><a class="link" href="https://iconoir.com/" target="_blank" rel="noopener noreferrer">퀄리티 좋은 무료 아이콘들이 많습니다</a><a class="link" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer">참고하기 좋은 자료들이 많습니다</a><a class="link" href="https://noonnu.cc/" target="_blank" rel="noopener noreferrer">눈누</a><a class="link" href="https://youtu.be/GmPKp7q2_hM?si=mUpOFTxHAsmovZh6" target="_blank" rel="noopener noreferrer">좋아하는 노래입니다</a><a class="link" href="https://www.youtube.com/@JBKWAK" target="_blank" rel="noopener noreferrer">JBKWAK</a><a class="link" href="https://youtu.be/q-ZFpbrokMg?si=RwM9KnrZHFGdTY1Q" target="_blank" rel="noopener noreferrer">매년이맘때쯤 자주듣는 플레이리스트입니다.</a><a class="link" href="https://www.youtube.com/@%EC%A7%80%EB%B0%A9%EC%BF%B8-h9p" target="_blank" rel="noopener noreferrer">지방쿸-h9p</a><a class="link" href="https://www.youtube.com/@%EC%84%9C%EC%9E%AC%EB%A1%9C36" target="_blank" rel="noopener noreferrer">서재로36</a></div>
+        </section>
+        <section class="card">
+            <h2>031_이은율</h2>
+            <div class="links"><a class="link" href="https://youtube.com/@hunterfwang91?si=lHeH0lCKI4UyrBzv" target="_blank" rel="noopener noreferrer">hunterfwang91</a><a class="link" href="https://youtube.com/channel/UCdU5-Xpiyx2DruGPBu63FPA?si=IbkrfsZFk2svKwjX" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtube.com/@romantoon?si=1Q26CEJu-EN8Z4f3" target="_blank" rel="noopener noreferrer">romantoon</a><a class="link" href="https://youtube.com/@rookitsch?si=MoSOfonO2L6Saeko" target="_blank" rel="noopener noreferrer">rookitsch</a><a class="link" href="https://youtube.com/@tzuyang6145?si=q7du1vUR8OPrq2Oq" target="_blank" rel="noopener noreferrer">tzuyang6145</a><a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="link" href="https://x.com/" target="_blank" rel="noopener noreferrer">x.com</a><a class="link" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a><a class="link" href="https://soundcloud.com/" target="_blank" rel="noopener noreferrer">SoundCloud</a><a class="link" href="https://www.kakaocorp.com/page/service/service/KakaoTalk" target="_blank" rel="noopener noreferrer">kakaocorp.com</a></div>
+        </section>
+        <section class="card">
+            <h2>032_이은지</h2>
+            <div class="links"><a class="link" href="https://youtu.be/mkRnOwNkpaQ?si=fzu-AvBuy_le_wQM" target="_blank" rel="noopener noreferrer">매일 듣는 ost</a><a class="link" href="https://youtu.be/i7ZiXFadf40?si=UACpuxNDwGrYVa36" target="_blank" rel="noopener noreferrer">좋아하는 애니메이션 장면</a><a class="link" href="https://youtu.be/5wJw9JU1YkY?si=7zDDwLuIS-eLTbzy" target="_blank" rel="noopener noreferrer">좋아하는 애니메이션 장면</a><a class="link" href="https://youtu.be/nVFyhPaasXM?si=STH6OEHNZT8jTTKm" target="_blank" rel="noopener noreferrer">꾸준히 챙겨보는 유튜버</a><a class="link" href="https://youtu.be/5dyJ2oTCEeE?si=ql9IH0TrWSjZICQM" target="_blank" rel="noopener noreferrer">클로드 AI 활용 정보</a><a class="link" href="https://notefolio.net" target="_blank" rel="noopener noreferrer">노트폴리오_디자인 매거진</a><a class="link" href="https://www.instagram.com/space.textbook" target="_blank" rel="noopener noreferrer">세인_공간디자인 매거진</a><a class="link" href="https://thisisneverthat.com" target="_blank" rel="noopener noreferrer">디스이즈네버댓_좋아하는 옷 사이트</a><a class="link" href="https://everythingisglossy.com" target="_blank" rel="noopener noreferrer">글로시_라이프스타일 디자인 브랜드</a><a class="link" href="https://saytouche.kr" target="_blank" rel="noopener noreferrer">세이투셰_라이프스타일 디자인 브랜드</a></div>
+        </section>
+        <section class="card">
+            <h2>이준혁</h2>
+            <div class="links"><a class="link" href="https://www.youtube.com/@%EB%AF%BC%EC%8A%A4%ED%8B%B4" target="_blank" rel="noopener noreferrer"><span class="title">민스틴</span></a><a class="link" href="https://www.youtube.com/@byRhino3D/shorts" target="_blank" rel="noopener noreferrer"><span class="title">byRhino3D/shorts</span></a><a class="link" href="https://www.youtube.com/@%ED%98%B8%EB%91%90%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C" target="_blank" rel="noopener noreferrer"><span class="title">호두아카이브</span></a><a class="link" href="https://www.youtube.com/@jaeysart" target="_blank" rel="noopener noreferrer"><span class="title">jaeysart</span></a><a class="link" href="https://www.youtube.com/@Blender_Information_storage" target="_blank" rel="noopener noreferrer"><span class="title">Blender_Information_storage</span></a><a class="link" href="https://www.kmcu.ac.kr/kr/" target="_blank" rel="noopener noreferrer"><span class="title">계명문화대학교</span></a><a class="link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="title">ChatGPT</span></a><a class="link" href="https://www.miricanvas.com/ko/features/remove-background" target="_blank" rel="noopener noreferrer"><span class="title">미리캔버스</span></a><a class="link" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer"><span class="title">Gemini</span></a><a class="link" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer"><span class="title">Pinterest</span></a></div>
+        </section>
+        <section class="card">
+            <h2>036_이지현</h2>
+        </section>
+        <section class="card">
+            <h2>040_장현우</h2>
+            <div class="links"><a class="link" href="https://kr.pinterest.com/https://kr.pinterest.com" target="_blank" rel="noopener noreferrer">디자인 참고 자료 사이트</a><a class="link" href="https://manus.im.kr" target="_blank" rel="noopener noreferrer">ai 이미지 활용에 사용</a><a class="link" href="https://triple.guide/my-bookings" target="_blank" rel="noopener noreferrer">비행기 예매에 사용</a><a class="link" href="https://kream.co.kr/?srsltid=AfmBOoo4NXgae-jyl6zGxz1e3QZLKQh2wbUzvogyGh7xEFr7HohDALtx" target="_blank" rel="noopener noreferrer">옷 쇼핑몰</a><a class="link" href="https://notefolio.net" target="_blank" rel="noopener noreferrer">포트폴리오 참고 사이트</a><a class="link" href="https://www.youtube.com/watch?v=bT5p74Uf2HQ" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://www.youtube.com/watch?v=5VVNJD6ay50" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://www.youtube.com/watch?v=uaBHe5P4JF8" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://www.youtube.com/watch?v=YzICENqRARM" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://www.youtube.com/watch?v=iay-9RIHgnQ" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+        </section>
+        <section class="card">
+            <h2>045_정민혁</h2>
+            <div class="links"><a class="link" href="https://youtu.be/8WcRVcLJpHA?si=NagW1qkIOlVEDEKJ" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/ROIvbbg8jMQ?si=ByyLI7zmQryqi42x" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/axnyYm8VpmM?si=fccGjf_wib1nxvC1" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/Sl2O5h5dceU?si=1ki3VUPVOfOSCkxq" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/GJO-52Xm6JU?si=kbB-MZZFsnO9obVE" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://www.youtube.com/?app=desktop&hl=ko&gl=KR" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://www.naver.com/" target="_blank" rel="noopener noreferrer">네이버</a><a class="link" href="https://www.daum.net/https://www.daum.net/" target="_blank" rel="noopener noreferrer">다음</a><a class="link" href="https://discord.com/" target="_blank" rel="noopener noreferrer">Discord</a><a class="link" href="https://www.kakaocorp.com/page/service/all" target="_blank" rel="noopener noreferrer">kakaocorp.com</a></div>
+        </section>
+        <section class="card">
+            <h2>046_정혜림</h2>
+            <div class="links"><a class="link" href="https://youtube.com/@ebsdocumentary?si=ep82xtcU3CVQ7h33" target="_blank" rel="noopener noreferrer">ebsdocumentary</a><a class="link" href="https://youtube.com/@sunba9?si=L5atE12s1MxMU_ko" target="_blank" rel="noopener noreferrer">sunba9</a><a class="link" href="https://youtube.com/@ilikethis_1?si=jQ571jwsXm2oXvHd" target="_blank" rel="noopener noreferrer">ilikethis_1</a><a class="link" href="https://youtube.com/@sttaying?si=oy6HKaW2bpsgo_ZX" target="_blank" rel="noopener noreferrer">sttaying</a><a class="link" href="https://youtube.com/@k_yanggaeng?si=szFqYU_kDgSAbduZ" target="_blank" rel="noopener noreferrer">k_yanggaeng</a><a class="link" href="https://success.kmcu.ac.kr/main.do" target="_blank" rel="noopener noreferrer">계명문화대학교</a><a class="link" href="https://weather.com/ko-KR/weather/today/l/37.57,127.00?par=samsung_internet_browser_mobile_kr&cscCountryCode=KR" target="_blank" rel="noopener noreferrer">Weather</a><a class="link" href="https://chatgpt.com/?utm_source=google&utm_medium=paid_search&c_id=21990694068&c_agid=183521101147&c_crid=793872436049&c_kwid=kwd-2422136497622&c_ims=&c_pms=9196236&c_nw=g&c_dvc=m&gad_source=1&gad_campaignid=21990694068&gclid=CjwKCAjwwfnUBhAtEiwAfQpAYjpfog4a5eFkV0jZ624SOgG4tQKF7cmLoMWDyAdsdWc3Hyvl7mIPMxoC8tYQAvD_BwE" target="_blank" rel="noopener noreferrer">ChatGPT</a><a class="link" href="https://pixabay.com/ko/" target="_blank" rel="noopener noreferrer">Pixabay</a><a class="link" href="https://www.thinkcontest.com/mthinkgood/index.do" target="_blank" rel="noopener noreferrer">ThinkContest</a></div>
+        </section>
+        <section class="card">
+            <h2>048_최유리</h2>
+            <div class="links"><a class="link" href="https://www.youtube.com/@dowon4376" target="_blank" rel="noopener noreferrer">dowon4376</a><a class="link" href="https://www.youtube.com/@%EC%9D%B4%EB%8B%A4%EC%9D%98%EA%B2%8C%EC%9E%84%EB%B0%A9%EC%86%A1" target="_blank" rel="noopener noreferrer">이다의게임방송</a><a class="link" href="https://www.youtube.com/@%EC%A3%BC%EB%91%A5%EC%9D%B4%EB%B0%A9%EC%86%A1" target="_blank" rel="noopener noreferrer">주둥이방송</a><a class="link" href="https://www.youtube.com/@Oreo_hunter" target="_blank" rel="noopener noreferrer">Oreo_hunter</a><a class="link" href="https://www.youtube.com/@%EC%BA%AC%EB%9E%91kyaryang" target="_blank" rel="noopener noreferrer">캬랑kyaryang</a><a class="link" href="https://store.steampowered.com/?l=koreana" target="_blank" rel="noopener noreferrer">Steam</a><a class="link" href="https://lostark.game.onstove.com/Main" target="_blank" rel="noopener noreferrer">Lost Ark</a><a class="link" href="https://laftel.net/" target="_blank" rel="noopener noreferrer">라프텔</a><a class="link" href="https://www.netflix.com/kr" target="_blank" rel="noopener noreferrer">Netflix</a></div>
+        </section>
+        <section class="card">
+            <h2>050_한채원</h2>
+            <div class="links"><a class="link" href="https://www.youtube.com/@%EC%86%8C%EC%A0%95%EC%95%84%EB%A6%AC" target="_blank" rel="noopener noreferrer">소정아리</a><a class="link" href="https://www.youtube.com/@hhnm" target="_blank" rel="noopener noreferrer">hhnm</a><a class="link" href="https://www.youtube.com/@food_radio" target="_blank" rel="noopener noreferrer">food_radio</a><a class="link" href="https://www.youtube.com/@206ho" target="_blank" rel="noopener noreferrer">206ho</a><a class="link" href="https://www.youtube.com/@sosoplaylist" target="_blank" rel="noopener noreferrer">sosoplaylist</a><a class="link" href="https://page.kakao.com/welcome" target="_blank" rel="noopener noreferrer">카카오</a><a class="link" href="https://comic.naver.com/webtoon" target="_blank" rel="noopener noreferrer">네이버 웹툰</a><a class="link" href="https://www.coupang.com/" target="_blank" rel="noopener noreferrer">coupang.com</a><a class="link" href="https://www.baemin.com/" target="_blank" rel="noopener noreferrer">baemin.com</a><a class="link" href="https://manus.im/" target="_blank" rel="noopener noreferrer">Manus</a></div>
+        </section>
+        <section class="card">
+            <h2>052_채수민</h2>
+            <div class="links"><a class="link" href="https://youtube.com/channel/UCeZH1HBFB2cTJFdUFh6Cz6w?si=DpYDh2OIHO_oJNjH" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtube.com/@vitoasmr?si=rUSGhQr9aMQ69S7F" target="_blank" rel="noopener noreferrer">vitoasmr</a><a class="link" href="https://youtube.com/@nasa?si=RI56FSkF1-lFMUM3" target="_blank" rel="noopener noreferrer">nasa</a><a class="link" href="https://youtube.com/@deevajessica?si=DJ4hAthPwIk8WzA9" target="_blank" rel="noopener noreferrer">deevajessica</a><a class="link" href="https://youtube.com/@user-pq8xn3oq9y?si=0b8E8gtI5guYoWT7" target="_blank" rel="noopener noreferrer">user-pq8xn3oq9y</a><a class="link" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a><a class="link" href="https://chatgpt.com/ko-KR/" target="_blank" rel="noopener noreferrer">ChatGPT</a><a class="link" href="https://gemini.google.com/app?hl=ko" target="_blank" rel="noopener noreferrer">Google</a><a class="link" href="https://www.oliveyoung.co.kr/store/main/main.do?oy=0" target="_blank" rel="noopener noreferrer">올리브영</a><a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+        </section>
+        <section class="card">
+            <h2>701_김민지</h2>
+            <div class="links"><a class="link" href="https://www.youtube.com/@drawholic" target="_blank" rel="noopener noreferrer">drawholic</a><a class="link" href="https://www.youtube.com/@joohankim" target="_blank" rel="noopener noreferrer">joohankim</a><a class="link" href="https://www.youtube.com/watch?v=_B-MVBhBtD4&list=LL&index=107" target="_blank" rel="noopener noreferrer">3D펜으로 피규어 만들기</a><a class="link" href="https://www.youtube.com/watch?v=u_oPIkQzmbw&list=LL&index=35" target="_blank" rel="noopener noreferrer">남탓 특강</a><a class="link" href="https://www.youtube.com/watch?v=G8lvQRALa6s&list=PLYnWqdYKlFSLqKghLINQHAeneHjkzJA4U" target="_blank" rel="noopener noreferrer">지브리 오케스트라</a><a class="link" href="https://businfo.daegu.go.kr/" target="_blank" rel="noopener noreferrer">대구 버스 정보 시스템</a><a class="link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">제미나이</a><a class="link" href="https://myseatcheck.com/" target="_blank" rel="noopener noreferrer">콘서트, 야구장 등 좌석의 시야를 미리 볼 수 있는 사이트</a><a class="link" href="https://irasutoyamaker.com/ja" target="_blank" rel="noopener noreferrer">이라스토야의 일러스트를 직접 만들어볼 수 있는 사이트</a><a class="link" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer">핀터레스트</a></div>
+        </section>
+        <section class="card">
+            <h2>702_김송민</h2>
+            <div class="links"><a class="link" href="https://youtu.be/L3m5ZAOfcp4?si=o4xc3ECRivoqpl-w" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://youtu.be/JAZstVPUJIE?si=Hxs4mKvB591KKb2U" target="_blank" rel="noopener noreferrer">YouTube</a><a class="link" href="https://www.youtube.com/@JBKWAK" target="_blank" rel="noopener noreferrer">JBKWAK</a><a class="link" href="https://www.youtube.com/@bdns" target="_blank" rel="noopener noreferrer">bdns</a><a class="link" href="https://www.youtube.com/@%EB%A6%AC%EB%B7%B0%EC%97%89%EC%9D%B4" target="_blank" rel="noopener noreferrer">리뷰엉이</a><a class="link" href="https://www.magnific.com/" target="_blank" rel="noopener noreferrer">Magnific</a><a class="link" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest</a><a class="link" href="https://higgsfield.ai/ko" target="_blank" rel="noopener noreferrer">Higgsfield</a><a class="link" href="https://savee.com/" target="_blank" rel="noopener noreferrer">Savee</a><a class="link" href="https://www.musinsa.com/main/musinsa/recommend?gf=A" target="_blank" rel="noopener noreferrer">무신사</a></div>
+        </section>
+        <section class="card">
+            <h2>708_안예담</h2>
+        </section>
+    </main>
+    <footer>17 Persons</footer>
+</body>
+
+</html>

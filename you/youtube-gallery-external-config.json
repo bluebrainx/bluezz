@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "exportedAt": "2026-08-26T04:48:21.408Z",
+  "common": {
+    "apiKey": ""
+  },
+  "galleries": {
+    "1": {
+      "name": "즐겨찾기",
+      "source": "manual",
+      "apiKey": "AIzaSyC2xbhYqZXZVd32wsHulPS469g_9JuUYGQ",
+      "channelId": "UCGOcrDNbr5NJQ4hvWcDf77g",
+      "playlistId": "PLfH5OfLce6dEdo3WJ0eCUCE_Yb1Q-GMGy",
+      "manualVideos": [
+        {
+          "url": "https://www.youtube.com/watch?v=jJHRhtpy-7Y",
+          "title": "jazz",
+          "description": "jazz list",
+          "text": "bluezz"
+        }
+      ]
+    },
+    "2": {
+      "name": "강의용 롱폼",
+      "source": "channel",
+      "apiKey": "AIzaSyC2xbhYqZXZVd32wsHulPS469g_9JuUYGQ",
+      "channelId": "UCGOcrDNbr5NJQ4hvWcDf77g",
+      "playlistId": "",
+      "manualVideos": []
+    },
+    "3": {
+      "name": "AI 참고 자료",
+      "source": "playlist",
+      "apiKey": "AIzaSyC2xbhYqZXZVd32wsHulPS469g_9JuUYGQ",
+      "channelId": "UCGOcrDNbr5NJQ4hvWcDf77g",
+      "playlistId": "PLfH5OfLce6dEdo3WJ0eCUCE_Yb1Q-GMGy",
+      "manualVideos": []
+    },
+    "4": {
+      "name": "Shorts 모음",
+      "source": "playlist",
+      "apiKey": "AIzaSyC2xbhYqZXZVd32wsHulPS469g_9JuUYGQ",
+      "channelId": "UCGOcrDNbr5NJQ4hvWcDf77g",
+      "playlistId": "PLfH5OfLce6dEdo3WJ0eCUCE_Yb1Q-GMGy",
+      "manualVideos": []
+    }
+  }
+}

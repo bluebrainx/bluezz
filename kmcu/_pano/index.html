@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15181a">
+<title>강의실 실사 투어</title>
+<link rel="icon" href="data:,">
+<style>
+/* 강의실 실사 투어: 다섯 지점의 360° 실사 파노라마(2:1 equirectangular)를 버튼·바닥 표시로 건너다닌다. */
+:root{--panel:rgba(20,23,25,.78);--line:rgba(255,255,255,.14);--text:#f2efe9;--muted:#b5b0a7;--accent:#d8774a;--ink:#1a0f0a;
+--st:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#15181a;color:var(--text);overscroll-behavior:none;
+font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
+#view.drag{cursor:grabbing}
+.bar{position:fixed;display:flex;gap:6px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px);z-index:2}
+#dirs{top:calc(var(--st) + 12px);left:50%;transform:translateX(-50%);max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
+#dirs::-webkit-scrollbar{display:none}
+#zoom{right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 12px);flex-direction:column}
+.b{flex:none;min-width:44px;min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;background:transparent;border:0;border-radius:12px;cursor:pointer;white-space:nowrap}
+.b:hover{background:rgba(255,255,255,.08)}
+.b:active{background:var(--accent);color:var(--ink)}
+.b:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#zoom .b{font-size:20px;padding:0;height:44px}
+#hint{position:fixed;left:50%;bottom:calc(var(--sb) + 18px);transform:translateX(-50%);margin:0;padding:8px 14px;font-size:13px;background:var(--panel);
+border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(10px);pointer-events:none;z-index:2;max-width:calc(100vw - 96px);text-align:center;word-break:keep-all;transition:opacity .4s}
+#hint.off{opacity:0}
+#fade{position:fixed;inset:0;background:#15181a;opacity:0;pointer-events:none;transition:opacity .22s;z-index:1}
+#fade.on{opacity:1}
+#spots{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.spot{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:none;border:0;cursor:pointer;pointer-events:auto;will-change:transform}
+.spot i{display:block;width:54px;height:54px;border-radius:50%;border:3px solid #fff;background:rgba(216,119,74,.55);box-shadow:0 2px 12px rgba(0,0,0,.45);transition:transform .15s,background .15s}
+.spot span{padding:4px 10px;font-size:13px;font-weight:600;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:999px;white-space:nowrap;backdrop-filter:blur(8px)}
+.spot:hover i,.spot:focus-visible i{transform:scale(1.12);background:rgba(216,119,74,.9)}
+.spot:focus-visible{outline:none}.spot:focus-visible span{outline:2px solid #fff}
+.b.on{background:var(--accent);color:var(--ink)}
+#cover{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#15181a;z-index:5}
+#cover[hidden]{display:none}
+.card{width:min(380px,100%);padding:24px;text-align:center;background:#1c2023;border:1px solid var(--line);border-radius:16px}
+.card h2{margin:0 0 12px;font-size:18px}
+.card p{margin:0 0 10px;line-height:1.55}
+.note{color:var(--muted);font-size:13px}
+.primary{min-height:48px;min-width:180px;padding:12px 24px;font-size:16px;font-weight:700;color:var(--ink);background:var(--accent);border:0;border-radius:12px;cursor:pointer}
+.prog{height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin:4px 0 12px}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s linear}
+@media(max-width:560px){.b{padding:6px 10px;font-size:13px}#dirs{top:calc(var(--st) + 8px)}}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="강의실 실사 투어. 드래그하거나 방향키로 둘러보고, 휠이나 +/- 키로 확대·축소하고, 위쪽 버튼으로 위치를 옮깁니다."></canvas>
+
+<div id="fade"></div>
+<div id="spots"></div>
+<nav id="dirs" class="bar" aria-label="이동할 위치"></nav>
+<div id="zoom" class="bar" aria-label="확대 축소">
+  <button class="b" id="zin" aria-label="확대">+</button>
+  <button class="b" id="zout" aria-label="축소">−</button>
+  <button class="b" id="zreset" aria-label="처음 화면으로" style="font-size:13px">처음</button>
+</div>
+<p id="hint">드래그로 둘러보기 · 바닥의 원이나 위 버튼으로 이동 · 휠/두 손가락으로 확대·축소</p>
+
+<div id="cover" role="status" aria-live="polite">
+  <div class="card">
+    <h2 id="ct">파노라마를 불러오는 중</h2>
+    <div class="prog" id="cp"><i id="cb"></i></div>
+    <p id="cm" class="note">준비 중…</p>
+    <button class="primary" id="retry" hidden>다시 시도</button>
+  </div>
+</div>
+
+<script>
+{
+  // 설정: index.html 앞쪽에서 window.PANO_CONFIG = { image: "다른파일.jpg" } 로 바꿀 수 있다.
+  // 지점 좌표(x, z)는 강의실 3D 모델 기준(m): 전면 벽 z=0, 뒷벽 z=-7.2, 창 x=+4, LED 벽 x=-4. 모든 이미지는 가운데가 전면(+z)을 향한다.
+  const CFG = Object.assign({ start: "rear", eye: 1.6, startYaw: 0, startPitch: 0, startFov: 75, minFov: 28, maxFov: 100, maxPitch: 64,
+    points: [
+      { id: "rear", label: "처음 위치", image: "rear.jpg", x: 0, z: -6.62 },
+      { id: "center", label: "중앙", image: "center.jpg", x: 0, z: -3.6 },
+      // yaw: 도착했을 때 바라볼 방향(도, 0=전면 벽, 180=뒷벽). 없으면 보던 방향을 유지한다.
+      { id: "front", label: "전면 교탁 앞", image: "front.jpg", x: -0.3, z: -1.0, yaw: 168 },
+      { id: "window", label: "창가", image: "window.jpg", x: 3.47, z: -3.3 },
+      { id: "arch", label: "아치형 출입구", image: "arch.jpg", x: 3.47, z: -6.55 },
+    ] }, window.TOUR_CONFIG || {});
+  const P = Object.fromEntries(CFG.points.map((p) => [p.id, p]));
+  let cur = P[CFG.start] || CFG.points[0], busy = false;
+  const cache = new Map(); // id → Promise<HTMLImageElement>
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("view"), cover = $("cover"), hint = $("hint");
+  const RAD = Math.PI / 180;
+  const s = { yaw: CFG.startYaw * RAD, pitch: CFG.startPitch * RAD, fov: CFG.startFov, vy: 0, vp: 0, target: null };
+  let gl, prog, uni = {}, texReady = false, dirty = true;
+
+  const fail = (title, msg, help) => {
+    cover.hidden = false; $("ct").textContent = title; $("cp").hidden = true;
+    $("cm").textContent = msg + (help ? " " + help : ""); $("retry").hidden = false;
+  };
+
+  const VS = "attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}";
+  const FS = `precision highp float;varying vec2 v;uniform sampler2D t;uniform float yaw,pitch,tanF,aspect;
+    const float PI=3.141592653589793;
+    void main(){
+      vec3 r=normalize(vec3(v.x*tanF*aspect,v.y*tanF,1.));
+      float c=cos(pitch),s=sin(pitch);
+      r=vec3(r.x,r.y*c+r.z*s,r.z*c-r.y*s);
+      float lon=yaw+atan(r.x,r.z);
+      float lat=asin(clamp(r.y,-1.,1.));
+      gl_FragColor=texture2D(t,vec2(fract(lon/(2.*PI)+.5),.5-lat/PI));
+    }`;
+
+  function initGL() {
+    gl = canvas.getContext("webgl", { antialias: false, alpha: false }) || canvas.getContext("experimental-webgl");
+    if (!gl) return false;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    for (const n of ["yaw", "pitch", "tanF", "aspect"]) uni[n] = gl.getUniformLocation(prog, n);
+    return true;
+  }
+
+  function setTexture(img) {
+    // 기기 한계보다 큰 이미지는 줄여서 올린다(구형 휴대폰 4096px).
+    const max = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    let src = img;
+    if (img.width > max || img.height > max) {
+      const k = Math.min(max / img.width, max / img.height);
+      const c = document.createElement("canvas"); c.width = Math.floor(img.width * k); c.height = Math.floor(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); src = c;
+    }
+    if (!setTexture.tex) setTexture.tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, setTexture.tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+    // 밉맵을 쓰지 않아야 좌우 이음매(경도 ±180°)에 선이 생기지 않는다.
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    texReady = true; dirty = true;
+  }
+
+  // 이미지 한 장을 받아 디코드한다. onProgress가 있으면 진행률을 알린다.
+  function fetchImage(pt, onProgress) {
+    if (cache.has(pt.id)) return cache.get(pt.id);
+    const job = (async () => {
+      let res;
+      try { res = await fetch(pt.image, { cache: "no-cache" }); }
+      catch { throw { msg: "네트워크 오류로 이미지를 불러오지 못했습니다.", help: "연결을 확인한 뒤 다시 시도해 주세요." }; }
+      if (res.status === 404) throw { msg: `파노라마 이미지를 찾을 수 없습니다 (${pt.image}).`, help: "index.html과 같은 폴더에 파일이 있는지 확인해 주세요." };
+      if (!res.ok) throw { msg: `서버에서 이미지를 불러오지 못했습니다 (HTTP ${res.status}).` };
+      let blob;
+      try {
+        const total = Number(res.headers.get("content-length")) || 0;
+        if (res.body && onProgress) {
+          const reader = res.body.getReader(), chunks = []; let got = 0;
+          for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.byteLength; onProgress(got, total); }
+          blob = new Blob(chunks, { type: res.headers.get("content-type") || "image/jpeg" });
+        } else blob = await res.blob();
+      } catch { throw { msg: "이미지를 내려받는 도중 연결이 끊어졌습니다.", help: "다시 시도해 주세요." }; }
+      const url = URL.createObjectURL(blob), img = new Image();
+      try { await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; }); }
+      catch { throw { msg: "이미지 파일 형식이 올바르지 않거나 손상되었습니다." }; }
+      finally { URL.revokeObjectURL(url); }
+      return img;
+    })();
+    cache.set(pt.id, job); job.catch(() => cache.delete(pt.id));
+    return job;
+  }
+
+  async function load() {
+    cover.hidden = false; $("ct").textContent = "강의실을 불러오는 중"; $("cp").hidden = false; $("retry").hidden = true;
+    $("cb").style.width = "0"; $("cm").textContent = "준비 중…";
+    try {
+      const img = await fetchImage(cur, (got, total) => {
+        const mb = (got / 1048576).toFixed(1);
+        if (total) { const pc = Math.round(got / total * 100); $("cb").style.width = pc + "%"; $("cm").textContent = `${pc}% · ${mb} / ${(total / 1048576).toFixed(1)} MB`; }
+        else $("cm").textContent = `${mb} MB 받음`;
+      });
+      setTexture(img); cover.hidden = true; markActive(); canvas.focus({ preventScroll: true });
+      // 나머지 지점은 뒤에서 미리 받아 둔다(실패해도 이동할 때 다시 시도).
+      for (const p of CFG.points) if (p !== cur) fetchImage(p).catch(() => {});
+    } catch (e) { fail("이미지를 표시할 수 없습니다", e.msg || "알 수 없는 오류가 발생했습니다.", e.help); }
+  }
+
+  const fadeEl = $("fade"), toast = (t) => { hint.textContent = t; hint.classList.remove("off"); clearTimeout(toast.t); toast.t = setTimeout(() => hint.classList.add("off"), 4000); };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function goTo(id) {
+    const pt = P[id]; if (!pt || pt === cur || busy) return;
+    busy = true; s.target = null; s.vy = s.vp = 0;
+    fadeEl.classList.add("on");
+    try {
+      const [img] = await Promise.all([fetchImage(pt), wait(230)]);
+      // 이동한 방향을 계속 바라보게 한다(같은 방향 유지: 모든 이미지가 같은 방위로 정렬되어 있다).
+      cur = pt; setTexture(img); markActive();
+      if (typeof pt.yaw === "number") { s.yaw = pt.yaw * RAD; s.pitch = 0; }
+    } catch (e) { toast(e.msg || "이동할 위치의 이미지를 불러오지 못했습니다."); }
+    fadeEl.classList.remove("on"); busy = false; dirty = true;
+  }
+  function markActive() {
+    for (const b of document.querySelectorAll("#dirs .b")) { const on = b.dataset.id === cur.id; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
+    spotsDirty = true;
+  }
+
+  // ---------- 바닥 이동 표시: 다른 지점의 바닥 위치를 화면에 투영한다
+  const spotsEl = $("spots"), spotEls = new Map(); let spotsDirty = true, lastVF = 75;
+  function buildUI() {
+    const nav = $("dirs");
+    for (const p of CFG.points) {
+      const b = document.createElement("button"); b.className = "b"; b.type = "button"; b.dataset.id = p.id; b.textContent = p.label;
+      b.onclick = () => { hint.classList.add("off"); goTo(p.id); }; nav.appendChild(b);
+      const sp = document.createElement("button"); sp.className = "spot"; sp.type = "button"; sp.setAttribute("aria-label", p.label + "(으)로 이동");
+      sp.innerHTML = "<i></i><span></span>"; sp.lastChild.textContent = p.label; sp.onclick = () => goTo(p.id);
+      spotsEl.appendChild(sp); spotEls.set(p.id, sp);
+    }
+  }
+  function updateSpots(vf, aspect) {
+    const tanF = Math.tan(vf * RAD / 2), w = canvas.clientWidth, h = canvas.clientHeight, c = Math.cos(s.pitch), sn = Math.sin(s.pitch);
+    for (const p of CFG.points) {
+      const el = spotEls.get(p.id);
+      if (p === cur || texReady === false) { el.style.display = "none"; continue; }
+      const dx = p.x - cur.x, dz = p.z - cur.z, dist = Math.hypot(dx, dz);
+      const lon = Math.atan2(-dx, dz) - s.yaw, lat = Math.atan2(-CFG.eye, dist), cl = Math.cos(lat);
+      const X = Math.sin(lon) * cl, Yp = Math.sin(lat), Zp = Math.cos(lon) * cl;
+      const Y = Yp * c - Zp * sn, Z = Zp * c + Yp * sn; // 셰이더의 pitch 회전을 되돌림
+      if (Z <= 0.02) { el.style.display = "none"; continue; }
+      const sx = X / Z / (tanF * aspect), sy = Y / Z / tanF;
+      if (Math.abs(sx) > 1.15 || Math.abs(sy) > 1.15) { el.style.display = "none"; continue; }
+      const k = Math.max(0.8, Math.min(1.25, 2.6 / dist)) * Math.min(1.6, 75 / vf);
+      el.style.display = "flex";
+      el.style.transform = `translate(${(sx + 1) / 2 * w}px,${(1 - sy) / 2 * h}px) translate(-50%,-27px) scale(${k.toFixed(3)})`;
+    }
+  }
+
+  // ---------- 그리기
+  const clampFov = (f) => Math.min(CFG.maxFov, Math.max(CFG.minFov, f));
+  function limits() {
+    // 확대할수록 위아래로 더 볼 수 있게, 화면 가장자리가 극점(천장·바닥 한가운데)을 넘지 않게 한다.
+    const lim = Math.max(0, CFG.maxPitch * RAD - (s.fov * RAD) / 2 * 0.35);
+    s.pitch = Math.min(lim, Math.max(-lim, s.pitch));
+  }
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); dirty = true; }
+  }
+  let last = 0;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+    if (s.target) { // 방향 버튼: 부드럽게 회전
+      const k = 1 - Math.exp(-dt * 6);
+      let d = s.target.yaw - s.yaw; d = Math.atan2(Math.sin(d), Math.cos(d));
+      s.yaw += d * k; s.pitch += (s.target.pitch - s.pitch) * k; s.fov += (s.target.fov - s.fov) * k;
+      if (Math.abs(d) < 0.002 && Math.abs(s.target.fov - s.fov) < 0.1) s.target = null;
+      dirty = true;
+    } else if (!drag && (Math.abs(s.vy) > 1e-4 || Math.abs(s.vp) > 1e-4)) { // 관성
+      s.yaw += s.vy * dt; s.pitch += s.vp * dt;
+      const f = Math.exp(-dt * 5); s.vy *= f; s.vp *= f; dirty = true;
+    }
+    if (keys.size) {
+      const sp = s.fov * RAD * 0.9 * dt;
+      if (keys.has("ArrowLeft")) s.yaw -= sp; if (keys.has("ArrowRight")) s.yaw += sp;
+      if (keys.has("ArrowUp")) s.pitch += sp; if (keys.has("ArrowDown")) s.pitch -= sp;
+      dirty = true;
+    }
+    resize();
+    if (dirty && texReady) {
+      limits();
+      const aspect = canvas.width / canvas.height;
+      // 세로 화면에서는 가로 시야가 너무 좁아지지 않게 세로 시야를 넓힌다.
+      const vf = aspect < 1 ? Math.min(110, 2 * Math.atan(Math.tan(s.fov * RAD / 2) / Math.max(aspect, 0.6)) / RAD) : s.fov;
+      gl.uniform1f(uni.yaw, s.yaw); gl.uniform1f(uni.pitch, s.pitch);
+      gl.uniform1f(uni.tanF, Math.tan(vf * RAD / 2)); gl.uniform1f(uni.aspect, aspect);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); dirty = false;
+      updateSpots(vf, aspect);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- 입력
+  const pts = new Map(), keys = new Set(); let drag = false, pinch = 0, moved = false;
+  const perPx = () => (s.fov * RAD) / canvas.clientHeight; // 화면 1px이 차지하는 각도: 확대 상태에서도 손가락을 그대로 따라온다
+  const zoomBy = (f) => { s.target = null; s.fov = clampFov(s.fov * f); dirty = true; };
+  canvas.addEventListener("pointerdown", (e) => {
+    canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() });
+    drag = true; s.target = null; s.vy = s.vp = 0; canvas.classList.add("drag");
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); }
+  });
+  canvas.addEventListener("pointermove", (e) => {
+    const p = pts.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y, now = performance.now(), dt = Math.max(1, now - p.t) / 1000;
+    p.x = e.clientX; p.y = e.clientY; p.t = now;
+    if (pts.size === 1) {
+      const k = perPx(); s.yaw -= dx * k; s.pitch += dy * k;
+      s.vy = -dx * k / dt * 0.6; s.vp = dy * k / dt * 0.6; dirty = true;
+      if (!moved && Math.abs(dx) + Math.abs(dy) > 2) { moved = true; hint.classList.add("off"); }
+    } else if (pts.size === 2) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch > 0 && d > 0) zoomBy(pinch / d); pinch = d; s.vy = s.vp = 0; hint.classList.add("off");
+    }
+  });
+  const up = (e) => { pts.delete(e.pointerId); pinch = 0; if (!pts.size) { drag = false; canvas.classList.remove("drag"); } else s.vy = s.vp = 0; };
+  canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
+  canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoomBy(Math.exp((e.ctrlKey ? e.deltaY * 4 : e.deltaY) * 0.0012)); hint.classList.add("off"); }, { passive: false });
+  canvas.addEventListener("dblclick", () => { s.target = { yaw: s.yaw, pitch: s.pitch, fov: s.fov > 45 ? 35 : CFG.startFov }; });
+  canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+  window.addEventListener("keydown", (e) => {
+    if (e.key.startsWith("Arrow")) { keys.add(e.key); s.target = null; e.preventDefault(); }
+    else if (e.key === "+" || e.key === "=") zoomBy(0.87); else if (e.key === "-" || e.key === "_") zoomBy(1.15);
+    else if (e.key === "0" || e.key === "Home") reset();
+    else if (/^[1-9]$/.test(e.key) && CFG.points[e.key - 1]) goTo(CFG.points[e.key - 1].id);
+  });
+  window.addEventListener("keyup", (e) => keys.delete(e.key));
+  window.addEventListener("blur", () => keys.clear());
+  window.addEventListener("resize", () => { dirty = true; });
+
+  const reset = () => { s.vy = s.vp = 0; s.target = { yaw: CFG.startYaw * RAD, pitch: CFG.startPitch * RAD, fov: CFG.startFov }; };
+  $("zin").onclick = () => { s.target = { yaw: s.yaw, pitch: s.pitch, fov: clampFov(s.fov * 0.72) }; };
+  $("zout").onclick = () => { s.target = { yaw: s.yaw, pitch: s.pitch, fov: clampFov(s.fov * 1.38) }; };
+  $("zreset").onclick = reset;
+  $("retry").onclick = load;
+  setTimeout(() => hint.classList.add("off"), 9000);
+
+  buildUI();
+  if (new URLSearchParams(location.search).has("debug")) { window.__pano = s; window.__tour360 = { get cur() { return cur.id; }, goTo }; }
+  if (!initGL()) fail("이미지를 표시할 수 없습니다", "이 브라우저에서 WebGL을 사용할 수 없습니다.", "하드웨어 가속을 켜거나 최신 Chrome, Edge, Safari에서 열어 주세요.");
+  else { $("retry").hidden = true; requestAnimationFrame(frame); load(); }
+}
+</script>
+</body>
+</html>

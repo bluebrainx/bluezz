@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"next_id":2,"posts":[{"title":"test","content":"testing","author":"BLUE","password_hash":"","is_secret":0,"is_notice":0,"is_admin":1,"id":1,"created_at":"2026-12-15 14:57:55","updated_at":"2026-12-15 14:57:55","fail_count":0,"locked_until":0}]}

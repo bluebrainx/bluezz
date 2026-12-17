@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dear tomorrow. — 오늘을 보내는 작은 우체국</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Serif+KR:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap');
+:root{
+  --paper:#fbf8f1;--paper2:#f3eee4;--ink:#39362f;--muted:#928b7f;
+  --rose:#d99e9b;--rose2:#f0d8d3;--sage:#aab5a0;--line:#e8e0d4;
+  --blue:#b8cbd0;--gold:#c5a66d;--white:#fffefa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Manrope','Noto Serif KR',sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6vw;background:rgba(251,248,241,.9);position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+.brand{font-family:'DM Serif Display',serif;font-size:24px;letter-spacing:-.7px}
+.brand span{color:var(--rose)}
+.top-note{font-size:10px;letter-spacing:2px;color:var(--muted)}
+nav{display:flex;gap:22px}
+nav button{border:0;background:none;color:var(--muted);font-size:11px;letter-spacing:1px;padding:8px 0}
+nav button.active,nav button:hover{color:var(--ink);border-bottom:1px solid var(--rose)}
+main{max-width:1050px;margin:auto;padding:48px 28px 80px}
+.hero{text-align:center;padding:36px 0 42px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--rose);font-weight:700}
+h1{font-family:'DM Serif Display','Noto Serif KR',serif;font-weight:400;font-size:clamp(43px,7vw,72px);line-height:1.05;margin:15px 0 12px;letter-spacing:-1.5px}
+h1 em{color:var(--rose);font-weight:400}
+.subtitle{font-family:'Noto Serif KR',serif;font-size:13px;color:var(--muted);line-height:1.9}
+.date-pill{display:inline-flex;gap:8px;align-items:center;margin-top:22px;padding:8px 15px;border:1px solid var(--line);border-radius:30px;font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.8fr);gap:22px;align-items:start}
+.paper-card{background:var(--white);border:1px solid var(--line);border-radius:5px;padding:30px;box-shadow:0 10px 30px rgba(75,61,43,.035)}
+.section-kicker{font-size:9px;letter-spacing:2px;color:var(--rose);font-weight:700}
+.card-title{font-family:'Noto Serif KR',serif;font-size:21px;font-weight:500;margin:9px 0 6px}
+.helper{font-size:11px;color:var(--muted);line-height:1.7}
+label{display:block;font-size:11px;font-weight:600;margin:22px 0 9px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);background:#fffefa;padding:13px 14px;color:var(--ink);outline:none;border-radius:3px;font-size:12px}
+textarea{resize:vertical;min-height:125px;line-height:1.8;font-family:'Noto Serif KR',serif}
+textarea:focus,input:focus{border-color:var(--rose)}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mood{border:1px solid var(--line);background:#fffefa;border-radius:4px;padding:11px 4px 9px;color:var(--muted);font-size:10px;transition:.2s}
+.mood .emoji{display:block;font-size:22px;margin-bottom:6px}
+.mood.selected{background:#fbefec;border-color:var(--rose);color:var(--ink);transform:translateY(-2px)}
+.upload{border:1px dashed #d9cfc0;border-radius:4px;padding:16px;text-align:center;color:var(--muted);font-size:11px;cursor:pointer}
+.upload:hover{background:#faf6ef}
+.upload input{display:none}
+.preview{max-width:100%;max-height:190px;display:block;margin:12px auto 0;border-radius:3px}
+.seal-box{margin-top:24px;background:#f8f3eb;border:1px solid var(--line);padding:18px;border-radius:4px;display:flex;gap:13px;align-items:center}
+.seal-icon{font-size:25px}
+.seal-box strong{display:block;font-family:'Noto Serif KR',serif;font-size:13px;font-weight:500;margin-bottom:4px}
+.seal-box small{font-size:10px;color:var(--muted);line-height:1.6}
+.primary{width:100%;border:0;background:var(--ink);color:white;padding:15px;margin-top:17px;border-radius:3px;font-size:11px;letter-spacing:1.5px;transition:.2s}
+.primary:hover{background:#665b4f}
+.side-stack{display:grid;gap:16px}
+.side-card{background:var(--paper2);padding:23px;border:1px solid var(--line);border-radius:4px}
+.side-card h3{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;margin:8px 0}
+.side-card p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.mail-art{height:110px;display:flex;align-items:center;justify-content:center;font-size:58px;position:relative}
+.stamp{position:absolute;right:16%;top:12px;border:1px solid var(--rose);color:var(--rose);padding:5px 7px;font-size:8px;letter-spacing:1px;transform:rotate(9deg)}
+.stat-row{display:flex;justify-content:space-between;border-top:1px solid #e3dbcf;padding-top:13px;margin-top:16px;font-size:10px;color:var(--muted)}
+.stat-row strong{font-size:15px;color:var(--ink);font-weight:500}
+.page{display:none}.page.active{display:block}
+.page-heading{text-align:center;margin:25px 0 30px}
+.page-heading h2{font-family:'DM Serif Display',serif;font-size:42px;font-weight:400;margin:8px 0}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:22px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);font-size:10px;padding:8px 15px;border-radius:30px}
+.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.letter-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.letter{background:var(--white);border:1px solid var(--line);padding:19px;cursor:pointer;transition:.2s;min-height:155px;position:relative}
+.letter:hover{transform:translateY(-3px);box-shadow:0 8px 22px #4b3d2b0d}
+.letter .letter-date{font-size:9px;color:var(--muted);letter-spacing:1px}
+.letter h3{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:500;margin:13px 0 8px}
+.letter p{font-size:10px;line-height:1.7;color:var(--muted);margin:0}
+.letter .status{position:absolute;right:15px;top:15px;font-size:9px;color:var(--rose)}
+.empty{text-align:center;padding:65px 20px;color:var(--muted);font-family:'Noto Serif KR',serif;line-height:2}
+.empty .big{font-size:38px;display:block;margin-bottom:12px}
+.archive-tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;gap:10px}
+.archive-tools span{font-size:11px;color:var(--muted)}
+.secondary{border:1px solid var(--line);background:transparent;padding:8px 12px;font-size:10px;color:var(--muted)}
+.detail{max-width:650px;margin:20px auto;background:var(--white);border:1px solid var(--line);padding:34px;position:relative}
+.detail:before{content:"";position:absolute;inset:10px;border:1px solid #f0e9df;pointer-events:none}
+.detail-inner{position:relative}
+.detail h2{font-family:'DM Serif Display',serif;font-weight:400;font-size:32px;margin:12px 0}
+.detail .body{font-family:'Noto Serif KR',serif;font-size:14px;line-height:2.1;white-space:pre-wrap;margin:25px 0}
+.detail img{max-width:100%;max-height:280px;display:block;margin:20px auto}
+.detail-actions{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:white;padding:12px 18px;border-radius:3px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:10}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;border-top:1px solid var(--line);padding:28px 15px;color:#aaa092;font-size:9px;letter-spacing:1.5px}
+
+.nav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;padding:0 4px;border-radius:20px;background:var(--rose);color:white;font-size:8px;margin-left:3px}
+.arrival-notice{max-width:500px;margin:20px auto 0;padding:12px 16px;background:#f7e9e5;border:1px solid #e8c9c2;border-radius:4px;color:#8f625d;font-size:11px;line-height:1.7}
+.future-question{margin:18px 0;padding:14px;background:#f8f3eb;border-left:2px solid var(--rose);font-family:'Noto Serif KR',serif;font-size:13px;line-height:1.8}
+.seal-overlay{position:fixed;inset:0;background:rgba(43,38,32,.48);display:flex;align-items:center;justify-content:center;z-index:30;opacity:0;pointer-events:none;transition:.25s}
+.seal-overlay.show{opacity:1;pointer-events:auto}
+.seal-animation{background:var(--paper);padding:38px 48px;text-align:center;border:1px solid var(--line);box-shadow:0 20px 60px #21180f33;max-width:90vw}
+.seal-envelope{font-size:70px;display:block;animation:sealPop 1.25s ease both}
+.seal-stamp{display:inline-block;margin-top:10px;padding:7px 13px;border:2px solid var(--rose);color:var(--rose);font-size:10px;letter-spacing:2px;transform:rotate(-8deg);animation:stampIn .5s .65s both}
+@keyframes sealPop{0%{transform:translateY(18px) scale(.75);opacity:0}55%{transform:translateY(-7px) scale(1.08)}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes stampIn{0%{opacity:0;transform:scale(2) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+.calendar-panel{max-width:700px;margin:auto}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.calendar-head h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:25px;margin:0}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calendar-day{min-height:70px;border:1px solid var(--line);background:#fffefa;padding:7px;text-align:left;color:var(--ink);font-size:10px;position:relative}
+.calendar-day.week{min-height:auto;border:0;background:transparent;color:var(--muted);text-align:center;padding:5px}
+.calendar-day.has-letter{background:#f8eeea;border-color:#e8c9c2}
+.calendar-day.has-letter:after{content:'✉';position:absolute;right:7px;bottom:5px;color:var(--rose);font-size:14px}
+.calendar-day.selected{outline:2px solid var(--rose);outline-offset:-2px}
+.calendar-selection{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);line-height:1.8}
+.stamp-collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.collect-stamp{min-height:145px;background:var(--white);border:1px dashed #d9cfc0;padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.collect-stamp .stamp-art{width:78px;height:78px;border:3px dotted #d9a9a1;background:#fbefec;display:flex;align-items:center;justify-content:center;font-size:29px;outline:5px solid #fbefec;box-shadow:0 0 0 6px #fffefa;margin:7px 0 13px}
+.collect-stamp small{font-size:9px;color:var(--muted)}
+.collect-stamp strong{font-family:'Noto Serif KR',serif;font-size:12px;font-weight:500}
+.collect-stamp.locked{opacity:.38;filter:grayscale(1)}
+.album-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.album-item{background:var(--white);border:1px solid var(--line);padding:16px;cursor:pointer}
+.album-item img{width:100%;height:180px;object-fit:cover;margin-bottom:12px}
+.album-item .album-placeholder{height:130px;background:#f4eee5;display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:12px}
+.album-item h3{font-family:'Noto Serif KR',serif;font-size:14px;font-weight:500;margin:7px 0}
+.album-item p{font-size:10px;color:var(--muted);line-height:1.7;margin:0}
+.reply-box{margin-top:25px;padding:18px;background:#f8f3eb;border:1px solid var(--line)}
+.reply-box textarea{min-height:90px;background:#fffefa}
+.reply-box .primary{margin-top:10px}
+.reply-saved{font-family:'Noto Serif KR',serif;white-space:pre-wrap;line-height:1.9;background:#fffefa;padding:14px;margin-top:12px;font-size:13px}
+
+@media(max-width:720px){.topbar{padding:0 12px}.top-note{display:none}nav{gap:8px;overflow-x:auto}nav button{font-size:8px;white-space:nowrap}main{padding:28px 16px 55px}.hero{padding:24px 0 30px}.layout{grid-template-columns:1fr}.side-stack{grid-template-columns:1fr 1fr}.paper-card{padding:22px}.letter-list{grid-template-columns:1fr}.moods{gap:5px}.mood{font-size:9px}.side-card{padding:16px}.mail-art{height:80px}}
+@media(max-width:420px){.brand{font-size:18px}nav{gap:6px}.side-stack{grid-template-columns:1fr}.mood .emoji{font-size:19px}.calendar-day{min-height:52px;padding:5px}.album-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">dear tomorrow<span>.</span></div>
+  <div class="top-note">A LITTLE LETTER TO MY FUTURE SELF</div>
+  <nav>
+    <button class="active" data-page="write">WRITE</button>
+    <button data-page="archive">ARCHIVE</button>
+    <button data-page="calendar">CALENDAR</button>
+    <button data-page="stamps">STAMPS</button>
+    <button data-page="album">ALBUM</button>
+    <button data-page="opened">OPENED <span id="arrivalBadge" class="nav-badge" hidden>0</span></button>
+  </nav>
+</header>
+
+<main>
+<section id="write" class="page active">
+  <div class="hero">
+    <div class="eyebrow">A MEMORY FOR TOMORROW</div>
+    <h1>Dear <em>Tomorrow,</em></h1>
+    <p class="subtitle">오늘의 작은 순간을 편지에 담아 보내세요.<br>일 년 뒤, 미래의 당신에게 도착할 거예요.</p>
+    <div class="date-pill">✳ <span id="todayDate"></span> ✳</div>
+    <div id="arrivalNotice" class="arrival-notice" hidden></div>
+  </div>
+
+  <div class="layout">
+    <div class="paper-card">
+      <div class="section-kicker">01 — TODAY'S MEMORY</div>
+      <div class="card-title">오늘은 어떤 하루였나요?</div>
+      <p class="helper">아주 사소한 순간이어도 좋아요. 오늘을 기억할 수 있는 한 가지를 적어주세요.</p>
+
+      <label for="memoryTitle">오늘의 제목</label>
+      <input id="memoryTitle" type="text" maxlength="45" placeholder="예: 별일 없어서 더 좋았던 하루">
+
+      <label for="memoryText">오늘 가장 기억에 남았던 일</label>
+      <textarea id="memoryText" maxlength="1200" placeholder="오늘 있었던 일을 자유롭게 적어보세요.&#10;미래의 내가 이 글을 읽었을 때 그날의 기분까지 떠오를 수 있도록..."></textarea>
+
+      <label for="futureQuestion">1년 뒤의 나에게 남길 질문 <span style="font-weight:400;color:#aaa">(선택)</span></label>
+      <input id="futureQuestion" type="text" maxlength="140" placeholder="예: 그때도 여전히 이 노래를 좋아하고 있니?">
+
+      <label>오늘의 기분은 어떤 날씨였나요?</label>
+      <div class="moods" id="moods">
+        <button class="mood" data-mood="맑음"><span class="emoji">☀️</span>맑음</button>
+        <button class="mood" data-mood="구름"><span class="emoji">☁️</span>구름</button>
+        <button class="mood" data-mood="비"><span class="emoji">🌧️</span>비</button>
+        <button class="mood" data-mood="무지개"><span class="emoji">🌈</span>무지개</button>
+        <button class="mood" data-mood="별빛"><span class="emoji">🌙</span>별빛</button>
+      </div>
+
+      <label>오늘의 사진 한 장 <span style="font-weight:400;color:#aaa">(선택)</span></label>
+      <label class="upload" for="photoInput">
+        <span>＋ 사진을 선택해 추억을 함께 넣어주세요</span>
+        <input id="photoInput" type="file" accept="image/*">
+        <img id="photoPreview" class="preview" hidden alt="사진 미리보기">
+      </label>
+
+      <div class="seal-box">
+        <div class="seal-icon">✉️</div>
+        <div><strong>이 편지는 1년 뒤에 열립니다.</strong><small>오늘 작성한 편지는 <span id="unlockDate"></span> 이후에 열어볼 수 있어요.</small></div>
+      </div>
+      <button class="primary" id="saveBtn">SEAL MY LETTER　↗</button>
+    </div>
+
+    <aside class="side-stack">
+      <div class="side-card">
+        <div class="mail-art">💌<span class="stamp">AIR MAIL</span></div>
+        <div class="section-kicker">A NOTE TO YOUR FUTURE</div>
+        <h3>미래의 나에게,<br>안녕.</h3>
+        <p>지금은 평범하게 느껴지는 하루도 시간이 지나면 특별한 기억이 될 수 있어요. 오늘을 잊지 않도록 작은 편지로 남겨보세요.</p>
+      </div>
+      <div class="side-card">
+        <div class="section-kicker">MY LITTLE ARCHIVE</div>
+        <h3>나의 기억 보관함</h3>
+        <p>차곡차곡 쌓이는 오늘의 기록들. 일 년 뒤에는 얼마나 많은 편지가 도착해 있을까요?</p>
+        <div class="stat-row"><span>보관 중인 편지</span><strong id="totalCount">0</strong></div>
+        <div class="stat-row"><span>열어볼 수 있는 편지</span><strong id="readyCount">0</strong></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="archive" class="page">
+  <div class="page-heading"><div class="eyebrow">YOUR LITTLE TIME CAPSULES</div><h2>Memory Archive</h2><p class="subtitle">오늘의 내가 남긴 편지들이 이곳에 모여 있어요.</p></div>
+  <div class="tabs"><button class="tab active" data-filter="all">ALL LETTERS</button><button class="tab" data-filter="sealed">SEALED</button><button class="tab" data-filter="ready">READY TO OPEN</button></div>
+  <div class="archive-tools"><span id="archiveCount">총 0개의 편지</span><button class="secondary" id="exportBtn">기록 백업하기 ↓</button></div>
+  <div id="letterList" class="letter-list"></div>
+</section>
+
+<section id="opened" class="page">
+  <div class="page-heading"><div class="eyebrow">A LETTER FROM THE PAST</div><h2>Welcome Back.</h2><p class="subtitle">과거의 내가 오늘의 나에게 보내온 편지예요.</p></div>
+  <div id="openedList" class="letter-list"></div>
+</section>
+
+<section id="calendar" class="page">
+  <div class="page-heading"><div class="eyebrow">A YEAR IN LITTLE MOMENTS</div><h2>Memory Calendar</h2><p class="subtitle">편지를 남긴 날짜마다 작은 기억이 피어납니다.</p></div>
+  <div class="calendar-panel paper-card">
+    <div class="calendar-head"><button class="secondary" id="prevMonth">←</button><h3 id="calendarTitle"></h3><button class="secondary" id="nextMonth">→</button></div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+    <div id="calendarSelection" class="calendar-selection helper">날짜를 선택하면 그날의 기록을 확인할 수 있어요.</div>
+  </div>
+</section>
+
+<section id="stamps" class="page">
+  <div class="page-heading"><div class="eyebrow">YOUR POSTAGE COLLECTION</div><h2>Little Stamps</h2><p class="subtitle">편지를 보낼 때마다 오늘의 날짜가 우표가 됩니다.</p></div>
+  <div id="stampCollection" class="stamp-collection"></div>
+</section>
+
+<section id="album" class="page">
+  <div class="page-heading"><div class="eyebrow">A YEAR OF YOU</div><h2>Memory Album</h2><p class="subtitle">시간이 쌓여 만들어진 나만의 작은 추억 앨범.</p></div>
+  <div id="albumContent" class="album-grid"></div>
+</section>
+
+<section id="detailPage" class="page">
+  <div class="page-heading"><div class="eyebrow">A LITTLE PIECE OF YOU</div><h2>Your Letter</h2></div>
+  <div id="detailContent"></div>
+</section>
+</main>
+<footer>DEAR TOMORROW · KEEP A LITTLE PIECE OF TODAY</footer>
+<div class="seal-overlay" id="sealOverlay"><div class="seal-animation"><span class="seal-envelope">💌</span><div class="section-kicker">LETTER SEALED</div><div class="card-title">오늘의 기억을 봉인했어요.</div><div class="seal-stamp">SEE YOU IN ONE YEAR</div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STORE = 'dearTomorrowLetters_v1';
+let letters = loadLetters(), selectedMood = '', photoData = '', currentFilter = 'all';
+let calendarCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+const stampIcons = ['🌷','☁️','🍓','🌙','🦋','🌼','🍰','🌿','⭐','🎀','🍒','🕊️'];
+function loadLetters(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return []}}
+function persist(){localStorage.setItem(STORE,JSON.stringify(letters));updateStats();renderArrival()}
+function dateString(d){return new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(d)}
+function isoDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function addYear(date){let d=new Date(date+'T12:00:00');d.setFullYear(d.getFullYear()+1);return isoDate(d)}
+function isReady(item){return new Date()>=new Date(item.unlockAt+'T00:00:00')}
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateStats(){
+ $('totalCount').textContent=letters.length;
+ $('readyCount').textContent=letters.filter(isReady).length;
+ const count=letters.filter(isReady).length;
+ $('arrivalBadge').textContent=count;
+ $('arrivalBadge').hidden=!count;
+}
+function renderArrival(){
+ const ready=letters.filter(isReady);
+ const notice=$('arrivalNotice');
+ if(ready.length){notice.hidden=false;notice.innerHTML=`📬 기다리던 편지가 ${ready.length}통 도착했어요. <button class="secondary" id="arrivalOpen" style="margin-left:8px">편지 열어보기 →</button>`; $('arrivalOpen').onclick=()=>navigate('opened')}
+ else notice.hidden=true;
+ updateStats();
+}
+const now=new Date();
+$('todayDate').textContent=dateString(now).toUpperCase();
+$('unlockDate').textContent=dateString(new Date(now.getFullYear()+1,now.getMonth(),now.getDate()));
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>navigate(btn.dataset.page)));
+function navigate(page){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(page).classList.add('active');
+ if(page==='archive')renderArchive();
+ if(page==='opened')renderOpened();
+ if(page==='calendar')renderCalendar();
+ if(page==='stamps')renderStamps();
+ if(page==='album')renderAlbum();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.mood').forEach(btn=>btn.addEventListener('click',()=>{
+ selectedMood=btn.dataset.mood;
+ document.querySelectorAll('.mood').forEach(b=>b.classList.toggle('selected',b===btn));
+}));
+$('photoInput').addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;
+ if(file.size>2*1024*1024){showToast('사진은 2MB 이하로 선택해주세요.');e.target.value='';return}
+ const reader=new FileReader();reader.onload=()=>{photoData=reader.result;$('photoPreview').src=photoData;$('photoPreview').hidden=false};reader.readAsDataURL(file);
+});
+function showSealAnimation(){
+ const overlay=$('sealOverlay');overlay.classList.add('show');
+ setTimeout(()=>overlay.classList.remove('show'),1900);
+}
+$('saveBtn').addEventListener('click',()=>{
+ const title=$('memoryTitle').value.trim(),body=$('memoryText').value.trim();
+ if(!body){showToast('오늘의 기억을 한 줄이라도 적어주세요.');$('memoryText').focus();return}
+ const created=isoDate(new Date());
+ const item={id:Date.now().toString(),createdAt:created,unlockAt:addYear(created),title:title||'제목 없는 오늘',body,mood:selectedMood||'기록하지 않음',photo:photoData,futureQuestion:$('futureQuestion').value.trim(),reply:''};
+ letters.unshift(item);
+ try{persist()}catch(e){letters.shift();showToast('저장 공간이 부족해요. 사진을 빼고 다시 시도해주세요.');return}
+ $('memoryTitle').value='';$('memoryText').value='';$('futureQuestion').value='';$('photoInput').value='';$('photoPreview').hidden=true;$('photoPreview').src='';photoData='';selectedMood='';document.querySelectorAll('.mood').forEach(b=>b.classList.remove('selected'));
+ showSealAnimation();
+ showToast('편지가 봉인되었어요. 1년 뒤에 만나요!');
+ renderArchive();renderCalendar();renderStamps();renderAlbum();
+});
+function letterCard(x){
+ const ready=isReady(x);
+ const cardTitle = ready ? escapeHTML(x.title) : '봉인된 편지';
+ const cardText = ready ? `${escapeHTML(x.body.slice(0,75))}${x.body.length>75?'…':''}` : '1년 뒤에 열어볼 수 있어요. 그때까지 비밀로 간직할게요.';
+ return `<article class="letter" data-id="${x.id}"><div class="letter-date">${escapeHTML(x.createdAt)}</div><span class="status">${ready?'OPEN ✦':'SEALED 🔒'}</span><h3>${cardTitle}</h3><p>${cardText}</p></article>`;
+}
+function renderArchive(){
+ const filtered=letters.filter(x=>currentFilter==='all'||(currentFilter==='ready'?isReady(x):!isReady(x)));
+ $('archiveCount').textContent=`총 ${filtered.length}개의 편지`;
+ $('letterList').innerHTML=filtered.length?filtered.map(letterCard).join(''):`<div class="empty" style="grid-column:1/-1"><span class="big">📮</span>아직 보관된 편지가 없어요.<br>오늘의 기억을 첫 번째 편지로 보내볼까요?</div>`;
+}
+$('letterList').addEventListener('click',e=>{const card=e.target.closest('.letter');if(card)openDetail(card.dataset.id)});
+$('openedList').addEventListener('click',e=>{const card=e.target.closest('.letter');if(card)openDetail(card.dataset.id)});
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ currentFilter=btn.dataset.filter;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));renderArchive();
+}));
+function renderOpened(){
+ const opened=letters.filter(isReady);
+ $('openedList').innerHTML=opened.length?opened.map(letterCard).join(''):`<div class="empty" style="grid-column:1/-1"><span class="big">🕰️</span>아직 도착한 편지가 없어요.<br>일 년 뒤, 이곳에서 과거의 나를 만날 수 있어요.</div>`;
+}
+function openDetail(id){
+ const x=letters.find(v=>v.id===id);if(!x)return;
+ const ready=isReady(x);
+ $('detailContent').innerHTML=`<article class="detail"><div class="detail-inner"><div class="section-kicker">${ready?'UNSEALED LETTER':'SEALED TIME CAPSULE'}</div><h2>${ready?escapeHTML(x.title):'아직은 열 수 없는 편지'}</h2><div class="helper">${escapeHTML(x.createdAt)} 에 작성${ready?` · ${escapeHTML(x.mood)}의 하루`:''}</div>${ready?`<div class="body">${escapeHTML(x.body)}</div>${x.futureQuestion?`<div class="future-question"><strong>1년 전의 내가 남긴 질문</strong><br>${escapeHTML(x.futureQuestion)}</div>`:''}`:`<div class="empty"><span class="big">🔒</span>이 편지는 아직 봉인되어 있어요.<br>제목, 내용, 사진은 ${escapeHTML(x.unlockAt)} 이후에 확인할 수 있습니다.<br>조금만 더 기다려주세요.</div>`}${ready&&x.photo?`<img src="${x.photo}" alt="기억 사진">`:''}${ready?`<div class="reply-box"><div class="section-kicker">A REPLY TO MY PAST SELF</div><div class="card-title" style="font-size:17px">과거의 나에게 답장하기</div><p class="helper">그때의 나에게 지금 해주고 싶은 말을 적어보세요.</p><textarea id="replyText" placeholder="안녕, 1년 전의 나야...">${escapeHTML(x.reply||'')}</textarea><button class="primary" id="saveReply">답장 보관하기 ↗</button>${x.reply?`<div class="reply-saved">${escapeHTML(x.reply)}</div>`:''}</div>`:''}<div class="helper" style="text-align:center;margin-top:18px">TO. 미래의 나에게</div><div class="detail-actions"><button class="secondary" id="backArchive">← 목록으로</button><button class="secondary" id="deleteLetter">편지 삭제</button></div></div></article>`;
+ navigate('detailPage');
+ $('backArchive').onclick=()=>navigate('archive');
+ $('deleteLetter').onclick=()=>{if(confirm('이 편지를 정말 삭제할까요? 삭제하면 복구할 수 없어요.')){letters=letters.filter(v=>v.id!==id);persist();navigate('archive');showToast('편지를 삭제했어요.')}};
+ if(ready)$('saveReply').onclick=()=>{x.reply=$('replyText').value.trim();persist();showToast('과거의 나에게 답장을 보관했어요.');openDetail(id)};
+}
+function renderCalendar(){
+ const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth();
+ $('calendarTitle').textContent=`${y}년 ${m+1}월`;
+ const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+ const headers=['일','월','화','수','목','금','토'];
+ let html=headers.map(d=>`<div class="calendar-day week">${d}</div>`).join('');
+ for(let i=0;i<first;i++)html+='<div></div>';
+ for(let d=1;d<=days;d++){
+  const key=isoDate(new Date(y,m,d)),has=letters.some(x=>x.createdAt===key);
+  html+=`<button class="calendar-day ${has?'has-letter':''}" data-date="${key}">${d}</button>`;
+ }
+ $('calendarGrid').innerHTML=html;
+ $('calendarGrid').querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{
+  $('calendarGrid').querySelectorAll('.calendar-day').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+  const dayLetters=letters.filter(x=>x.createdAt===b.dataset.date);
+  $('calendarSelection').innerHTML=dayLetters.length?`${b.dataset.date} · ${dayLetters.length}개의 편지<br>${dayLetters.map(x=>`<button class="secondary" data-open="${x.id}">${isReady(x)?escapeHTML(x.title):'봉인된 편지'} 열기</button>`).join(' ')}`:`${b.dataset.date}에는 아직 남긴 편지가 없어요.`;
+  $('calendarSelection').querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>openDetail(btn.dataset.open));
+ });
+}
+$('prevMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar()};
+$('nextMonth').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderCalendar()};
+function renderStamps(){
+ const ordered=[...letters].sort((a,b)=>a.createdAt.localeCompare(b.createdAt));
+ $('stampCollection').innerHTML=ordered.length?ordered.map((x,i)=>`<div class="collect-stamp"><small>POSTAGE STAMP · ${String(i+1).padStart(3,'0')}</small><div class="stamp-art">${stampIcons[new Date(x.createdAt+'T12:00:00').getMonth()]}</div><strong>${isReady(x)?escapeHTML(x.title):'봉인된 기억'}</strong><small>${escapeHTML(x.createdAt)}</small></div>`).join(''):`<div class="empty" style="grid-column:1/-1"><span class="big">🎟️</span>첫 번째 편지를 보내면 나만의 우표가 생겨요.</div>`;
+}
+function renderAlbum(){
+ const ordered=[...letters].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+ $('albumContent').innerHTML=ordered.length?ordered.map(x=>`<article class="album-item" data-id="${x.id}">${isReady(x)&&x.photo?`<img src="${x.photo}" alt="기억 사진">`:`<div class="album-placeholder">${isReady(x)?'✉️':'🔒'}</div>`}<div class="section-kicker">${escapeHTML(x.createdAt)} · ${isReady(x)?'OPENED':'SEALED'}</div><h3>${isReady(x)?escapeHTML(x.title):'봉인된 기억'}</h3><p>${isReady(x)?`${escapeHTML(x.body.slice(0,95))}${x.body.length>95?'…':''}`:'1년 뒤에 이 기억의 제목과 이야기가 앨범에 나타납니다.'}</p></article>`).join(''):`<div class="empty" style="grid-column:1/-1"><span class="big">📖</span>아직 앨범에 담긴 기억이 없어요.</div>`;
+ $('albumContent').querySelectorAll('.album-item').forEach(card=>card.onclick=()=>openDetail(card.dataset.id));
+}
+$('exportBtn').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify(letters,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='dear-tomorrow-backup.json';a.click();URL.revokeObjectURL(url);showToast('기록 백업 파일을 만들었어요.');
+});
+updateStats();renderArrival();renderArchive();renderOpened();renderCalendar();renderStamps();renderAlbum();
+</script>
+</body>
+</html>

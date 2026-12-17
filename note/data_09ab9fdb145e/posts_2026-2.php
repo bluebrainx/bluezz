@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"next_id":2,"posts":[{"title":"testing","content":"**test**\n[big]크게[/big]\n[small]작게[/small]","author":"guest","password_hash":"$2y$12$pza5O0YQNfcyMC6sk0aja.qtKB8w0gFWn3OmQt0ckF2obyupZfHYq","is_secret":0,"is_notice":0,"is_admin":0,"id":1,"created_at":"2026-12-15 14:59:21","updated_at":"2026-12-15 14:59:21","fail_count":0,"locked_until":0}]}

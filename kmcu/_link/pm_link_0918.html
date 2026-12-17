@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 즐겨찾기 모음</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f3f5f7;
+            color: #202124;
+            font-family: Arial, "Malgun Gothic", sans-serif
+        }
+
+        header {
+            padding: 30px 5vw 22px;
+            background: #202124;
+            color: #fff
+        }
+
+        header h1 {
+            margin: 0 0 7px;
+            font-size: 28px
+        }
+
+        header p {
+            margin: 0;
+            color: #c9cdd2;
+            font-size: 14px
+        }
+
+        main {
+            width: min(1200px, 90vw);
+            margin: 28px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .08)
+        }
+
+        .card h2 {
+            margin: 0 0 15px;
+            font-size: 19px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .link {
+            display: block;
+            text-decoration: none;
+            color: #333;
+            background: #f6f7f8;
+            border-radius: 9px;
+            padding: 12px 14px;
+            transition: .15s
+        }
+
+        .link:hover {
+            background: #e9eef5;
+            transform: translateY(-1px)
+        }
+
+        .title {
+            font-weight: 600
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 13px
+        }
+
+        @media(max-width:600px) {
+            main {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>나의 즐겨찾기 링크</h1>
+        <p>링크를 클릭하면 새 창에서 열립니다.</p>
+    </header>
+    <main>
+        <section class="card">
+            <h2>019_박지원</h2>
+        </section>
+        <section class="card">
+            <h2>019_박현준</h2>
+        </section>
+        <section class="card">
+            <h2>027_엄수빈</h2>
+            <div class="links"><a class="link" href="https://youtu.be/nTyzR5mqyzo?si=3BYnY4jL_JEVX54b" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://youtu.be/rPqtFme0yNQ?si=gDf3et8n0XdFW9JU" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://youtu.be/YLfkgo-3_sk?si=OBC20l5MsCHjO1OJ" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://youtu.be/iYq3Wu2-D6k?si=4RwlxjS_zaTyMMum" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://youtu.be/Km-WsYbR-64?si=d5HwMGV477slMQEO" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://www.naver.com/" target="_blank" rel="noopener noreferrer"><span class="title">네이버</span></a><a class="link" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer"><span class="title">Pinterest</span></a><a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><span class="title">Instagram</span></a><a class="link" href="https://www.netflix.com/kr/" target="_blank" rel="noopener noreferrer"><span class="title">Netflix</span></a><a class="link" href="https://ridibooks.com/" target="_blank" rel="noopener noreferrer"><span class="title">ridibooks.com</span></a></div>
+        </section>
+        <section class="card">
+            <h2>030_이동혁</h2>
+            <div class="links"><a class="link" href="https://youtube.com/@hunterfwang91?si=iCtdxDc1v5xxi39l" target="_blank" rel="noopener noreferrer"><span class="title">hunterfwang91</span></a><a class="link" href="https://youtube.com/channel/UCg16fV-BKHHxnK_6eaDDtDw?si=RkaE4T89W3VDmNoy" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://youtube.com/channel/UC12YJZLancDKojjbRunyhZA?si=vDg_8qtwUFc-a2XP" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://youtube.com/channel/UC12YJZLancDKojjbRunyhZA?si=vDg_8qtwUFc-a2XP" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://youtube.com/@hotsauceuniverse?si=oRdHhYz3ve7KDZTC" target="_blank" rel="noopener noreferrer"><span class="title">hotsauceuniverse</span></a><a class="link" href="https://www.apple.com/kr/apple-music" target="_blank" rel="noopener noreferrer"><span class="title">Apple Music</span></a><a class="link" href="https://comic.naver.com/webtoon?tab=genre" target="_blank" rel="noopener noreferrer"><span class="title">네이버 웹툰</span></a><a class="link" href="https://www.youtube.com/kr/" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://www.netflix.com/kr/" target="_blank" rel="noopener noreferrer"><span class="title">Netflix</span></a><a class="link" href="https://www.nexon.com/kr/" target="_blank" rel="noopener noreferrer"><span class="title">Nexon</span></a></div>
+        </section>
+        <section class="card">
+            <h2>033_이주희</h2>
+        </section>
+        <section class="card">
+            <h2>037_이지현</h2>
+        </section>
+        <section class="card">
+            <h2>042_정현종</h2>
+        </section>
+        <section class="card">
+            <h2>043_정민재</h2>
+            <div class="links"><a class="link" href="https://www.youtube.com/watch?v=hiMoy4pyAl0" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://www.youtube.com/@%EB%8F%8C%EB%B9%84%EA%B3%B5%ED%8F%AC%EB%9D%BC%EB%94%94%EC%98%A4" target="_blank" rel="noopener noreferrer"><span class="title">돌비공포라디오</span></a><a class="link" href="https://www.youtube.com/@UnexpectedFilm" target="_blank" rel="noopener noreferrer"><span class="title">UnexpectedFilm</span></a><a class="link" href="https://www.youtube.com/@AtlantisPop" target="_blank" rel="noopener noreferrer"><span class="title">AtlantisPop</span></a><a class="link" href="https://www.youtube.com/@%EC%83%9D%EC%A1%B4%EC%97%B0%EA%B5%AC%EC%86%8C1" target="_blank" rel="noopener noreferrer"><span class="title">생존연구소1</span></a><a class="link" href="https://kr.pinterest.com/" target="_blank" rel="noopener noreferrer"><span class="title">Pinterest</span></a><a class="link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://www.google.com/?hl=ko" target="_blank" rel="noopener noreferrer"><span class="title">Google</span></a><a class="link" href="https://www.melon.com/" target="_blank" rel="noopener noreferrer"><span class="title">Melon</span></a><a class="link" href="https://soundcloud.com/tags/%EC%82%AC%EC%9A%B4%EB%93%9C%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C" target="_blank" rel="noopener noreferrer"><span class="title">SoundCloud</span></a></div>
+        </section>
+        <section class="card">
+            <h2>042_정민준</h2>
+        </section>
+    </main>
+    <footer>3 Persons</footer>
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 즐겨찾기 모음</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #f3f5f7;
+            color: #202124;
+            font-family: Arial, "Malgun Gothic", sans-serif
+        }
+
+        header {
+            padding: 30px 5vw 22px;
+            background: #202124;
+            color: #fff
+        }
+
+        header h1 {
+            margin: 0 0 7px;
+            font-size: 28px
+        }
+
+        header p {
+            margin: 0;
+            color: #c9cdd2;
+            font-size: 14px
+        }
+
+        main {
+            width: min(1200px, 90vw);
+            margin: 28px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .08)
+        }
+
+        .card h2 {
+            margin: 0 0 15px;
+            font-size: 19px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .link {
+            display: block;
+            text-decoration: none;
+            color: #333;
+            background: #f6f7f8;
+            border-radius: 9px;
+            padding: 12px 14px;
+            transition: .15s
+        }
+
+        .link:hover {
+            background: #e9eef5;
+            transform: translateY(-1px)
+        }
+
+        .title {
+            font-weight: 600
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 13px
+        }
+
+        @media(max-width:600px) {
+            main {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>나의 즐겨찾기 링크</h1>
+        <p>링크를 클릭하면 새 창에서 열립니다.</p>
+    </header>
+    <main>
+        <section class="card">
+            <h2>027_엄수빈</h2>
+            <div class="links"><a class="link" href="https://youtu.be/wm_QxWjjy_o?si=Ux1Y8dHI_IA2J7ZR" target="_blank" rel="noopener noreferrer"><span class="title">월드컵</span></a><a class="link" href="https://youtu.be/7uTI8ht7b28?si=XUpkT1BlJHFC26Sv" target="_blank" rel="noopener noreferrer"><span class="title">레드와이키키  멤버들과 브이로그</span></a><a class="link" href="https://youtu.be/RtefBibamIo?si=RVQVYeb-6kzxTQfq" target="_blank" rel="noopener noreferrer"><span class="title">호프 망상회</span></a><a class="link" href="https://youtu.be/cvzksqQlGrE?si=PW9MFmGSSVykQSr6" target="_blank" rel="noopener noreferrer"><span class="title">케인 협동게임</span></a><a class="link" href="https://youtu.be/hmrDJJJIVEk?si=gt6ch9YihjgDDxfz" target="_blank" rel="noopener noreferrer"><span class="title">강아지가 고구마 지키는 영상</span></a><a class="link" href="https://www.oliveyoung.co.kr/store/main/main.do?oy=0" target="_blank" rel="noopener noreferrer"><span class="title">올리브영 화장품 사는사이트입니다</span></a><a class="link" href="https://www.kingstonesupply.com/" target="_blank" rel="noopener noreferrer"><span class="title">타투용품 사는 사이트입니다</span></a><a class="link" href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer"><span class="title">유튜브뮤직입니다</span></a><a class="link" href="https://ridibooks.com/" target="_blank" rel="noopener noreferrer"><span class="title">만화 사이트입니다</span></a></div>
+        </section>
+        <section class="card">
+            <h2>030_이동혁</h2>
+            <div class="links"><a class="link" href="https://youtube.com/@hunterfwang91?si=iCtdxDc1v5xxi39l" target="_blank" rel="noopener noreferrer"><span class="title">hunterfwang91</span></a><a class="link" href="https://youtube.com/channel/UCg16fV-BKHHxnK_6eaDDtDw?si=RkaE4T89W3VDmNoy" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://youtube.com/channel/UC12YJZLancDKojjbRunyhZA?si=vDg_8qtwUFc-a2XP" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://youtube.com/channel/UC12YJZLancDKojjbRunyhZA?si=vDg_8qtwUFc-a2XP" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://youtube.com/@hotsauceuniverse?si=oRdHhYz3ve7KDZTC" target="_blank" rel="noopener noreferrer"><span class="title">hotsauceuniverse</span></a><a class="link" href="https://www.apple.com/kr/apple-music" target="_blank" rel="noopener noreferrer"><span class="title">Apple Music</span></a><a class="link" href="https://comic.naver.com/webtoon?tab=genre" target="_blank" rel="noopener noreferrer"><span class="title">네이버 웹툰</span></a><a class="link" href="https://www.youtube.com/kr/" target="_blank" rel="noopener noreferrer"><span class="title">YouTube</span></a><a class="link" href="https://www.netflix.com/kr/" target="_blank" rel="noopener noreferrer"><span class="title">Netflix</span></a><a class="link" href="https://www.nexon.com/kr/" target="_blank" rel="noopener noreferrer"><span class="title">Nexon</span></a></div>
+        </section>
+        <section class="card">
+            <h2>033_이주희</h2>
+            <div class="links"><a class="link" href="https://hammyhome.com/" target="_blank" rel="noopener noreferrer"><span class="title">햄스터 키우기</span></a><a class="link" href="https://dharamzi030.github.io/opossum/" target="_blank" rel="noopener noreferrer"><span class="title">주머니쥐 키우기</span></a><a class="link" href="https://brainteaser.top/bubblespop.html" target="_blank" rel="noopener noreferrer"><span class="title">뾱뾱이</span></a><a class="link" href="https://www.pixelthoughts.co/" target="_blank" rel="noopener noreferrer"><span class="title">명상</span></a><a class="link" href="https://wigglypaint.com/ko/" target="_blank" rel="noopener noreferrer"><span class="title">그림</span></a><a class="link" href="https://youtube.com/channel/UCyKCYGtOc2xRcQNoLnuNLpQ?si=0jNtRa_YUOcu6xfh" target="_blank" rel="noopener noreferrer"><span class="title">영화리뷰</span></a><a class="link" href="https://youtube.com/@mycozypop?si=c0-DAMhZrMziDeSF" target="_blank" rel="noopener noreferrer"><span class="title">음악</span></a><a class="link" href="https://youtube.com/@je_lee?si=VLqXIOqZ1G4_Bzpk" target="_blank" rel="noopener noreferrer"><span class="title">음악</span></a><a class="link" href="https://youtube.com/@zamongzip?si=PFCAD7KKn6fnG43x" target="_blank" rel="noopener noreferrer"><span class="title">햄스터</span></a><a class="link" href="https://youtube.com/@habom?si=a0gS4bp6O3c81KmQ" target="_blank" rel="noopener noreferrer"><span class="title">네일아트</span></a></div>
+        </section>
+        <section class="card">
+            <h2>037_이지현</h2>
+        </section>
+        <section class="card">
+            <h2>042_정현종</h2>
+            <div class="links"><a class="link" href="https://www.youtube.com/watch?v=HWTWEgLIOeU" target="_blank" rel="noopener noreferrer"><span class="title">제가 자주 보고 따라 그리는 이레즈미 고분보리 그림 그리는 외국인분입니다</span></a><a class="link" href="https://www.youtube.com/watch?v=TvglXPReg5U" target="_blank" rel="noopener noreferrer"><span class="title">이분은 그림에 명암같은걸 넣을때 자주 보는 분입니다</span></a><a class="link" href="https://www.youtube.com/watch?v=tRpuwNntAbY" target="_blank" rel="noopener noreferrer"><span class="title">이분은 이레즈미 전문으로 활동중이신 타투이스트분이라 자주 찾아봅니다</span></a><a class="link" href="https://www.youtube.com/watch?v=NLcCf8wpVLw" target="_blank" rel="noopener noreferrer"><span class="title">이분은  오토바이 브이로그를 올리시는 분입니다</span></a><a class="link" href="https://www.youtube.com/watch?v=ZtAIqiNFMtQ" target="_blank" rel="noopener noreferrer"><span class="title">이분도 오토바이 브이로그를 찍으시는 분입니다</span></a><a class="link" href="https://shop.bikemart.co.kr/main" target="_blank" rel="noopener noreferrer"><span class="title">제가 오토바이 용품살때 사용하는 사이트입니다</span></a><a class="link" href="https://corelabs911.xixstudio.com/website-2/category" target="_blank" rel="noopener noreferrer"><span class="title">이 사이트는 타투 니들이나 머신 살때 사용하는 사이트입니다</span></a><a class="link" href="https://discord.com/" target="_blank" rel="noopener noreferrer"><span class="title">이 사이트는 제가 친구들과 게임할때 사용하는 소통 사이트입니다</span></a><a class="link" href="https://www.riotgames.com/ko" target="_blank" rel="noopener noreferrer"><span class="title">이 사이트는 제가 가장 좋아하는 게임입니다</span></a><a class="link" href="https://m.cafe.naver.com/ca-fe/" target="_blank" rel="noopener noreferrer"><span class="title">이 사이트는 중고 오토바이,오토바이 용품,중고 타투머신 구경할때 사용하는 사이트입니다</span></a></div>
+        </section>
+        <section class="card">
+            <h2>043_정민재</h2>
+            <div class="links"><a class="link" href="https://www.youtube.com/watch?v=hiMoy4pyAl0" target="_blank" rel="noopener noreferrer"><span class="title">잔잔한 음악 모음</span></a><a class="link" href="https://www.youtube.com/@%EB%8F%8C%EB%B9%84%EA%B3%B5%ED%8F%AC%EB%9D%BC%EB%94%94%EC%98%A4" target="_blank" rel="noopener noreferrer"><span class="title">사람들의 여러 공포 경험썰을 올리는 공포라디오 채널</span></a><a class="link" href="https://www.youtube.com/@UnexpectedFilm" target="_blank" rel="noopener noreferrer"><span class="title">여러소재의 개그 채널</span></a><a class="link" href="https://www.youtube.com/@TryToEat" target="_blank" rel="noopener noreferrer"><span class="title">먹방</span></a><a class="link" href="https://www.youtube.com/@%EC%83%9D%EC%A1%B4%EC%97%B0%EA%B5%AC%EC%86%8C1" target="_blank" rel="noopener noreferrer"><span class="title">의외로 궁금한 소재들을 알려주는 사이트</span></a><a class="link" href="https://www.idus.com/v2/?srsltid=AU7gw4WdhWFcJEn1O3cH0frf1Y5zQvQ4qKzTAbZsHugR2ykgqZvPwXUB" target="_blank" rel="noopener noreferrer"><span class="title">신박한 아이디어의 제품을 구매할 수 있는 사이트</span></a><a class="link" href="https://m.kinolights.com/" target="_blank" rel="noopener noreferrer"><span class="title">드라마 및 영화를 고를때/ 어떤게 있는지 보는 사이트</span></a><a class="link" href="https://musicmap.info/" target="_blank" rel="noopener noreferrer"><span class="title">내 취향에 맞는 음악을 찾는 사이트</span></a><a class="link" href="https://www.goodoc.co.kr/" target="_blank" rel="noopener noreferrer"><span class="title">병원 예약 사이트</span></a><a class="link" href="https://soundcloud.com/tags/%EC%82%AC%EC%9A%B4%EB%93%9C%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C" target="_blank" rel="noopener noreferrer"><span class="title">유명하진 않지만 좋은 미발매 곡들을 모아둔 사이트</span></a></div>
+        </section>
+        <section class="card">
+            <h2>042_정민준</h2>
+        </section>
+    </main>
+    <footer>3 Persons</footer>
+</body>
+
+</html>
